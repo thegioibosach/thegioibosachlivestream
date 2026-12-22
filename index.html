@@ -278,13 +278,40 @@ section#menu{padding-top:8px}
   .item .n{font-size:15px}
 }
 @media(min-width:1200px){.cards{grid-template-columns:repeat(6,minmax(0,1fr))}.wrap{max-width:1240px}}
+
+/* ===== Menu danh mục ===== */
+.hb{display:flex;align-items:center;gap:6px;flex:none;background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:10px;min-height:42px;padding:0 10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.hb svg{width:22px;height:22px}
+.hb:focus-visible{outline:3px solid #ffd45c}
+@media(max-width:640px){.hb span{display:none}.hb{padding:0 9px}.logo small{display:none}.logo b{font-size:13px}}
+.dw-bg{position:fixed;inset:0;background:rgba(4,30,48,.45);z-index:998}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:min(320px,86vw);background:var(--card);z-index:41;overflow-y:auto;box-shadow:4px 0 20px rgba(0,0,0,.2);z-index:999;animation:dwIn .2s ease-out}
+@keyframes dwIn{from{transform:translateX(-100%)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.drawer{animation:none}}
+.dw-hd{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:linear-gradient(90deg,var(--top),var(--top2));color:#fff;position:sticky;top:0}
+.dw-hd button{background:none;border:0;color:#fff;font-size:20px;min-width:44px;min-height:44px;cursor:pointer}
+#dwl button{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:10px;width:100%;min-height:54px;padding:6px 16px;background:none;border:0;border-bottom:1px solid var(--line);font:inherit;font-size:15px;font-weight:600;color:var(--ink);text-align:left;cursor:pointer}
+#dwl button i{font-style:normal;font-size:24px;text-align:center}
+#dwl button small{color:var(--mute);font-weight:400;font-size:12px;background:var(--bg);border-radius:999px;padding:1px 8px}
+#dwl button:hover,#dwl button:focus-visible{background:light-dark(#e6f3fb,#12324a)}
+.dw-ft{padding:10px 16px 20px;display:grid;gap:4px}
+.dw-ft a{display:flex;align-items:center;min-height:44px;color:var(--top);font-weight:600;text-decoration:none}
+body.dw-on{overflow:hidden}
+.drawer:focus{outline:none}
 </style>
 </head>
 <body>
 <div class="topbar"><div class="wrap">
+  <button type="button" class="hb" id="hb" aria-label="Mở danh mục" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Danh mục</span></button>
   <a class="logo" href="#menu"><b>THẾ GIỚI BÒ SẠCH</b><small>Thịt nhập khẩu đông mát</small></a>
   <label class="tsrch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q2" type="search" enterkeyhint="search" placeholder="Bạn tìm món gì? ba chỉ, sườn, hàu…" aria-label="Tìm món"></label>
 </div></div>
+<div class="dw-bg" id="dwbg" hidden></div>
+<nav class="drawer" id="drawer" tabindex="-1" aria-label="Danh mục sản phẩm" hidden>
+  <div class="dw-hd"><b>Danh mục sản phẩm</b><button type="button" id="dwx" aria-label="Đóng">✕</button></div>
+  <div id="dwl"></div>
+  <div class="dw-ft"><a href="#dat-hang" data-go="dat-hang">🛒 Giỏ hàng / Đặt hàng</a><a href="#menu" data-go="gift">🎁 Quà theo số kg</a><a href="#menu" data-go="sched">📅 Lịch live</a></div>
+</nav>
 <div class="owner">Chế độ chủ trang: bấm <b>Thêm ảnh</b> để tải ảnh, gõ <b>giá gạch</b> vào ô dưới giá rồi bấm ra ngoài để lưu, bấm <b>Áp chảo / Nướng / Lẩu / Chiên / Hấp / Xào / Lúc lắc</b> để bật tắt, gõ <b>ghi chú chế biến</b> vào ô xanh. Khách không thấy các nút này.</div>
 
 <div class="docs" id="docs">
@@ -872,7 +899,25 @@ draw();
   const can = (await user?.canEdit?.()) || (await user?.isOwner?.()) || false;
   if(can && db){ assets = await use("assets"); if(assets) document.body.classList.add("edit"); }
 })();
+// ===== Menu danh mục (nút ☰) =====
+(function(){
+  const dw=$("drawer"), bg=$("dwbg"), hb=$("hb");
+  const cnt=id=>id==="all"?M.length:M.filter(m=>m.g===id).length;
+  $("dwl").innerHTML=[{id:"all",name:"Tất cả sản phẩm"},...G].map(g=>`<button type="button" data-t="${g.id}"><i aria-hidden="true">${TI[g.id]||"🥩"}</i><span>${g.name}</span><small>${cnt(g.id)}</small></button>`).join("");
+  const open=v=>{ dw.hidden=bg.hidden=!v; hb.setAttribute("aria-expanded",v); document.body.classList.toggle("dw-on",v); if(v) dw.focus({preventScroll:true}); };
+  hb.addEventListener("click",()=>open(dw.hidden));
+  bg.addEventListener("click",()=>open(false));
+  $("dwx").addEventListener("click",()=>{ open(false); hb.focus(); });
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&!dw.hidden){ open(false); hb.focus(); } });
+  $("dwl").addEventListener("click",e=>{ const b=e.target.closest("button[data-t]"); if(!b) return;
+    tab=b.dataset.t; $("q").value=""; $("q2").value=""; draw(); open(false); $("menu").scrollIntoView({behavior:"smooth"}); });
+  dw.querySelector(".dw-ft").addEventListener("click",e=>{ const a=e.target.closest("a"); if(!a) return; e.preventDefault(); open(false);
+    const g=a.dataset.go;
+    if(g==="dat-hang") $("dat-hang").scrollIntoView({behavior:"smooth"});
+    else { const d=$(g==="gift"?"tiers":"sched").closest("details"); d.open=true; d.scrollIntoView({behavior:"smooth",block:"center"}); } });
+})();
 }
+
 </script>
 </body>
 </html>
