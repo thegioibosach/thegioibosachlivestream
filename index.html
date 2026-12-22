@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Giá live Thế Giới Bò Sạch</title>
+<meta name="claude:search" content="Trang giá livestream của Thế Giới Bò Sạch: bảng giá thịt bò nhập khẩu, trâu, cừu, hải sản đông mát theo kg kèm ảnh sản phẩm, quà tặng theo số kg và lịch live tháng 12. Khách xem giá và chương trình rồi chốt đơn trên Fanpage. Tone xanh băng lạnh với điểm nhấn đỏ LIVE, ưu tiên điện thoại, giống một menu giá online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--ice:#0a5c8f;--ice2:#0d7bbd;--frost:#e8f5fc;--live:#e3262b;--bg:light-dark(#f4fafd,#07131c);--card:light-dark(#fff,#0e2130);--ink:light-dark(#0b2233,#e6f3fa);--mute:light-dark(#557286,#9dbccd);--line:light-dark(#d3e8f3,#1d3a4e);--price:light-dark(#0a5c8f,#7fd0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}
+h2{font-size:clamp(24px,6vw,34px);margin-bottom:14px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+section{padding:36px 0}
+.note{font-size:13px;color:var(--mute)}
+.hero{background:linear-gradient(160deg,#063a5c 0%,var(--ice) 55%,var(--ice2) 100%);color:#fff;padding:24px 0 32px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,rgba(255,255,255,.18),transparent 40%),radial-gradient(circle at 10% 90%,rgba(170,225,255,.15),transparent 45%);pointer-events:none}
+.hero .wrap{display:grid;gap:20px;grid-template-columns:minmax(0,1fr);position:relative;z-index:1}
+@media(min-width:800px){.hero .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center}}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:15px;opacity:.95}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--live);color:#fff;font-weight:800;font-size:13px;padding:4px 10px;border-radius:6px}
+.badge i{width:8px;height:8px;border-radius:50%;background:#fff}
+@media(prefers-reduced-motion:no-preference){.badge i{animation:p 1.2s infinite}@keyframes p{50%{opacity:.25}}}
+.hero h1{font-size:clamp(34px,9vw,52px);margin:10px 0 12px}
+.hero p{margin:0 0 16px;max-width:36em;color:#dff1fb}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chips span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 12px;font-size:14px}
+.next{background:#fff;color:#0b2233;border-radius:14px;padding:14px 16px;display:grid;gap:2px;border-left:6px solid var(--live)}
+.next b{font-size:20px}
+.next .t{color:var(--live);font-weight:800}
+.ban{position:relative;width:100%;max-width:460px;justify-self:center;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25)}
+.ban img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ban svg{width:100%;height:100%}
+.sched{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
+.day{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card)}
+.day b{display:block;font-size:18px;color:var(--price)}
+.day.on{border:2px solid var(--live)}
+.day.on b{color:var(--live)}
+.day.past{opacity:.45}
+.tiers{display:grid;gap:8px}
+.tier{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.tier .k{font-weight:800;font-size:18px;color:var(--price)}
+.tier.top{background:var(--ice);color:#fff;border-color:var(--ice)}
+.tier.top .k{color:#fff}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:6px;scroll-snap-type:x mandatory}
+.tabs button{flex:none;scroll-snap-align:start;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ice);border-color:var(--ice);color:#fff}
+button:focus-visible,label.up:focus-within{outline:3px solid var(--live);outline-offset:2px}
+.grp{margin:22px 0 10px;font-size:19px}
+.grp small{font-weight:400;color:var(--mute);font-size:13px;display:block;margin-top:4px}
+.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr))}
+@media(max-width:400px){.cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.ph{aspect-ratio:1;background:light-dark(#e3f1f9,#12293a);position:relative}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph .e{border:2px dashed var(--line);border-radius:10px;inset:10px;position:absolute;display:grid;place-items:center;text-align:center;font-size:13px;color:var(--mute);padding:6px}
+.item .tx{padding:10px 12px 12px;display:grid;gap:4px}
+.item .n{font-weight:600;line-height:1.3}
+.item .p{color:var(--price);font-weight:800;font-size:17px}
+.item .p span{color:var(--mute);font-weight:400;font-size:13px}
+.item .p .old{color:var(--live);font-weight:700;font-size:14px;text-decoration:line-through;text-decoration-thickness:2px;margin-right:6px;background:#fff;border:1px solid #f3c9ca;border-radius:6px;padding:1px 7px;display:inline-block;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.item .p .old:empty{display:none}
+.oi{display:none;width:100%;min-height:40px;font:inherit;font-size:16px;padding:0 10px;border:1px dashed var(--live);border-radius:8px;background:var(--bg);color:var(--ink);margin-top:4px}
+.edit .oi{display:block}
+.oi:focus-visible{outline:3px solid var(--live);outline-offset:1px}
+.ph.has .e{display:none}
+.ph.has{background:#fff}
+.ph.ai::after{content:"Ảnh minh họa";position:absolute;left:6px;bottom:6px;z-index:2;font-size:11px;background:rgba(255,255,255,.85);color:#557286;padding:1px 6px;border-radius:4px}
+.best{position:absolute;left:8px;top:8px;z-index:2;background:var(--live);color:#fff;font-weight:800;font-size:12px;padding:3px 8px;border-radius:6px}
+.grp.hot{color:var(--live)}
+.srch{position:relative;margin-bottom:12px}
+.srch svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--mute);pointer-events:none}
+#q{width:100%;min-height:50px;font:inherit;font-size:16px;padding:0 14px 0 44px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+#q:focus-visible{outline:none;border-color:var(--ice2)}
+.mt{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+.mt button{display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:12px;font-weight:600;padding:3px 8px 3px 6px;border-radius:999px;border:1px solid var(--line);background:light-dark(#e8f5fc,#12293a);color:var(--price);cursor:default}
+.mt button svg{width:14px;height:14px}
+.mt button[aria-pressed=false]{display:none}
+.edit .mt button{cursor:pointer;min-height:32px}
+.edit .mt button[aria-pressed=false]{display:inline-flex;opacity:.4;background:transparent;border-style:dashed}
+.mt:not(:has(button[aria-pressed=true])){display:none}
+.edit .mt{display:flex!important}
+.nt{margin:2px 0 0;font-size:13px;line-height:1.4;color:var(--mute);font-style:italic}
+.nt:empty{display:none}
+.edit .nt{display:none}
+.ni{display:none;width:100%;min-height:40px;font:inherit;font-size:16px;padding:6px 10px;border:1px dashed var(--ice2);border-radius:8px;background:var(--bg);color:var(--ink);margin-top:4px;resize:vertical}
+.edit .ni{display:block}
+/* owner-only upload */
+.up{display:none;position:absolute;right:8px;bottom:8px;z-index:2;background:var(--live);color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:0 12px;min-height:36px;align-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.up input{position:absolute;width:1px;height:1px;opacity:0}
+.edit .up{display:inline-flex}
+.up.busy{opacity:.6;pointer-events:none}
+.rm{display:none;position:absolute;left:8px;bottom:8px;z-index:2;background:rgba(0,0,0,.55);color:#fff;border:0;border-radius:999px;min-height:36px;padding:0 12px;font:inherit;font-size:13px;cursor:pointer}
+.edit .has .rm{display:inline-flex;align-items:center}
+.owner{display:none;background:#fff7d6;color:#3d3000;padding:10px 16px;font-size:14px;text-align:center}
+.edit .owner{display:block}
+.fan{background:var(--live);color:#fff;text-align:center;padding:28px 0}
+.fan b{font-size:clamp(20px,5vw,28px);display:block;line-height:1.2;margin-bottom:6px}
+.hero .ban{aspect-ratio:4/3;background:rgba(255,255,255,.08)}
+.docs{background:#fff;color:#0b2233;border-bottom:3px solid var(--live);display:none}
+.docs.show,.edit .docs{display:block}
+.docs .hd{display:flex;align-items:center;gap:8px;padding:8px 16px 0;font-weight:800;font-size:14px;color:var(--ice)}
+.docs .hd svg{width:18px;height:18px;color:var(--live)}
+.tick{overflow:hidden;padding:8px 0 10px}
+.track{display:flex;gap:12px;width:max-content;padding:0 16px}
+@media(prefers-reduced-motion:no-preference){.tick.run .track{animation:mq var(--d,30s) linear infinite}.tick.run:hover .track{animation-play-state:paused}@keyframes mq{to{transform:translateX(-50%)}}}
+@media(prefers-reduced-motion:reduce){.tick{overflow-x:auto}}
+.doc{flex:none;width:150px;border:1px solid #d3e8f3;border-radius:8px;background:#f4fafd;padding:4px;cursor:zoom-in;font:inherit;color:inherit;text-align:center}
+.doc img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:62% 88%;border-radius:5px;display:block;background:#fff}
+.doc span{display:block;font-size:12px;font-weight:600;line-height:1.25;margin-top:4px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.dman{display:none;padding:0 16px 12px;gap:8px;flex-wrap:wrap;align-items:center}
+.edit .dman{display:flex}
+.dman .up{display:inline-flex;position:relative;right:auto;bottom:auto}
+.dman input[type=text]{font:inherit;font-size:16px;min-height:40px;padding:0 10px;border:1px dashed var(--live);border-radius:8px;width:min(100%,260px)}
+.dman .row{display:flex;gap:6px;align-items:center;width:100%}
+.dman .row button{min-height:40px;border:0;border-radius:8px;background:#eee;font:inherit;font-size:13px;padding:0 10px;cursor:pointer}
+.dempty{font-size:13px;color:#557286;padding:4px 16px 10px}
+.rv{background:#fff;padding:18px 0 6px;display:none}
+.rv.show,.edit .rv{display:block}
+.rv h2{margin:0 16px 2px}
+.rv .sub{margin:0 16px;font-size:13px;color:#557286}
+.rv .stars{color:#f5a623;letter-spacing:2px;font-size:15px}
+.rvc{flex:none;width:170px;border:1px solid #d3e8f3;border-radius:12px;background:#f4fafd;padding:5px;cursor:zoom-in;font:inherit;color:inherit;text-align:left}
+.rvc img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:8px;display:block;background:#fff}
+.rvc span{display:block;font-size:12.5px;font-weight:600;line-height:1.3;margin:5px 2px 1px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.rvc span:empty{display:none}
+#lb{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:16px;flex-direction:column;gap:10px}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:82vh;border-radius:8px;background:#fff}
+#lb p{color:#fff;margin:0;font-weight:600;text-align:center}
+#lb button{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:#fff;color:#0b2233;font:inherit;font-weight:800;cursor:pointer}
+.qty{display:flex;align-items:center;gap:6px;margin-top:6px}
+.qty button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;line-height:1;cursor:pointer;flex:none}
+.qty button.pl{background:var(--live);border-color:var(--live);color:#fff}
+.qty output{flex:1;text-align:center;font-weight:800;font-size:15px}
+.item.sel{border:2px solid var(--live)}
+.ord{background:var(--card);padding:28px 0 36px;border-top:1px solid var(--line)}
+.ord .box{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px;max-width:720px;margin:0 auto}
+.lines{list-style:none;margin:0 0 10px;padding:0;font-size:15px}
+.lines li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.lines li b{white-space:nowrap}
+.sum{display:grid;gap:4px;margin:10px 0 14px}
+.sum .tt{font-size:22px;font-weight:800;color:var(--live)}
+.gift{background:var(--ice);color:#fff;border-radius:12px;padding:10px 12px;font-weight:600;font-size:15px}
+.fm{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:620px){.fm{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fm .full{grid-column:1/-1}}
+.fm label{display:block;font-size:14px;font-weight:600}
+.fm label input,.fm label select,.fm label textarea{display:block;margin-top:4px}
+.fm label .hint{display:inline}
+.fm label i{font-style:normal;color:var(--live)}
+.fm input,.fm select,.fm textarea{font:inherit;font-size:16px;min-height:46px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.fm textarea{min-height:70px;resize:vertical}
+.fm input:focus-visible,.fm select:focus-visible,.fm textarea:focus-visible{outline:3px solid var(--ice2);outline-offset:1px}
+.fm .bad{border-color:var(--live);background:light-dark(#fff1f1,#3a1616)}
+.hint{font-size:12px;font-weight:400;color:var(--mute)}
+.acts{display:grid;gap:10px;margin-top:16px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;border:0;font:inherit;font-weight:800;font-size:17px;cursor:pointer;text-decoration:none;padding:0 18px}
+.btn.go{background:var(--live);color:#fff}
+.btn.cp{background:transparent;color:var(--ice);border:2px solid var(--ice)}
+.btn:focus-visible{outline:3px solid var(--acc,#ffd23f);outline-offset:2px}
+.okbox{background:light-dark(#eafbef,#10291a);border:2px solid #1a7f37;border-radius:16px;padding:18px;text-align:center;margin-top:12px}
+.okma{font-size:15px;margin:4px 0}
+.huy{margin-top:12px}
+.huy .lk{background:none;border:0;color:var(--live);text-decoration:underline;font:inherit;font-size:14px;cursor:pointer;min-height:44px}
+.huy .cf{display:inline-block;background:var(--live);color:#fff;border-radius:10px;padding:10px 16px;font-weight:700;text-decoration:none;margin:4px}
+.huy .no{background:none;border:1px solid currentColor;border-radius:10px;padding:9px 14px;font:inherit;cursor:pointer;margin:4px}
+.huy .done{color:var(--live);font-weight:700}
+.last{border:1px dashed light-dark(#9cc6dc,#2b5670);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:14px}
+.okbox h3{color:#1a7f37;font-size:22px;margin:6px 0}
+.okbox .okic{width:52px;height:52px;border-radius:50%;background:#1a7f37;color:#fff;font-size:30px;line-height:52px;margin:0 auto}
+.okbox ul{list-style:none;padding:0;margin:10px 0;text-align:left;font-size:14px}
+.okbox li{padding:4px 0;border-bottom:1px dashed light-dark(#b9e3c6,#24523a)}
+#omsg{min-height:1.4em;font-size:14px;font-weight:600;text-align:center}
+#omsg.ok{color:#1a7f37}#omsg.err{color:var(--live)}
+.cbar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--live);color:#fff;display:none;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));text-decoration:none;font-weight:800;box-shadow:0 -4px 14px rgba(0,0,0,.2)}
+.cbar.on{display:flex}
+.cbar span{font-weight:600;font-size:14px;opacity:.95}
+body.hasbar{padding-bottom:72px}
+footer{background:#063a5c;color:#dff1fb;padding:22px 0;font-size:14px}
+
+/* ===== Tối ưu điện thoại ===== */
+.ord.empty #fm,.ord.empty .acts,.ord.empty .sum{display:none}
+.ord.empty .lines li{flex-wrap:wrap;gap:8px;border:0}
+.ord.empty .lines li a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--live);color:#fff!important;text-decoration:none}
+.ord.empty{padding:18px 0 20px}
+.ord.empty h2{margin-bottom:10px}
+.tabs-wrap{position:sticky;top:0;z-index:6;background:var(--bg);padding:8px 0 4px;margin:0 -16px;padding-left:16px;padding-right:16px}
+@media(max-width:640px){
+  section{padding:24px 0}
+  h2{font-size:24px;margin-bottom:10px}
+  .hero{padding:18px 0 22px}
+  .hero h1{font-size:30px;margin:8px 0 8px}
+  .hero p{font-size:15px;margin-bottom:12px}
+  .hero .chips{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;scrollbar-width:none;margin-right:-16px;padding-right:16px}
+  .hero .chips span{flex:none}
+  .hero .ban:not(.has){display:none}
+  .edit .hero .ban{display:block}
+  .sched{display:flex;overflow-x:auto;gap:8px;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:2px 16px 6px}
+  .sched>*{flex:0 0 46%;scroll-snap-align:start}
+  .tiers{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+  .tier{grid-template-columns:minmax(0,1fr);gap:2px;padding:8px 10px;align-content:start;font-size:13.5px;line-height:1.35}
+  .tier .k{font-size:16px}
+  .tier:last-child:nth-child(odd){grid-column:1/-1}
+}
+
+/* ===== Giao diện siêu thị online – xanh dương đông mát ===== */
+:root{--bg:light-dark(#e9f4fc,#07131c);--top:#0a5c8f;--top2:#0d7bbd}
+.topbar{position:sticky;top:0;z-index:9;background:linear-gradient(90deg,var(--top),var(--top2));color:#fff;box-shadow:0 2px 8px rgba(6,58,92,.25)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;padding-top:8px;padding-bottom:8px}
+.logo{display:flex;flex-direction:column;color:#fff;text-decoration:none;line-height:1.1;flex:none}
+.logo b{font-size:15px;font-weight:800;letter-spacing:.2px}
+.logo small{font-size:11px;opacity:.85}
+.tsrch{flex:1;position:relative;display:block}
+.tsrch svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#557286;pointer-events:none}
+#q2{width:100%;min-height:42px;border:0;border-radius:10px;padding:0 12px 0 38px;font:inherit;font-size:16px;background:#fff;color:#0b2233}
+#q2:focus-visible{outline:3px solid #ffd45c;outline-offset:1px}
+#menu .srch{display:none}
+.tabs-wrap{top:58px;background:var(--bg)}
+.tabs{gap:8px;padding:2px 0 8px}
+.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:70px;width:84px;padding:6px 4px;border-radius:12px;border:1px solid transparent;background:var(--card);box-shadow:0 1px 3px rgba(6,58,92,.1);font-size:12px;font-weight:600;line-height:1.2;text-align:center;white-space:normal}
+.tabs button i{font-style:normal;font-size:24px;line-height:1}
+.tabs button[aria-pressed=true]{background:light-dark(#dff0fb,#12324a);border-color:var(--top2);color:var(--top)}
+.grp{background:var(--card);margin:16px 0 8px;padding:10px 12px;border-radius:12px;border-left:5px solid var(--top2);font-size:17px;box-shadow:0 1px 3px rgba(6,58,92,.08)}
+.grp.hot{border-left-color:var(--live)}
+.cards{gap:8px}
+.item{border:0;border-radius:12px;box-shadow:0 1px 4px rgba(6,58,92,.12)}
+.item .tx{padding:8px 10px 10px;gap:3px}
+.item .n{font-size:14px;font-weight:600;min-height:2.6em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .p{font-size:17px;color:var(--live)}
+.item .p .old{font-size:12.5px;padding:0 5px}
+.ph{background:light-dark(#f2f8fc,#12293a)}
+.ord .box,.tier,.day{box-shadow:0 1px 4px rgba(6,58,92,.1);border-color:transparent}
+.hero{padding-top:16px}
+@media(min-width:900px){.cards{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:640px){.tabs-wrap{top:58px}}
+
+/* ===== Thu gọn quà + lịch live ===== */
+.mini{padding:10px 0 4px}
+.fold{background:var(--card);border-radius:12px;box-shadow:0 1px 4px rgba(6,58,92,.1);margin-bottom:8px;overflow:hidden}
+.fold summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;column-gap:10px;align-items:center;padding:10px 12px;min-height:52px}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary>span{font-size:22px;grid-row:span 2}
+.fold summary b{font-size:15px}
+.fold summary small{grid-column:2;font-size:12.5px;color:var(--mute)}
+.fold summary::after{content:"▾";grid-column:3;grid-row:1/span 2;color:var(--ice2);font-size:18px;transition:transform .2s}
+.fold[open] summary::after{transform:rotate(180deg)}
+.fold>:not(summary){margin:0 12px 10px}
+.fold .sched{padding-bottom:4px}
+.hero{padding:14px 0 16px}
+.hero h1{font-size:clamp(22px,5.6vw,34px)}
+.hero p,.hero .chips{display:none}
+@media(min-width:641px){.hero p{display:block}}
+section#menu{padding-top:8px}
+
+/* Ẩn hủy đơn phía khách (anh Khánh 22/12) */
+.huy,#last{display:none!important}
+
+/* ===== Linh hoạt điện thoại + máy tính ===== */
+.ord .box{margin:0}
+.hero .ban:not(.has){display:none}
+.edit .hero .ban{display:block}
+.hero .wrap:not(:has(.ban.has)){grid-template-columns:minmax(0,1fr)}
+.edit .hero .wrap{grid-template-columns:minmax(0,1fr)}
+.hero .next,#next{max-width:560px}
+.item .p{white-space:nowrap}
+.item .p .old{display:block;width:fit-content;margin:0 0 2px}
+@media(min-width:900px){
+  .wrap{padding:0 24px}
+  .fold-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .mini .wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+  .fold{margin-bottom:0}
+  .tabs{flex-wrap:wrap;overflow:visible}
+  .item .n{font-size:15px}
+}
+@media(min-width:1200px){.cards{grid-template-columns:repeat(6,minmax(0,1fr))}.wrap{max-width:1240px}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <a class="logo" href="#menu"><b>THẾ GIỚI BÒ SẠCH</b><small>Thịt nhập khẩu đông mát</small></a>
+  <label class="tsrch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q2" type="search" enterkeyhint="search" placeholder="Bạn tìm món gì? ba chỉ, sườn, hàu…" aria-label="Tìm món"></label>
+</div></div>
+<div class="owner">Chế độ chủ trang: bấm <b>Thêm ảnh</b> để tải ảnh, gõ <b>giá gạch</b> vào ô dưới giá rồi bấm ra ngoài để lưu, bấm <b>Áp chảo / Nướng / Lẩu / Chiên / Hấp / Xào / Lúc lắc</b> để bật tắt, gõ <b>ghi chú chế biến</b> vào ô xanh. Khách không thấy các nút này.</div>
+
+<div class="docs" id="docs">
+  <div class="hd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg>Giấy tờ tự công bố sản phẩm</div>
+  <div class="tick" id="tick"><div class="track" id="track"></div></div>
+  <div class="dempty" id="dempty">Chưa có giấy tờ. Bấm "Thêm giấy tờ" để tải ảnh bản tự công bố lên.</div>
+  <div class="dman" id="dman"><label class="up">Thêm giấy tờ<input type="file" accept="image/*" id="dup" multiple></label><div id="dlist" style="display:contents"></div></div>
+</div>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Xem giấy tờ"><img alt=""><p></p><button type="button">Đóng</button></div>
+
+<section class="ord" id="dat-hang">
+  <div class="wrap">
+    <h2>Đặt hàng</h2>
+    <div class="box">
+      <div class="last" id="last" hidden></div>
+      <div id="ord-in">
+      <ul class="lines" id="lines"></ul>
+      <div class="sum">
+        <div>Tạm tính: <span class="tt" id="total">0đ</span></div>
+        <div>Số kg tính quà: <b id="kg">0 kg</b></div>
+        <div class="gift" id="gift">Chọn món ở bảng giá bên dưới (bấm +) để xem quà.</div>
+        <div class="hint">Giá tạm tính theo kg, chưa gồm phí giao và thùng xốp (nếu có). Nhân viên gọi xác nhận lại cân thực tế và tổng tiền.</div>
+      </div>
+      <form class="fm" id="fm" novalidate>
+        <label class="full">Họ và tên khách hàng <i>*</i><input id="o-ten" autocomplete="name" required></label>
+        <label>Số điện thoại đặt hàng <i>*</i><input id="o-sdt" type="tel" inputmode="tel" autocomplete="tel" required></label>
+        <label>Số điện thoại thứ 2 <span class="hint">(nếu có)</span><input id="o-sdt2" type="tel" inputmode="tel"></label>
+        <label class="full">Số nhà, tên đường <i>*</i><input id="o-duong" autocomplete="address-line1" placeholder="VD: 12/3 Nguyễn Trãi" required></label>
+        <label>Tỉnh / Thành phố <i>*</i><select id="o-tinh" required></select></label>
+        <label>Phường / Xã <i>*</i><select id="o-phuong" required disabled><option value="">Chọn tỉnh/thành trước</option></select><span class="hint">Theo đơn vị hành chính mới từ 1/7/2025 (không còn quận/huyện).</span></label>
+        <label class="full">Ghi chú <span class="hint">(giờ nhận, cắt lát, giao chành…)</span><textarea id="o-note"></textarea></label>
+        <label class="full">Link hoặc tên Facebook của anh/chị <span class="hint">(để shop nhận ra tin nhắn của mình)</span><input id="o-fb" placeholder="facebook.com/... hoặc tên Facebook"></label>
+      </form>
+      <div class="acts">
+        <a class="btn go" id="o-send" href="#dat-hang">Đặt hàng</a>
+        <button class="btn cp" id="o-copy" type="button">Chép đơn để gửi qua Messenger</button>
+        <div id="omsg" aria-live="polite"></div>
+        <p class="hint" style="text-align:center;margin:0">Thông tin của anh/chị được lưu trên điện thoại này để lần sau tự điền sẵn.</p>
+      </div>
+      </div>
+      <div class="okbox" id="okbox" hidden>
+          <div class="okic">✓</div>
+          <h3>Đặt hàng thành công!</h3>
+          <p id="ok-t"></p>
+          <p class="okma">Mã đơn: <b id="ok-ma"></b></p>
+          <ul id="ok-l"></ul>
+          <p class="hint">Shop sẽ gọi xác nhận trước khi giao. Thông tin của anh/chị đã được lưu cho lần đặt sau.</p>
+          <button type="button" class="btn" id="ok-new">Đặt thêm đơn khác</button>
+          <div class="huy" id="huy-box"></div>
+        </div>
+    </div>
+  </div>
+</section>
+<div class="rv" id="rv">
+  <h2>Khách hàng nói gì</h2>
+  <p class="sub">Ảnh chụp bình luận và tin nhắn thật của khách trên Fanpage. Chạm để xem to.</p>
+  <div class="tick" id="rtick"><div class="track" id="rtrack"></div></div>
+  <div class="dempty" id="rempty">Chưa có feedback. Bấm "Thêm feedback" để tải ảnh chụp bình luận/tin nhắn thật của khách (nhớ che số điện thoại).</div>
+  <div class="dman" id="rman"><label class="up">Thêm feedback<input type="file" accept="image/*" id="rup" multiple></label><div id="rlist" style="display:contents"></div></div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="top"><span class="badge"><i></i>LIVE</span><span class="brand">THẾ GIỚI BÒ SẠCH · HOT FOOD</span></div>
+      <h1>Giá live tháng 12<br>mua càng nhiều, quà càng to</h1>
+      <p>Bò BOKOBE, bò Mỹ, trâu KING BBQ, cừu Úc và hải sản đông mát. Live <b>Thứ 3, 5, 7 · 11:30–13:30</b> trên Fanpage Thế Giới Bò Sạch Livestream.</p>
+      <div class="chips"><span>Thịt nhập khẩu Úc, Mỹ</span><span>Từ 5 kg tặng thùng xốp + đá khô</span><span>Giao miền Nam, miền Tây, miền Trung</span></div>
+      <div class="next" id="next"><span>Phiên live tiếp theo</span><b>Thứ 3, 5, 7 · 11:30–13:30</b></div>
+    </div>
+    <div class="ban ph" id="ban" data-k="banner">
+      <svg viewBox="0 0 400 300" role="img" aria-label="Miếng bò hoa tuyết trên đá lạnh">
+        <g fill="#cfeeff" opacity=".55"><rect x="40" y="220" width="70" height="50" rx="8" transform="rotate(-12 75 245)"/><rect x="290" y="215" width="70" height="52" rx="8" transform="rotate(10 325 241)"/><rect x="160" y="232" width="80" height="44" rx="8"/></g>
+        <path d="M60 150c0-70 70-110 150-105 90 6 140 50 135 110-5 70-75 100-160 95C100 245 60 210 60 150z" fill="#f3d9cf"/>
+        <path d="M78 150c0-58 60-92 130-88 78 5 120 42 116 92-4 58-64 84-138 80C112 230 78 200 78 150z" fill="#c2303a"/>
+        <g fill="none" stroke="#f7e3dc" stroke-linecap="round" opacity=".9">
+          <path d="M110 120c30 10 40-20 75-8s40 30 70 18" stroke-width="5"/>
+          <path d="M100 160c25-6 45 18 80 6s55-26 95-8" stroke-width="4"/>
+          <path d="M125 195c20 8 40-10 65 0s45 12 70-4" stroke-width="4"/>
+          <path d="M150 95c10 15 30 10 40 22M230 150c10 12 25 8 35 20" stroke-width="3"/>
+        </g>
+        <g stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"><path d="M345 40v36M327 58h36M332 45l26 26M358 45l-26 26"/><path d="M55 50v24M43 62h24M47 54l16 16M63 54l-16 16"/></g>
+      </svg>
+      <label class="up">Thêm ảnh banner<input type="file" accept="image/*"></label>
+      <button class="rm" type="button">Xóa ảnh</button>
+    </div>
+  </div>
+</header>
+
+<section class="mini">
+  <div class="wrap">
+    <details class="fold">
+      <summary><span>🎁</span><b>Quà theo số kg</b><small>Mua càng nhiều quà càng to · bấm xem</small></summary>
+      <p class="note">Chỉ tính các món trong bảng giá chính (không tính món mua kèm). Mỗi đơn nhận quà của 1 mốc cao nhất.</p>
+      <div class="tiers" id="tiers"></div>
+      <p class="note">Từ 5 kg tặng thùng xốp + đá khô; dưới 5 kg tính phí thùng xốp + đá khô.</p>
+    </details>
+    <details class="fold">
+      <summary><span>📅</span><b>Lịch live tháng 12</b><small>Thứ 3, 5, 7 · 11:30–13:30 · bấm xem</small></summary>
+      <div class="sched" id="sched"></div>
+    </details>
+  </div>
+</section>
+
+<section id="menu" style="padding-top:0">
+  <div class="wrap">
+    <h2>Bảng giá live</h2>
+    <div class="tabs-wrap"><div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Tìm món: ba chỉ, sườn, hàu…" aria-label="Tìm món" autocomplete="off"></div>
+    <div class="tabs" id="tabs" role="toolbar" aria-label="Lọc nhóm món"></div></div>
+    <div id="list"></div>
+  </div>
+</section>
+
+<a class="cbar" id="cbar" href="#dat-hang"><b id="cbar-t">Giỏ hàng</b><span id="cbar-s">Xem đơn ›</span></a>
+
+<div class="fan">
+  <div class="wrap">
+    <b>Đặt hàng ngay trên trang này<br>hoặc chốt đơn trong giờ live tại Fanpage</b>
+    <span>Thứ 3, 5, 7 · 11:30–13:30</span>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">Công ty TNHH HOT FOOD · Thế Giới Bò Sạch · Thịt bò nhập khẩu Úc, Mỹ</div>
+</footer>
+
+<script>
+{
+const G = [
+  {id:"bokobe", name:"Best sale · Bò bông tuyết BOKOBE", sub:"Được khách lẻ chọn nhiều nhất"},
+  {id:"my", name:"Bò Mỹ"},
+  {id:"bo", name:"Bò cao cấp & khác"},
+  {id:"khac", name:"Cừu, heo, gan ngỗng"},
+  {id:"hs", name:"Hải sản & rong biển"},
+  {id:"kem", name:"Mua kèm", sub:"Không tính vào mốc quà"},
+  {id:"trau", name:"Trâu KING BBQ"}
+];
+const M = [
+  ["bokobe","Lõi vai bông tuyết BOKOBE",380000,"","loi-vai-bokobe"],
+  ["bokobe","Thăn ngoại bông tuyết BOKOBE",490000,"","than-ngoai-bokobe"],
+  ["bokobe","Gù bò hoa tuyết BOKOBE",380000],
+  ["bokobe","Sườn hoa tuyết BOKOBE",400000],
+  ["bokobe","Thăn nội mông hoa tuyết BOKOBE",365000],
+  ["my","Ba chỉ bò Mỹ (trải, cuộn)",275000],
+  ["my","Sườn bò Mỹ 3 xương",520000],
+  ["my","Lõi vai bò Mỹ",410000],
+  ["my","Thịt xay bò Mỹ",275000],
+  ["my","Bắp hoa lõi rùa bò Mỹ thái mỏng",425000],
+  ["bo","Thăn ngoại Wagyu A5",5000000],
+  ["bo","Sườn bò không xương",1100000],
+  ["bo","Dẻ sườn (ACC chilled)",455000],
+  ["bo","Gù bò (Tey *A)",325000],
+  ["bo","Bắp bò thái mỏng, cắt lúc lắc",295000],
+  ["bo","Bò viên gân HOT FOOD",265000],
+  ["bo","Ngọc dương bò",200000],
+  ["trau","Đầu thăn trâu bông tuyết KING BBQ",280000],
+  ["trau","Thăn ngoại trâu bông tuyết KING BBQ",300000],
+  ["khac","Sườn cừu Úc cắt kiểu Pháp",850000],
+  ["khac","Gan ngỗng Pháp",1050000],
+  ["khac","Nạc dăm heo",175000],
+  ["hs","Hàu Nhật Hyogo",365000],
+  ["hs","Vẹm nửa mảnh New Zealand",360000],
+  ["hs","Vẹm nguyên mảnh Chile",225000],
+  ["hs","Bào ngư",285000],
+  ["hs","Ốc bu lốt",285000],
+  ["hs","Rong biển tầm mè",220000],
+  ["kem","Gầu bò",295000],
+  ["kem","Thịt xay bò trâu",170000],
+  ["kem","Xương ống tủy bò",210000],
+  ["kem","Gân y bò",220000],
+  ["kem","Lòng bò sữa Hàn Quốc",210000],
+  ["kem","Ba chỉ heo Nga",195000],
+  ["kem","Nạc nọng heo",295000],
+  ["kem","Xương cá hồi",30000],
+  ["kem","Khoai tây",90000],
+  ["kem","Phô mai bào Mozzarella",185000],
+  ["kem","Sốt ướp Hàn Quốc",70000,"lọ"],
+  ["kem","Sốt bò kho Barora",15000,"túi"]
+].map(([g,n,p,u,k])=>({g,n,p,u:u||"kg",f:k||n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}));
+
+const TIERS = [
+  ["1 kg","Phí giao 30.000–50.000đ tùy khu vực"],
+  ["2 kg","Miễn phí giao nội thành TP.HCM cũ"],
+  ["3 kg","Tặng 1 hũ sốt + miễn phí giao nội thành"],
+  ["4 kg","Tặng 500g bò viên gân + miễn phí giao nội thành"],
+  ["5–7 kg","Tặng 500g ba chỉ heo Nga + 1 thẻ cào may mắn"],
+  ["8–9 kg","Tặng 1 lọ sốt ướp Hàn Quốc + 1 thẻ cào"],
+  ["10–14 kg","Tặng 1 buồng gan ngỗng Pháp (khoảng 500g) + 1 thẻ cào",1],
+  ["Từ 15 kg","Tính giá sỉ, không tặng quà"]
+];
+const LIVE = [
+  ["2026-12-22","Ngày quay trở lại"],
+  ["2026-12-24","BOKOBE + ba chỉ bò + TBNK"],
+  ["2026-12-26","Giáng sinh"],
+  ["2026-12-29","BOKOBE + ba chỉ bò + TBNK"],
+  ["2026-12-31","Cuối tháng sale"]
+];
+const MT = [
+  ["apchao","Áp chảo",'<path d="M3 12h13a0 0 0 0 1 0 0 5 5 0 0 1-5 5H8a5 5 0 0 1-5-5Z"/><path d="M16 13h5"/>'],
+  ["nuong","Nướng",'<path d="M12 3c1 3 4 4 4 8a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-4 0-7Z"/><path d="M5 20h14"/>'],
+  ["lau","Lẩu",'<path d="M4 10h16v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z"/><path d="M2 10h2M20 10h2M9 4c0 2 1 2 1 4M14 4c0 2 1 2 1 4"/>'],
+  ["chien","Chiên",'<path d="M12 4c2 3 4 5 4 8a4 4 0 0 1-8 0c0-3 2-5 4-8Z"/><path d="M5 19c2-1 4 1 7 0s5-1 7 0"/>'],
+  ["hap","Hấp",'<path d="M4 12h16v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z"/><path d="M3 12h18M8 9c0-2 1-2 1-4M12 9c0-2 1-2 1-4M16 9c0-2 1-2 1-4"/>'],
+  ["xao","Xào",'<path d="M3 11h14a7 7 0 0 1-14 0Z"/><path d="M17 11l4-3M8 7l1-3M12 7l2-3"/>'],
+  ["luclac","Lúc lắc",'<rect x="4" y="10" width="6" height="6" rx="1"/><rect x="13" y="12" width="6" height="6" rx="1"/><rect x="9" y="3" width="6" height="6" rx="1"/><path d="M2 8l2-1M20 8l2 1"/>']
+];
+const WD = ["Chủ nhật","Thứ 2","Thứ 3","Thứ 4","Thứ 5","Thứ 6","Thứ 7"];
+const $ = id => document.getElementById(id);
+const vnd = n => n.toLocaleString("vi-VN")+"đ";
+
+const today = new Date(); today.setHours(0,0,0,0);
+const pd = s => { const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d); };
+const nx = LIVE.find(([d])=>pd(d)>=today);
+$("sched").innerHTML = LIVE.map(([d,t])=>{
+  const dt=pd(d), c = dt<today?"past":(nx&&nx[0]===d?"on":"");
+  return `<div class="day ${c}"><span class="note">${WD[dt.getDay()]} · 11:30</span><b>${dt.getDate()}/${dt.getMonth()+1}</b>${t}</div>`;
+}).join("");
+if(nx){ const dt=pd(nx[0]); $("next").innerHTML=`<span>${+dt===+today?"Live hôm nay":"Phiên live tiếp theo"}</span><b>${WD[dt.getDay()]}, ${dt.getDate()}/${dt.getMonth()+1} · 11:30–13:30</b><span class="t">${nx[1]}</span>`; }
+
+$("tiers").innerHTML = TIERS.map(([k,t,top])=>`<div class="tier ${top?"top":""}"><span class="k">${k}</span><span>${t}</span></div>`).join("");
+
+// ===== Ảnh: ảnh đã đăng kèm trang (img/<tên>.jpg) + ảnh chủ trang tải lên (db + assets) =====
+const STATIC = {};   // ảnh có sẵn trong thư mục img/: {"loi-vai-bokobe":"img/loi-vai-bokobe.jpg"}
+let PH = {};         // ảnh tải lên: {key: assetId}
+let db=null, assets=null;
+
+function srcOf(k){ return PH[k] ? "/_blob/"+PH[k] : STATIC[k] || ""; }
+function paint(box){
+  const k=box.dataset.k, s=srcOf(k);
+  let im=box.querySelector("img");
+  if(s){
+    if(!im){ im=document.createElement("img"); im.alt=k==="banner"?"Banner live Thế Giới Bò Sạch":(M.find(m=>m.f===k)?.n||""); im.loading="lazy"; box.prepend(im); }
+    if(im.getAttribute("src")!==s) im.src=s;
+    box.classList.add("has");
+    box.classList.toggle("ai", !PH[k] && !!STATIC[k] && k!=="banner" && k!=="bia-attp");
+  } else { im?.remove(); box.classList.remove("has","ai"); }
+}
+const STATIC_TG = {"dau-than-trau-bong-tuyet-king-bbq": ["apchao", "nuong", "lau"], "gan-ngong-phap": ["apchao", "nuong"], "gu-bo-hoa-tuyet-bokobe": ["apchao", "nuong", "lau"], "hau-nhat-hyogo": ["nuong"], "loi-vai-bokobe": ["apchao", "nuong", "lau"], "nac-dam-heo": ["nuong", "chien"], "suon-cuu-uc-cat-kieu-phap": ["apchao", "nuong"], "suon-hoa-tuyet-bokobe": ["apchao", "nuong", "lau"], "than-ngoai-bokobe": ["apchao", "nuong", "lau"], "than-ngoai-trau-bong-tuyet-king-bbq": ["apchao", "nuong", "lau"], "than-noi-mong-hoa-tuyet-bokobe": ["apchao", "nuong", "lau"]}; // cách chế biến gắn cứng: {"loi-vai-bokobe":["apchao","lau"]}
+let TG = {};
+const STATIC_NT = {}; // ghi chú gắn cứng: {"loi-vai-bokobe":"..."}
+let NT = {};
+function paintNote(it){
+  const k=it.dataset.k, v=NT[k] ?? STATIC_NT[k] ?? "", ni=it.querySelector(".ni");
+  it.querySelector(".nt").textContent=v;
+  if(ni && document.activeElement!==ni) ni.value=v;
+}
+function paintTags(it){
+  const on = TG[it.dataset.k] ?? STATIC_TG[it.dataset.k] ?? [];
+  it.querySelectorAll(".mt button").forEach(b=>b.setAttribute("aria-pressed", on.includes(b.dataset.m)));
+}
+// Giá gạch = GIÁ BÁN PHỤ (khống chế siêu thị, đại lý), file HOT FOOD - DANH MỤC SKU, tab SKU theo nhóm (22/12/2026)
+const STATIC_OLD = {"loi-vai-bokobe":435000,"than-ngoai-bokobe":495000,"gu-bo-hoa-tuyet-bokobe":390000,"suon-hoa-tuyet-bokobe":490000,"than-noi-mong-hoa-tuyet-bokobe":395000,"ba-chi-bo-my-trai-cuon":295000,"suon-bo-my-3-xuong":530000,"loi-vai-bo-my":590000,"thit-xay-bo-my":320000,"bap-hoa-loi-rua-bo-my-thai-mong":438000,"than-ngoai-wagyu-a5":5500000,"suon-bo-khong-xuong":1329000,"de-suon-acc-chilled":485000,"gu-bo-tey-a":345000,"bap-bo-thai-mong-cat-luc-lac":350000,"bo-vien-gan-hot-food":295000,"ngoc-duong-bo":250000,"dau-than-trau-bong-tuyet-king-bbq":295000,"than-ngoai-trau-bong-tuyet-king-bbq":315000,"suon-cuu-uc-cat-kieu-phap":1050000,"gan-ngong-phap":1250000,"nac-dam-heo":265000,"hau-nhat-hyogo":395000,"vem-nua-manh-new-zealand":390000,"vem-nguyen-manh-chile":255000,"bao-ngu":315000,"oc-bu-lot":315000,"rong-bien-tam-me":250000,"gau-bo":320000,"thit-xay-bo-trau":195000,"xuong-ong-tuy-bo":270000,"gan-y-bo":250000,"long-bo-sua-han-quoc":260000,"ba-chi-heo-nga":235000,"nac-nong-heo":325000,"xuong-ca-hoi":40000,"khoai-tay":100000,"pho-mai-bao-mozzarella":200000,"sot-uop-han-quoc":80000,"sot-bo-kho-barora":30000};
+let OLD = {};
+const oldOf = k => OLD[k] ?? STATIC_OLD[k] ?? 0;
+function paintOld(it){
+  const k=it.dataset.k, v=oldOf(k), s=it.querySelector(".old"), inp=it.querySelector(".oi");
+  s.textContent = v ? vnd(v) : "";
+  if(inp && document.activeElement!==inp) inp.value = v ? v.toLocaleString("vi-VN") : "";
+}
+const paintAll = () => { document.querySelectorAll(".ph[data-k]").forEach(paint); document.querySelectorAll(".item[data-k]").forEach(it=>{paintOld(it);paintTags(it);paintNote(it);}); };
+
+let tab="all";
+const TI={all:"🛒",bokobe:"🔥",my:"🥩",bo:"🐄",khac:"🐑",hs:"🦪",kem:"🧂",trau:"🐃"};
+$("tabs").innerHTML = [{id:"all",name:"Tất cả"},...G].map(g=>`<button type="button" data-t="${g.id}"><i aria-hidden="true">${TI[g.id]||"🥩"}</i><span>${g.id==="bokobe"?"Best sale BOKOBE":g.name}</span></button>`).join("");
+const nq = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
+function draw(){
+  const q = nq($("q").value.trim());
+  $("tabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed", !q && b.dataset.t===tab));
+  const hit = m => !q || nq(m.n).includes(q) || MT.some(([id,l])=>nq(l).includes(q) && (TG[m.f]||STATIC_TG[m.f]||[]).includes(id));
+  $("list").innerHTML = G.filter(g=>q||tab==="all"||tab===g.id).filter(g=>M.some(m=>m.g===g.id&&hit(m))).map(g=>
+    `<h3 class="grp${g.id==="bokobe"?" hot":""}">${g.name}${g.sub?`<small>${g.sub}</small>`:""}</h3><div class="cards">`+
+    M.filter(m=>m.g===g.id&&hit(m)).map(m=>`<div class="item" data-k="${m.f}"><div class="ph" data-k="${m.f}">${m.g==="bokobe"?'<span class="best">BEST SALE</span>':""}<span class="e">Ảnh sản phẩm</span><label class="up">Thêm ảnh<input type="file" accept="image/*"></label><button class="rm" type="button">Xóa ảnh</button></div><div class="tx"><span class="n">${m.n}</span><span class="p"><s class="old"></s>${vnd(m.p)} <span>/ ${m.u}</span></span><div class="mt">${MT.map(([id,l,ic])=>`<button type="button" data-m="${id}" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg>${l}</button>`).join("")}</div><p class="nt"></p><textarea class="ni" rows="3" maxlength="140" placeholder="Ghi chú chế biến" aria-label="Ghi chú chế biến ${m.n}"></textarea><input class="oi" type="text" inputmode="numeric" placeholder="Giá gạch" aria-label="Giá gạch ${m.n}"><div class="qty" data-k="${m.f}"><button type="button" class="mi" aria-label="Bớt ${m.n}">−</button><output>0 ${m.u}</output><button type="button" class="pl" aria-label="Thêm ${m.n}">+</button></div></div></div>`).join("")+`</div>`
+  ).join("") || '<p class="note">Không tìm thấy món phù hợp. Anh chị thử gõ tên khác nhé.</p>';
+  if(typeof paintQty==="function") try{ paintQty(); }catch{}
+  paintAll();
+}
+$("tabs").addEventListener("click",e=>{ const b=e.target.closest("button"); if(b){ tab=b.dataset.t; $("q").value=""; $("q2").value=""; draw(); } });
+$("q").addEventListener("input",draw);
+$("q2").addEventListener("input",()=>{ $("q").value=$("q2").value; draw(); });
+$("q2").addEventListener("focus",()=>{ const m=$("menu"); if(m.getBoundingClientRect().top>innerHeight*.6) m.scrollIntoView({behavior:"smooth"}); });
+$("q2").addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); $("q2").blur(); $("menu").scrollIntoView({behavior:"smooth"}); } });
+
+// thu nhỏ ảnh trước khi tải lên (cạnh dài 1000px, JPEG)
+async function shrink(file,max=1000){
+  const bmp = await createImageBitmap(file);
+  const s = Math.min(1, max/Math.max(bmp.width,bmp.height));
+  const c = document.createElement("canvas"); c.width=Math.round(bmp.width*s); c.height=Math.round(bmp.height*s);
+  c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
+  return await new Promise(r=>c.toBlob(r,"image/jpeg",.85)) || file;
+}
+document.addEventListener("change", async e=>{
+  const inp=e.target; if(inp.type!=="file"||inp.id==="dup"||!inp.files[0]||!assets||!db) return;
+  const box=inp.closest(".ph"), lab=inp.closest(".up"), k=box.dataset.k, txt=lab.firstChild.textContent;
+  lab.classList.add("busy"); lab.firstChild.textContent="Đang tải…";
+  try{
+    const blob = await shrink(inp.files[0]).catch(()=>inp.files[0]);
+    const a = await assets.upload(blob);
+    await db.doc("photos/"+k).set({asset:a.id});
+    PH[k]=a.id; paint(box);
+  }catch(err){ lab.firstChild.textContent="Lỗi, thử lại"; setTimeout(()=>lab.firstChild.textContent=txt,2500); lab.classList.remove("busy"); inp.value=""; return; }
+  lab.firstChild.textContent=txt; lab.classList.remove("busy"); inp.value="";
+});
+document.addEventListener("change", async e=>{
+  const ni=e.target; if(!ni.classList.contains("ni")||!db) return;
+  const it=ni.closest(".item"), k=it.dataset.k, v=ni.value.trim().slice(0,140);
+  if(v) NT[k]=v; else delete NT[k];
+  paintNote(it);
+  try{ if(v) await db.doc("notes/"+k).set({t:v}); else await db.doc("notes/"+k).delete(); }catch{}
+});
+document.addEventListener("click", async e=>{
+  const b=e.target.closest(".mt button"); if(!b||!db||!document.body.classList.contains("edit")) return;
+  const it=b.closest(".item"), k=it.dataset.k, cur=new Set(TG[k] ?? STATIC_TG[k] ?? []);
+  cur.has(b.dataset.m)?cur.delete(b.dataset.m):cur.add(b.dataset.m);
+  const v=MT.map(x=>x[0]).filter(x=>cur.has(x));
+  TG[k]=v; paintTags(it);
+  try{ await db.doc("tags/"+k).set({m:v}); }catch{}
+});
+document.addEventListener("click", async e=>{
+  const b=e.target.closest(".rm"); if(!b||!db) return;
+  const box=b.closest(".ph"), k=box.dataset.k;
+  b.disabled=true;
+  try{ await db.doc("photos/"+k).delete(); delete PH[k]; paint(box); }catch{}
+  b.disabled=false;
+});
+
+document.addEventListener("change", async e=>{
+  const inp=e.target; if(!inp.classList.contains("oi")||!db) return;
+  const it=inp.closest(".item"), k=it.dataset.k, v=parseInt(inp.value.replace(/\D/g,""),10)||0;
+  try{ if(v) await db.doc("prices/"+k).set({old:v}); else await db.doc("prices/"+k).delete(); if(v) OLD[k]=v; else delete OLD[k]; }catch{}
+  paintOld(it);
+});
+// ===== Giấy tờ tự công bố =====
+const STATIC_DOCS = [{"src": "img/docs/1.jpg", "title": "TCB - Gù bò hoa tuyết BOKOBE"}, {"src": "img/docs/2.jpg", "title": "TCB - Lõi vai bò bông tuyết BOKOBE"}, {"src": "img/docs/3.jpg", "title": "TCB - Sườn bò hoa tuyết BOKOBE"}, {"src": "img/docs/4.jpg", "title": "TCB - Thăn ngoại bò bông tuyết BOKOBE"}, {"src": "img/docs/5.jpg", "title": "TCB - Thăn nội mông bò hoa tuyết BOKOBE"}, {"src": "img/docs/6.jpg", "title": "TCB - Ba chỉ bò Úc"}, {"src": "img/docs/7.jpg", "title": "TCB - Bò viên"}, {"src": "img/docs/8.jpg", "title": "TCB - Ba chỉ bò Canada"}]; // gắn cứng: [{src:"img/docs/1.jpg",title:"..."}]
+let DOCS = null; // từ db: [{id,asset,title,t}]
+const docList = () => DOCS ? DOCS.map(d=>({id:d.id,src:"/_blob/"+d.asset,title:d.title||"TCB"})) : STATIC_DOCS;
+function drawDocs(){
+  const L = docList(), tr=$("track"), tk=$("tick");
+  $("docs").classList.toggle("show", L.length>0);
+  $("dempty").style.display = L.length?"none":"";
+  tr.textContent="";
+  const mk = d => { const b=document.createElement("button"); b.type="button"; b.className="doc";
+    const im=document.createElement("img"); im.src=d.src; im.alt=d.title; im.loading="lazy";
+    const s=document.createElement("span"); s.textContent=d.title; b.append(im,s); b.addEventListener("click",()=>openLb(d)); return b; };
+  const reps = L.length ? Math.max(2, Math.ceil(8/L.length)*2) : 0;
+  for(let r=0;r<reps;r++) L.forEach(d=>tr.appendChild(mk(d)));
+  tk.classList.toggle("run", L.length>0);
+  tk.style.setProperty("--d", Math.max(20, reps*L.length*3)+"s");
+  const dl=$("dlist"); dl.textContent="";
+  if(DOCS) DOCS.forEach(d=>{
+    const row=document.createElement("div"); row.className="row";
+    const inp=document.createElement("input"); inp.type="text"; inp.value=d.title||""; inp.placeholder="TCB - Tên sản phẩm"; inp.setAttribute("aria-label","Tên giấy tờ");
+    inp.addEventListener("change",()=>db.doc("docs/"+d.id).update({title:inp.value.trim()}).catch(()=>{}));
+    const del=document.createElement("button"); del.type="button"; del.textContent="Xóa";
+    del.addEventListener("click",()=>db.doc("docs/"+d.id).delete().catch(()=>{}));
+    row.append(inp,del); dl.appendChild(row);
+  });
+}
+// ===== Feedback thật của khách =====
+const STATIC_RV = []; // gắn cứng: [{src:"img/rv/1.jpg",title:"..."}]
+let RVS = null; // từ db: [{id,asset,title,t}]
+const rvList = () => RVS ? RVS.map(d=>({id:d.id,src:"/_blob/"+d.asset,title:d.title||""})) : STATIC_RV;
+function drawRv(){
+  const L = rvList(), tr=$("rtrack"), tk=$("rtick");
+  $("rv").classList.toggle("show", L.length>0);
+  $("rempty").style.display = L.length?"none":"";
+  tr.textContent="";
+  const mk = d => { const b=document.createElement("button"); b.type="button"; b.className="rvc";
+    const im=document.createElement("img"); im.src=d.src; im.alt=d.title||"Feedback khách hàng"; im.loading="lazy";
+    const s=document.createElement("span"); s.textContent=d.title; b.append(im,s); b.addEventListener("click",()=>openLb({src:d.src,title:d.title||"Feedback khách hàng"})); return b; };
+  const reps = L.length ? Math.max(2, Math.ceil(6/L.length)*2) : 0;
+  for(let r=0;r<reps;r++) L.forEach(d=>tr.appendChild(mk(d)));
+  tk.classList.toggle("run", L.length>0);
+  tk.style.setProperty("--d", Math.max(24, reps*L.length*4)+"s");
+  const dl=$("rlist"); dl.textContent="";
+  if(RVS) RVS.forEach(d=>{
+    const row=document.createElement("div"); row.className="row";
+    const inp=document.createElement("input"); inp.type="text"; inp.value=d.title||""; inp.placeholder="Ghi chú ngắn (vd: Chị Hoa · Bò BOKOBE)"; inp.setAttribute("aria-label","Ghi chú feedback");
+    inp.addEventListener("change",()=>db.doc("reviews/"+d.id).update({title:inp.value.trim().slice(0,80)}).catch(()=>{}));
+    const del=document.createElement("button"); del.type="button"; del.textContent="Xóa";
+    del.addEventListener("click",()=>db.doc("reviews/"+d.id).delete().catch(()=>{}));
+    row.append(inp,del); dl.appendChild(row);
+  });
+}
+$("rup").addEventListener("change", async e=>{
+  e.stopPropagation();
+  const fs=[...e.target.files]; if(!fs.length||!assets||!db) return;
+  const lab=e.target.closest(".up"), txt=lab.firstChild.textContent; lab.classList.add("busy");
+  let i=0, bad=0;
+  for(const f of fs){
+    lab.firstChild.textContent=`Đang tải ${++i}/${fs.length}…`;
+    try{ const blob=await shrink(f,1400).catch(()=>f); const a=await assets.upload(blob); const t=Date.now(); await db.doc("reviews/"+t+"-"+i).set({asset:a.id,title:"",t}); }
+    catch{ bad++; }
+  }
+  if(bad){ lab.firstChild.textContent=`Lỗi ${bad} ảnh, thử lại`; await new Promise(r=>setTimeout(r,2500)); }
+  lab.firstChild.textContent=txt; lab.classList.remove("busy"); e.target.value="";
+});
+function openLb(d){ const lb=$("lb"); lb.querySelector("img").src=d.src; lb.querySelector("img").alt=d.title; lb.querySelector("p").textContent=d.title; lb.classList.add("on"); lb.querySelector("button").focus(); }
+$("lb").addEventListener("click",e=>{ if(e.target.tagName!=="IMG") $("lb").classList.remove("on"); });
+addEventListener("keydown",e=>{ if(e.key==="Escape") $("lb").classList.remove("on"); });
+$("dup").addEventListener("change", async e=>{
+  e.stopPropagation();
+  const fs=[...e.target.files]; if(!fs.length||!assets||!db) return;
+  const lab=e.target.closest(".up"), txt=lab.firstChild.textContent; lab.classList.add("busy");
+  let i=0, bad=0;
+  for(const f of fs){
+    lab.firstChild.textContent=`Đang tải ${++i}/${fs.length}…`;
+    try{ const blob=await shrink(f,1600).catch(()=>f); const a=await assets.upload(blob); const t=Date.now(); await db.doc("docs/"+t+"-"+i).set({asset:a.id,title:"TCB - ",t}); }
+    catch{ bad++; }
+  }
+  if(bad){ lab.firstChild.textContent=`Lỗi ${bad} ảnh, thử lại`; await new Promise(r=>setTimeout(r,2500)); }
+  lab.firstChild.textContent=txt; lab.classList.remove("busy"); e.target.value="";
+});
+drawDocs(); drawRv();
+
+// ===== Giỏ hàng & đặt hàng =====
+// Link Google Apps Script nhận đơn (để trống = chỉ chép đơn gửi Messenger)
+const ORDER_URL = "https://script.google.com/macros/s/AKfycbxIylCSzbGqmhgyagpRHdN9_Q453L69wWSYoVrTsikELKDt7MYX8ovPgzRTZ1uSGT6i/exec";
+// 34 tỉnh/thành và 3.321 phường/xã mới (Nghị quyết 202/2025/QH15, hiệu lực 1/7/2025)
+const DVHC = {"TP. Hồ Chí Minh":["Phường An Hội Tây","Phường An Hội Đông","Phường An Khánh","Phường An Lạc","Phường An Nhơn","Phường An Phú","Phường An Phú Đông","Phường An Đông","Phường Bảy Hiền","Phường Bà Rịa","Phường Bàn Cờ","Phường Bình Cơ","Phường Bình Dương","Phường Bình Hòa","Phường Bình Hưng Hòa","Phường Bình Lợi Trung","Phường Bình Phú","Phường Bình Quới","Phường Bình Thạnh","Phường Bình Thới","Phường Bình Tiên","Phường Bình Trưng","Phường Bình Trị Đông","Phường Bình Tân","Phường Bình Tây","Phường Bình Đông","Phường Bến Cát","Phường Bến Thành","Phường Chánh Hiệp","Phường Chánh Hưng","Phường Chánh Phú Hòa","Phường Chợ Lớn","Phường Chợ Quán","Phường Cát Lái","Phường Cầu Kiệu","Phường Cầu Ông Lãnh","Phường Diên Hồng","Phường Dĩ An","Phường Gia Định","Phường Gò Vấp","Phường Hạnh Thông","Phường Hiệp Bình","Phường Hòa Bình","Phường Hòa Hưng","Phường Hòa Lợi","Phường Khánh Hội","Phường Linh Xuân","Phường Long Bình","Phường Long Hương","Phường Long Nguyên","Phường Long Phước","Phường Long Trường","Phường Lái Thiêu","Phường Minh Phụng","Phường Nhiêu Lộc","Phường Phú An","Phường Phú Lâm","Phường Phú Lợi","Phường Phú Mỹ","Phường Phú Nhuận","Phường Phú Thuận","Phường Phú Thạnh","Phường Phú Thọ","Phường Phú Thọ Hòa","Phường Phú Định","Phường Phước Long","Phường Phước Thắng","Phường Rạch Dừa","Phường Sài Gòn","Phường Tam Bình","Phường Tam Long","Phường Tam Thắng","Phường Thuận An","Phường Thuận Giao","Phường Thông Tây Hội","Phường Thạnh Mỹ Tây","Phường Thới An","Phường Thới Hòa","Phường Thủ Dầu Một","Phường Thủ Đức","Phường Trung Mỹ Tây","Phường Tân Bình","Phường Tân Hiệp","Phường Tân Hòa","Phường Tân Hưng","Phường Tân Hải","Phường Tân Khánh","Phường Tân Mỹ","Phường Tân Phú","Phường Tân Phước","Phường Tân Sơn","Phường Tân Sơn Hòa","Phường Tân Sơn Nhất","Phường Tân Sơn Nhì","Phường Tân Thuận","Phường Tân Thành","Phường Tân Thới Hiệp","Phường Tân Tạo","Phường Tân Uyên","Phường Tân Đông Hiệp","Phường Tân Định","Phường Tây Nam","Phường Tây Thạnh","Phường Tăng Nhơn Phú","Phường Vĩnh Hội","Phường Vĩnh Tân","Phường Vũng Tàu","Phường Vườn Lài","Phường Xóm Chiếu","Phường Xuân Hòa","Phường Đông Hòa","Phường Đông Hưng Thuận","Phường Đức Nhuận","Xã An Long","Xã An Nhơn Tây","Xã An Thới Đông","Xã Bà Điểm","Xã Bàu Bàng","Xã Bàu Lâm","Xã Bình Chánh","Xã Bình Châu","Xã Bình Giã","Xã Bình Hưng","Xã Bình Khánh","Xã Bình Lợi","Xã Bình Mỹ","Xã Bắc Tân Uyên","Xã Châu Pha","Xã Châu Đức","Xã Cần Giờ","Xã Củ Chi","Xã Dầu Tiếng","Xã Hiệp Phước","Xã Hòa Hiệp","Xã Hòa Hội","Xã Hóc Môn","Xã Hưng Long","Xã Hồ Tràm","Xã Kim Long","Xã Long Hòa","Xã Long Hải","Xã Long Sơn","Xã Long Điền","Xã Minh Thạnh","Xã Nghĩa Thành","Xã Ngãi Giao","Xã Nhuận Đức","Xã Nhà Bè","Xã Phú Giáo","Xã Phú Hòa Đông","Xã Phước Hòa","Xã Phước Hải","Xã Phước Thành","Xã Thanh An","Xã Thái Mỹ","Xã Thường Tân","Xã Thạnh An","Xã Trừ Văn Thố","Xã Tân An Hội","Xã Tân Nhựt","Xã Tân Vĩnh Lộc","Xã Vĩnh Lộc","Xã Xuyên Mộc","Xã Xuân Sơn","Xã Xuân Thới Sơn","Xã Đông Thạnh","Xã Đất Đỏ","Đặc khu Côn Đảo"],"An Giang":["Phường Bình Đức","Phường Chi Lăng","Phường Châu Đốc","Phường Hà Tiên","Phường Long Phú","Phường Long Xuyên","Phường Mỹ Thới","Phường Rạch Giá","Phường Thới Sơn","Phường Tân Châu","Phường Tô Châu","Phường Tịnh Biên","Phường Vĩnh Thông","Phường Vĩnh Tế","Xã An Biên","Xã An Châu","Xã An Cư","Xã An Minh","Xã An Phú","Xã Ba Chúc","Xã Bình An","Xã Bình Giang","Xã Bình Hòa","Xã Bình Mỹ","Xã Bình Sơn","Xã Bình Thạnh Đông","Xã Châu Phong","Xã Châu Phú","Xã Châu Thành","Xã Chợ Mới","Xã Chợ Vàm","Xã Cô Tô","Xã Cù Lao Giêng","Xã Cần Đăng","Xã Giang Thành","Xã Giồng Riềng","Xã Gò Quao","Xã Hòa Hưng","Xã Hòa Lạc","Xã Hòa Thuận","Xã Hòa Điền","Xã Hòn Nghệ","Xã Hòn Đất","Xã Hội An","Xã Khánh Bình","Xã Kiên Lương","Xã Long Kiến","Xã Long Thạnh","Xã Long Điền","Xã Mỹ Hòa Hưng","Xã Mỹ Thuận","Xã Mỹ Đức","Xã Ngọc Chúc","Xã Nhơn Hội","Xã Nhơn Mỹ","Xã Núi Cấm","Xã Phú An","Xã Phú Hòa","Xã Phú Hữu","Xã Phú Lâm","Xã Phú Tân","Xã Sơn Hải","Xã Sơn Kiên","Xã Thoại Sơn","Xã Thạnh Hưng","Xã Thạnh Lộc","Xã Thạnh Mỹ Tây","Xã Thạnh Đông","Xã Tiên Hải","Xã Tri Tôn","Xã Tân An","Xã Tân Hiệp","Xã Tân Hội","Xã Tân Thạnh","Xã Tây Phú","Xã Tây Yên","Xã U Minh Thượng","Xã Vân Khánh","Xã Vĩnh An","Xã Vĩnh Bình","Xã Vĩnh Gia","Xã Vĩnh Hanh","Xã Vĩnh Hòa","Xã Vĩnh Hòa Hưng","Xã Vĩnh Hậu","Xã Vĩnh Phong","Xã Vĩnh Thuận","Xã Vĩnh Thạnh Trung","Xã Vĩnh Trạch","Xã Vĩnh Tuy","Xã Vĩnh Xương","Xã Vĩnh Điều","Xã Óc Eo","Xã Ô Lâm","Xã Đông Hòa","Xã Đông Hưng","Xã Đông Thái","Xã Định Hòa","Xã Định Mỹ","Đặc khu Kiên Hải","Đặc khu Phú Quốc","Đặc khu Thổ Châu"],"Bắc Ninh":["Phường Bắc Giang","Phường Bồng Lai","Phường Chũ","Phường Cảnh Thụy","Phường Hạp Lĩnh","Phường Kinh Bắc","Phường Mão Điền","Phường Nam Sơn","Phường Nhân Hòa","Phường Ninh Xá","Phường Nếnh","Phường Phù Khê","Phường Phương Liễu","Phường Phượng Sơn","Phường Quế Võ","Phường Song Liễu","Phường Tam Sơn","Phường Thuận Thành","Phường Tiền Phong","Phường Trí Quả","Phường Trạm Lộ","Phường Tân An","Phường Tân Tiến","Phường Từ Sơn","Phường Tự Lạn","Phường Việt Yên","Phường Vân Hà","Phường Võ Cường","Phường Vũ Ninh","Phường Yên Dũng","Phường Đa Mai","Phường Đào Viên","Phường Đồng Nguyên","Xã An Lạc","Xã Biên Sơn","Xã Biển Động","Xã Bảo Đài","Xã Bắc Lũng","Xã Bố Hạ","Xã Cao Đức","Xã Chi Lăng","Xã Cẩm Lý","Xã Dương Hưu","Xã Gia Bình","Xã Hiệp Hòa","Xã Hoàng Vân","Xã Hợp Thịnh","Xã Kiên Lao","Xã Kép","Xã Liên Bão","Xã Lâm Thao","Xã Lương Tài","Xã Lạng Giang","Xã Lục Nam","Xã Lục Ngạn","Xã Lục Sơn","Xã Mỹ Thái","Xã Nam Dương","Xã Nghĩa Phương","Xã Ngọc Thiện","Xã Nhân Thắng","Xã Nhã Nam","Xã Phù Lãng","Xã Phúc Hòa","Xã Phật Tích","Xã Quang Trung","Xã Sa Lý","Xã Sơn Hải","Xã Sơn Động","Xã Tam Giang","Xã Tam Tiến","Xã Tam Đa","Xã Tiên Du","Xã Tiên Lục","Xã Trung Chính","Xã Trung Kênh","Xã Trường Sơn","Xã Tuấn Đạo","Xã Tân Chi","Xã Tân Dĩnh","Xã Tân Sơn","Xã Tân Yên","Xã Tây Yên Tử","Xã Vân Sơn","Xã Văn Môn","Xã Xuân Cẩm","Xã Xuân Lương","Xã Yên Phong","Xã Yên Thế","Xã Yên Trung","Xã Yên Định","Xã Đèo Gia","Xã Đông Cứu","Xã Đông Phú","Xã Đại Lai","Xã Đại Sơn","Xã Đại Đồng","Xã Đồng Kỳ","Xã Đồng Việt"],"Cao Bằng":["Phường Nùng Trí Cao","Phường Thục Phán","Phường Tân Giang","Xã Bạch Đằng","Xã Bảo Lâm","Xã Bảo Lạc","Xã Bế Văn Đàn","Xã Ca Thành","Xã Canh Tân","Xã Cô Ba","Xã Cần Yên","Xã Cốc Pàng","Xã Huy Giáp","Xã Hà Quảng","Xã Hòa An","Xã Hưng Đạo","Xã Hạ Lang","Xã Hạnh Phúc","Xã Khánh Xuân","Xã Kim Đồng","Xã Lý Bôn","Xã Lý Quốc","Xã Lũng Nặm","Xã Minh Khai","Xã Minh Tâm","Xã Nam Quang","Xã Nam Tuấn","Xã Nguyên Bình","Xã Nguyễn Huệ","Xã Phan Thanh","Xã Phục Hòa","Xã Quang Hán","Xã Quang Long","Xã Quang Trung","Xã Quảng Lâm","Xã Quảng Uyên","Xã Sơn Lộ","Xã Tam Kim","Xã Thanh Long","Xã Thành Công","Xã Thông Nông","Xã Thạch An","Xã Trà Lĩnh","Xã Trùng Khánh","Xã Trường Hà","Xã Tĩnh Túc","Xã Tổng Cọt","Xã Vinh Quý","Xã Xuân Trường","Xã Yên Thổ","Xã Đoài Dương","Xã Đàm Thủy","Xã Đình Phong","Xã Đông Khê","Xã Độc Lập","Xã Đức Long"],"Cà Mau":["Phường An Xuyên","Phường Bạc Liêu","Phường Giá Rai","Phường Hiệp Thành","Phường Hòa Thành","Phường Láng Tròn","Phường Lý Văn Lâm","Phường Tân Thành","Phường Vĩnh Trạch","Xã An Trạch","Xã Biển Bạch","Xã Châu Thới","Xã Cái Nước","Xã Cái Đôi Vàm","Xã Gành Hào","Xã Hòa Bình","Xã Hưng Hội","Xã Hưng Mỹ","Xã Hồ Thị Kỷ","Xã Hồng Dân","Xã Khánh An","Xã Khánh Bình","Xã Khánh Hưng","Xã Khánh Lâm","Xã Long Điền","Xã Lương Thế Trân","Xã Nguyễn Phích","Xã Nguyễn Việt Khái","Xã Ninh Quới","Xã Ninh Thạnh Lợi","Xã Năm Căn","Xã Phan Ngọc Hiển","Xã Phong Hiệp","Xã Phong Thạnh","Xã Phú Mỹ","Xã Phú Tân","Xã Phước Long","Xã Quách Phẩm","Xã Sông Đốc","Xã Tam Giang","Xã Thanh Tùng","Xã Thới Bình","Xã Trí Phải","Xã Trần Phán","Xã Trần Văn Thời","Xã Tân Hưng","Xã Tân Lộc","Xã Tân Thuận","Xã Tân Tiến","Xã Tân Ân","Xã Tạ An Khương","Xã U Minh","Xã Vĩnh Hậu","Xã Vĩnh Lộc","Xã Vĩnh Lợi","Xã Vĩnh Mỹ","Xã Vĩnh Phước","Xã Vĩnh Thanh","Xã Đá Bạc","Xã Đông Hải","Xã Đất Mũi","Xã Đất Mới","Xã Đầm Dơi","Xã Định Thành"],"Gia Lai":["Phường An Bình","Phường An Khê","Phường An Nhơn","Phường An Nhơn Bắc","Phường An Nhơn Nam","Phường An Nhơn Đông","Phường An Phú","Phường Ayun Pa","Phường Bình Định","Phường Bồng Sơn","Phường Diên Hồng","Phường Hoài Nhơn","Phường Hoài Nhơn Bắc","Phường Hoài Nhơn Nam","Phường Hoài Nhơn Tây","Phường Hoài Nhơn Đông","Phường Hội Phú","Phường Pleiku","Phường Quy Nhơn","Phường Quy Nhơn Bắc","Phường Quy Nhơn Nam","Phường Quy Nhơn Tây","Phường Quy Nhơn Đông","Phường Tam Quan","Phường Thống Nhất","Xã Al Bá","Xã An Hòa","Xã An Lão","Xã An Lương","Xã An Nhơn Tây","Xã An Toàn","Xã An Vinh","Xã Ayun","Xã Biển Hồ","Xã Bàu Cạn","Xã Bình An","Xã Bình Dương","Xã Bình Hiệp","Xã Bình Khê","Xã Bình Phú","Xã Bờ Ngoong","Xã Canh Liên","Xã Canh Vinh","Xã Chơ Long","Xã Chư A Thai","Xã Chư Krey","Xã Chư Prông","Xã Chư Păh","Xã Chư Pưh","Xã Chư Sê","Xã Cát Tiến","Xã Cửu An","Xã Gào","Xã Hoài Ân","Xã Hra","Xã Hòa Hội","Xã Hội Sơn","Xã Ia Boòng","Xã Ia Băng","Xã Ia Chia","Xã Ia Dom","Xã Ia Dreh","Xã Ia Dơk","Xã Ia Grai","Xã Ia Hiao","Xã Ia Hrung","Xã Ia Hrú","Xã Ia Khươl","Xã Ia Ko","Xã Ia Krái","Xã Ia Krêl","Xã Ia Le","Xã Ia Ly","Xã Ia Lâu","Xã Ia Mơ","Xã Ia Nan","Xã Ia O","Xã Ia Pa","Xã Ia Phí","Xã Ia Pia","Xã Ia Pnôn","Xã Ia Púch","Xã Ia Rbol","Xã Ia Rsai","Xã Ia Sao","Xã Ia Tul","Xã Ia Tôr","Xã Kbang","Xã KDang","Xã Kim Sơn","Xã Kon Chiêng","Xã Kon Gang","Xã Krong","Xã Kông Bơ La","Xã Kông Chro","Xã Lơ Pang","Xã Mang Yang","Xã Ngô Mây","Xã Nhơn Châu","Xã Phù Cát","Xã Phù Mỹ","Xã Phù Mỹ Bắc","Xã Phù Mỹ Nam","Xã Phù Mỹ Tây","Xã Phù Mỹ Đông","Xã Phú Thiện","Xã Phú Túc","Xã Pờ Tó","Xã SRó","Xã Sơn Lang","Xã Tuy Phước","Xã Tuy Phước Bắc","Xã Tuy Phước Tây","Xã Tuy Phước Đông","Xã Tây Sơn","Xã Tơ Tung","Xã Uar","Xã Vân Canh","Xã Vĩnh Quang","Xã Vĩnh Sơn","Xã Vĩnh Thạnh","Xã Vĩnh Thịnh","Xã Vạn Đức","Xã Xuân An","Xã Ya Hội","Xã Ya Ma","Xã Ân Hảo","Xã Ân Tường","Xã Đak Pơ","Xã Đak Rong","Xã Đak Sơmei","Xã Đak Đoa","Xã Đăk Song","Xã Đề Gi","Xã Đức Cơ"],"Hà Tĩnh":["Phường Bắc Hồng Lĩnh","Phường Hoành Sơn","Phường Hà Huy Tập","Phường Hải Ninh","Phường Nam Hồng Lĩnh","Phường Sông Trí","Phường Thành Sen","Phường Trần Phú","Phường Vũng Áng","Xã Can Lộc","Xã Cẩm Bình","Xã Cẩm Duệ","Xã Cẩm Hưng","Xã Cẩm Lạc","Xã Cẩm Trung","Xã Cẩm Xuyên","Xã Cổ Đạm","Xã Gia Hanh","Xã Hà Linh","Xã Hương Bình","Xã Hương Khê","Xã Hương Phố","Xã Hương Sơn","Xã Hương Xuân","Xã Hương Đô","Xã Hồng Lộc","Xã Kim Hoa","Xã Kỳ Anh","Xã Kỳ Hoa","Xã Kỳ Khang","Xã Kỳ Lạc","Xã Kỳ Thượng","Xã Kỳ Văn","Xã Kỳ Xuân","Xã Lộc Hà","Xã Mai Hoa","Xã Mai Phụ","Xã Nghi Xuân","Xã Phúc Trạch","Xã Sơn Giang","Xã Sơn Hồng","Xã Sơn Kim 1","Xã Sơn Kim 2","Xã Sơn Tiến","Xã Sơn Tây","Xã Thiên Cầm","Xã Thượng Đức","Xã Thạch Hà","Xã Thạch Khê","Xã Thạch Lạc","Xã Thạch Xuân","Xã Tiên Điền","Xã Toàn Lưu","Xã Trường Lưu","Xã Tùng Lộc","Xã Tứ Mỹ","Xã Việt Xuyên","Xã Vũ Quang","Xã Xuân Lộc","Xã Yên Hòa","Xã Đan Hải","Xã Đông Kinh","Xã Đồng Lộc","Xã Đồng Tiến","Xã Đức Minh","Xã Đức Quang","Xã Đức Thịnh","Xã Đức Thọ","Xã Đức Đồng"],"Hưng Yên":["Phường Hồng Châu","Phường Mỹ Hào","Phường Phố Hiến","Phường Sơn Nam","Phường Thái Bình","Phường Thượng Hồng","Phường Trà Lý","Phường Trần Hưng Đạo","Phường Trần Lãm","Phường Vũ Phúc","Phường Đường Hào","Xã A Sào","Xã Bình Nguyên","Xã Bình Thanh","Xã Bình Định","Xã Bắc Thái Ninh","Xã Bắc Thụy Anh","Xã Bắc Tiên Hưng","Xã Bắc Đông Hưng","Xã Bắc Đông Quan","Xã Châu Ninh","Xã Chí Minh","Xã Diên Hà","Xã Hiệp Cường","Xã Hoàn Long","Xã Hoàng Hoa Thám","Xã Hưng Hà","Xã Hưng Phú","Xã Hồng Minh","Xã Hồng Quang","Xã Hồng Vũ","Xã Khoái Châu","Xã Kiến Xương","Xã Long Hưng","Xã Lê Lợi","Xã Lê Quý Đôn","Xã Lương Bằng","Xã Lạc Đạo","Xã Minh Thọ","Xã Mễ Sở","Xã Nam Cường","Xã Nam Thái Ninh","Xã Nam Thụy Anh","Xã Nam Tiên Hưng","Xã Nam Tiền Hải","Xã Nam Đông Hưng","Xã Nghĩa Dân","Xã Nghĩa Trụ","Xã Nguyễn Du","Xã Nguyễn Trãi","Xã Nguyễn Văn Linh","Xã Ngọc Lâm","Xã Ngự Thiên","Xã Như Quỳnh","Xã Phạm Ngũ Lão","Xã Phụ Dực","Xã Phụng Công","Xã Quang Hưng","Xã Quang Lịch","Xã Quỳnh An","Xã Quỳnh Phụ","Xã Thái Ninh","Xã Thái Thụy","Xã Thư Trì","Xã Thư Vũ","Xã Thần Khê","Xã Thụy Anh","Xã Tiên Hoa","Xã Tiên Hưng","Xã Tiên La","Xã Tiên Lữ","Xã Tiên Tiến","Xã Tiền Hải","Xã Triệu Việt Vương","Xã Trà Giang","Xã Tân Hưng","Xã Tân Thuận","Xã Tân Tiến","Xã Tây Thái Ninh","Xã Tây Thụy Anh","Xã Tây Tiền Hải","Xã Tống Trân","Xã Việt Tiến","Xã Việt Yên","Xã Văn Giang","Xã Vũ Quý","Xã Vũ Thư","Xã Vũ Tiên","Xã Vạn Xuân","Xã Xuân Trúc","Xã Yên Mỹ","Xã Ái Quốc","Xã Ân Thi","Xã Đoàn Đào","Xã Đông Hưng","Xã Đông Quan","Xã Đông Thái Ninh","Xã Đông Thụy Anh","Xã Đông Tiên Hưng","Xã Đông Tiền Hải","Xã Đại Đồng","Xã Đồng Bằng","Xã Đồng Châu","Xã Đức Hợp"],"Khánh Hòa":["Phường Ba Ngòi","Phường Bảo An","Phường Bắc Cam Ranh","Phường Bắc Nha Trang","Phường Cam Linh","Phường Cam Ranh","Phường Hòa Thắng","Phường Nam Nha Trang","Phường Nha Trang","Phường Ninh Chử","Phường Ninh Hòa","Phường Phan Rang","Phường Tây Nha Trang","Phường Đô Vinh","Phường Đông Hải","Phường Đông Ninh Hòa","Xã Anh Dũng","Xã Bác Ái","Xã Bác Ái Tây","Xã Bác Ái Đông","Xã Bắc Khánh Vĩnh","Xã Bắc Ninh Hòa","Xã Cam An","Xã Cam Hiệp","Xã Cam Lâm","Xã Cà Ná","Xã Công Hải","Xã Diên Khánh","Xã Diên Lâm","Xã Diên Lạc","Xã Diên Thọ","Xã Diên Điền","Xã Hòa Trí","Xã Khánh Sơn","Xã Khánh Vĩnh","Xã Lâm Sơn","Xã Mỹ Sơn","Xã Nam Cam Ranh","Xã Nam Khánh Vĩnh","Xã Nam Ninh Hòa","Xã Ninh Hải","Xã Ninh Phước","Xã Ninh Sơn","Xã Phước Dinh","Xã Phước Hà","Xã Phước Hậu","Xã Phước Hữu","Xã Suối Dầu","Xã Suối Hiệp","Xã Thuận Bắc","Xã Thuận Nam","Xã Trung Khánh Vĩnh","Xã Tu Bông","Xã Tân Định","Xã Tây Khánh Sơn","Xã Tây Khánh Vĩnh","Xã Tây Ninh Hòa","Xã Vĩnh Hải","Xã Vạn Hưng","Xã Vạn Ninh","Xã Vạn Thắng","Xã Xuân Hải","Xã Đông Khánh Sơn","Xã Đại Lãnh","Đặc khu Trường Sa"],"Lai Châu":["Phường Tân Phong","Phường Đoàn Kết","Xã Bum Nưa","Xã Bum Tở","Xã Bình Lư","Xã Bản Bo","Xã Dào San","Xã Hua Bum","Xã Hồng Thu","Xã Khoen On","Xã Khun Há","Xã Khổng Lào","Xã Lê Lợi","Xã Mù Cả","Xã Mường Khoa","Xã Mường Kim","Xã Mường Mô","Xã Mường Than","Xã Mường Tè","Xã Nậm Cuổi","Xã Nậm Hàng","Xã Nậm Mạ","Xã Nậm Sỏ","Xã Nậm Tăm","Xã Pa Tần","Xã Pa Ủ","Xã Phong Thổ","Xã Pu Sam Cáp","Xã Pắc Ta","Xã Sin Suối Hồ","Xã Sì Lở Lầu","Xã Sìn Hồ","Xã Than Uyên","Xã Thu Lũm","Xã Tà Tổng","Xã Tân Uyên","Xã Tả Lèng","Xã Tủa Sín Chải"],"Lào Cai":["Phường Cam Đường","Phường Cầu Thia","Phường Lào Cai","Phường Nam Cường","Phường Nghĩa Lộ","Phường Sa Pa","Phường Trung Tâm","Phường Văn Phú","Phường Yên Bái","Phường Âu Lâu","Xã A Mú Sung","Xã Bát Xát","Xã Bản Hồ","Xã Bản Liền","Xã Bản Lầu","Xã Bản Xèo","Xã Bảo Hà","Xã Bảo Nhai","Xã Bảo Thắng","Xã Bảo Yên","Xã Bảo Ái","Xã Bắc Hà","Xã Cao Sơn","Xã Chiềng Ken","Xã Châu Quế","Xã Chấn Thịnh","Xã Chế Tạo","Xã Cát Thịnh","Xã Cảm Nhân","Xã Cốc Lầu","Xã Cốc San","Xã Dương Quỳ","Xã Dền Sáng","Xã Gia Hội","Xã Gia Phú","Xã Hưng Khánh","Xã Hạnh Phúc","Xã Hợp Thành","Xã Khao Mang","Xã Khánh Hòa","Xã Khánh Yên","Xã Lao Chải","Xã Liên Sơn","Xã Lâm Giang","Xã Lâm Thượng","Xã Lùng Phình","Xã Lương Thịnh","Xã Lục Yên","Xã Minh Lương","Xã Mỏ Vàng","Xã Mù Cang Chải","Xã Mường Lai","Xã Mường Bo","Xã Mường Hum","Xã Mường Khương","Xã Mậu A","Xã Nghĩa Tâm","Xã Nghĩa Đô","Xã Ngũ Chỉ Sơn","Xã Nậm Chày","Xã Nậm Có","Xã Nậm Xé","Xã Pha Long","Xã Phong Dụ Hạ","Xã Phong Dụ Thượng","Xã Phong Hải","Xã Phúc Lợi","Xã Phình Hồ","Xã Phúc Khánh","Xã Púng Luông","Xã Quy Mông","Xã Si Ma Cai","Xã Sín Chéng","Xã Sơn Lương","Xã Thác Bà","Xã Thượng Bằng La","Xã Thượng Hà","Xã Trạm Tấu","Xã Trấn Yên","Xã Trịnh Tường","Xã Tú Lệ","Xã Tà Xi Láng","Xã Tân Hợp","Xã Tân Lĩnh","Xã Tả Củ Tỷ","Xã Tả Phìn","Xã Tả Van","Xã Tằng Loỏng","Xã Việt Hồng","Xã Võ Lao","Xã Văn Bàn","Xã Văn Chấn","Xã Xuân Ái","Xã Xuân Hòa","Xã Xuân Quang","Xã Y Tý","Xã Yên Bình","Xã Yên Thành","Xã Đông Cuông"],"Lâm Đồng":["Phường 1 Bảo Lộc","Phường 2 Bảo Lộc","Phường 3 Bảo Lộc","Phường B'Lao","Phường Bình Thuận","Phường Bắc Gia Nghĩa","Phường Cam Ly - Đà Lạt","Phường Hàm Thắng","Phường La Gi","Phường Lang Biang - Đà Lạt","Phường Lâm Viên - Đà Lạt","Phường Mũi Né","Phường Nam Gia Nghĩa","Phường Phan Thiết","Phường Phú Thủy","Phường Phước Hội","Phường Tiến Thành","Phường Xuân Hương - Đà Lạt","Phường Xuân Trường - Đà Lạt","Phường Đông Gia Nghĩa","Xã Bảo Lâm 1","Xã Bảo Lâm 2","Xã Bảo Lâm 3","Xã Bảo Lâm 4","Xã Bảo Lâm 5","Xã Bảo Thuận","Xã Bắc Bình","Xã Bắc Ruộng","Xã Cát Tiên","Xã Cát Tiên 2","Xã Cát Tiên 3","Xã Cư Jút","Xã D'Ran","Xã Di Linh","Xã Gia Hiệp","Xã Hiệp Thạnh","Xã Hoài Đức","Xã Hàm Kiệm","Xã Hàm Liêm","Xã Hàm Thuận","Xã Hàm Thuận Bắc","Xã Hàm Thuận Nam","Xã Hàm Thạnh","Xã Hàm Tân","Xã Hòa Bắc","Xã Hòa Ninh","Xã Hòa Thắng","Xã Hải Ninh","Xã Hồng Sơn","Xã Hồng Thái","Xã Ka Đô","Xã Kiến Đức","Xã Krông Nô","Xã La Dạ","Xã Liên Hương","Xã Lương Sơn","Xã Lạc Dương","Xã Nam Ban Lâm Hà","Xã Nam Dong","Xã Nam Hà Lâm Hà","Xã Nam Thành","Xã Nam Đà","Xã Nghị Đức","Xã Nhân Cơ","Xã Ninh Gia","Xã Nâm Nung","Xã Phan Rí Cửa","Xã Phan Sơn","Xã Phú Sơn Lâm Hà","Xã Phúc Thọ Lâm Hà","Xã Quảng Hòa","Xã Quảng Khê","Xã Quảng Lập","Xã Quảng Phú","Xã Quảng Sơn","Xã Quảng Trực","Xã Quảng Tân","Xã Quảng Tín","Xã Suối Kiết","Xã Sông Lũy","Xã Sơn Mỹ","Xã Sơn Điền","Xã Thuận An","Xã Thuận Hạnh","Xã Trà Tân","Xã Trường Xuân","Xã Tuy Phong","Xã Tuy Đức","Xã Tuyên Quang","Xã Tà Hine","Xã Tà Năng","Xã Tà Đùng","Xã Tánh Linh","Xã Tân Hà Lâm Hà","Xã Tân Hải","Xã Tân Hội","Xã Tân Lập","Xã Tân Minh","Xã Tân Thành","Xã Vĩnh Hảo","Xã Đam Rông 1","Xã Đam Rông 2","Xã Đam Rông 3","Xã Đam Rông 4","Xã Đinh Trang Thượng","Xã Đinh Văn Lâm Hà","Xã Đông Giang","Xã Đơn Dương","Xã Đạ Huoai","Xã Đạ Huoai 2","Xã Đạ Huoai 3","Xã Đạ Tẻh","Xã Đạ Tẻh 2","Xã Đạ Tẻh 3","Xã Đắk Mil","Xã Đắk Song","Xã Đắk Sắk","Xã Đắk Wil","Xã Đồng Kho","Xã Đức An","Xã Đức Linh","Xã Đức Lập","Xã Đức Trọng","Đặc khu Phú Quý"],"Lạng Sơn":["Phường Kỳ Lừa","Phường Lương Văn Tri","Phường Tam Thanh","Phường Đông Kinh","Xã Ba Sơn","Xã Bình Gia","Xã Bắc Sơn","Xã Bằng Mạc","Xã Cai Kinh","Xã Cao Lộc","Xã Chi Lăng","Xã Chiến Thắng","Xã Châu Sơn","Xã Công Sơn","Xã Hoa Thám","Xã Hoàng Văn Thụ","Xã Hưng Vũ","Xã Hồng Phong","Xã Hội Hoan","Xã Hữu Liên","Xã Hữu Lũng","Xã Khuất Xá","Xã Kháng Chiến","Xã Khánh Khê","Xã Kiên Mộc","Xã Lộc Bình","Xã Lợi Bác","Xã Mẫu Sơn","Xã Na Dương","Xã Na Sầm","Xã Nhân Lý","Xã Nhất Hòa","Xã Quan Sơn","Xã Quý Hòa","Xã Quốc Khánh","Xã Quốc Việt","Xã Thiện Hòa","Xã Thiện Long","Xã Thiện Thuật","Xã Thiện Tân","Xã Thái Bình","Xã Thất Khê","Xã Thống Nhất","Xã Thụy Hùng","Xã Tri Lễ","Xã Tràng Định","Xã Tuấn Sơn","Xã Tân Thành","Xã Tân Tiến","Xã Tân Tri","Xã Tân Văn","Xã Tân Đoàn","Xã Vân Nham","Xã Văn Lãng","Xã Văn Quan","Xã Vũ Lăng","Xã Vũ Lễ","Xã Vạn Linh","Xã Xuân Dương","Xã Yên Bình","Xã Yên Phúc","Xã Điềm He","Xã Đoàn Kết","Xã Đình Lập","Xã Đồng Đăng"],"Nghệ An":["Phường Cửa Lò","Phường Hoàng Mai","Phường Quỳnh Mai","Phường Thành Vinh","Phường Thái Hòa","Phường Trường Vinh","Phường Tân Mai","Phường Tây Hiếu","Phường Vinh Hưng","Phường Vinh Lộc","Phường Vinh Phú","Xã An Châu","Xã Anh Sơn","Xã Anh Sơn Đông","Xã Bình Chuẩn","Xã Bình Minh","Xã Bích Hào","Xã Bạch Hà","Xã Bạch Ngọc","Xã Bắc Lý","Xã Cam Phục","Xã Chiêu Lưu","Xã Châu Bình","Xã Châu Hồng","Xã Châu Khê","Xã Châu Lộc","Xã Châu Tiến","Xã Con Cuông","Xã Cát Ngạn","Xã Diễn Châu","Xã Giai Lạc","Xã Giai Xuân","Xã Hoa Quân","Xã Huồi Tụ","Xã Hùng Chân","Xã Hùng Châu","Xã Hưng Nguyên","Xã Hưng Nguyên Nam","Xã Hạnh Lâm","Xã Hải Châu","Xã Hải Lộc","Xã Hợp Minh","Xã Hữu Khuông","Xã Hữu Kiệm","Xã Keng Đu","Xã Kim Bảng","Xã Kim Liên","Xã Lam Thành","Xã Lương Sơn","Xã Lượng Minh","Xã Minh Châu","Xã Minh Hợp","Xã Môn Sơn","Xã Mường Chọng","Xã Mường Ham","Xã Mường Lống","Xã Mường Quàng","Xã Mường Típ","Xã Mường Xén","Xã Mậu Thạch","Xã Mỹ Lý","Xã Na Loi","Xã Na Ngoi","Xã Nam Đàn","Xã Nga My","Xã Nghi Lộc","Xã Nghĩa Hành","Xã Nghĩa Hưng","Xã Nghĩa Khánh","Xã Nghĩa Lâm","Xã Nghĩa Lộc","Xã Nghĩa Mai","Xã Nghĩa Thọ","Xã Nghĩa Đàn","Xã Nghĩa Đồng","Xã Nhân Hòa","Xã Nhôn Mai","Xã Nậm Cắn","Xã Phúc Lộc","Xã Quan Thành","Xã Quang Đồng","Xã Quảng Châu","Xã Quế Phong","Xã Quỳ Châu","Xã Quỳ Hợp","Xã Quỳnh Anh","Xã Quỳnh Lưu","Xã Quỳnh Phú","Xã Quỳnh Sơn","Xã Quỳnh Tam","Xã Quỳnh Thắng","Xã Quỳnh Văn","Xã Sơn Lâm","Xã Tam Hợp","Xã Tam Quang","Xã Tam Thái","Xã Tam Đồng","Xã Thiên Nhẫn","Xã Thuần Trung","Xã Thành Bình Thọ","Xã Thông Thụ","Xã Thần Lĩnh","Xã Tiên Đồng","Xã Tiền Phong","Xã Tri Lễ","Xã Trung Lộc","Xã Tân An","Xã Tân Châu","Xã Tân Kỳ","Xã Tân Phú","Xã Tương Dương","Xã Vân Du","Xã Vân Tụ","Xã Văn Hiến","Xã Văn Kiều","Xã Vĩnh Tường","Xã Vạn An","Xã Xuân Lâm","Xã Yên Hòa","Xã Yên Na","Xã Yên Thành","Xã Yên Trung","Xã Yên Xuân","Xã Đô Lương","Xã Đông Hiếu","Xã Đông Lộc","Xã Đông Thành","Xã Đại Huệ","Xã Đại Đồng","Xã Đức Châu"],"Ninh Bình":["Phường Châu Sơn","Phường Duy Hà","Phường Duy Tiên","Phường Duy Tân","Phường Hoa Lư","Phường Hà Nam","Phường Hồng Quang","Phường Kim Bảng","Phường Kim Thanh","Phường Liêm Tuyền","Phường Lê Hồ","Phường Lý Thường Kiệt","Phường Mỹ Lộc","Phường Nam Hoa Lư","Phường Nam Định","Phường Nguyễn Úy","Phường Phù Vân","Phường Phủ Lý","Phường Tam Chúc","Phường Tam Điệp","Phường Thiên Trường","Phường Thành Nam","Phường Tiên Sơn","Phường Trung Sơn","Phường Trường Thi","Phường Tây Hoa Lư","Phường Vị Khê","Phường Yên Sơn","Phường Yên Thắng","Phường Đông A","Phường Đông Hoa Lư","Phường Đồng Văn","Xã Bình An","Xã Bình Giang","Xã Bình Lục","Xã Bình Minh","Xã Bình Mỹ","Xã Bình Sơn","Xã Bắc Lý","Xã Chất Bình","Xã Cát Thành","Xã Cúc Phương","Xã Cổ Lễ","Xã Gia Hưng","Xã Gia Lâm","Xã Gia Phong","Xã Gia Trấn","Xã Gia Tường","Xã Gia Viễn","Xã Gia Vân","Xã Giao Bình","Xã Giao Hòa","Xã Giao Hưng","Xã Giao Minh","Xã Giao Ninh","Xã Giao Phúc","Xã Giao Thủy","Xã Hiển Khánh","Xã Hải An","Xã Hải Anh","Xã Hải Hưng","Xã Hải Hậu","Xã Hải Quang","Xã Hải Thịnh","Xã Hải Tiến","Xã Hải Xuân","Xã Hồng Phong","Xã Khánh Hội","Xã Khánh Nhạc","Xã Khánh Thiện","Xã Khánh Trung","Xã Kim Sơn","Xã Kim Đông","Xã Lai Thành","Xã Liêm Hà","Xã Liên Minh","Xã Lý Nhân","Xã Minh Thái","Xã Minh Tân","Xã Nam Hồng","Xã Nam Lý","Xã Nam Minh","Xã Nam Ninh","Xã Nam Trực","Xã Nam Xang","Xã Nam Đồng","Xã Nghĩa Hưng","Xã Nghĩa Lâm","Xã Nghĩa Sơn","Xã Nho Quan","Xã Nhân Hà","Xã Ninh Cường","Xã Ninh Giang","Xã Phong Doanh","Xã Phát Diệm","Xã Phú Long","Xã Phú Sơn","Xã Quang Hưng","Xã Quang Thiện","Xã Quỳnh Lưu","Xã Quỹ Nhất","Xã Rạng Đông","Xã Thanh Bình","Xã Thanh Liêm","Xã Thanh Lâm","Xã Thanh Sơn","Xã Trần Thương","Xã Trực Ninh","Xã Tân Minh","Xã Tân Thanh","Xã Vĩnh Trụ","Xã Vũ Dương","Xã Vạn Thắng","Xã Vụ Bản","Xã Xuân Giang","Xã Xuân Hưng","Xã Xuân Hồng","Xã Xuân Trường","Xã Yên Cường","Xã Yên Khánh","Xã Yên Mô","Xã Yên Mạc","Xã Yên Từ","Xã Yên Đồng","Xã Ý Yên","Xã Đại Hoàng","Xã Định Hóa","Xã Đồng Thái","Xã Đồng Thịnh"],"Phú Thọ":["Phường Hòa Bình","Phường Kỳ Sơn","Phường Nông Trang","Phường Phong Châu","Phường Phú Thọ","Phường Phúc Yên","Phường Thanh Miếu","Phường Thống Nhất","Phường Tân Hòa","Phường Việt Trì","Phường Vân Phú","Phường Vĩnh Phúc","Phường Vĩnh Yên","Phường Xuân Hòa","Phường Âu Cơ","Xã An Bình","Xã An Nghĩa","Xã Bao La","Xã Bình Nguyên","Xã Bình Phú","Xã Bình Tuyền","Xã Bình Xuyên","Xã Bản Nguyên","Xã Bằng Luân","Xã Cao Dương","Xã Cao Phong","Xã Cao Sơn","Xã Chân Mộng","Xã Chí Tiên","Xã Chí Đám","Xã Cẩm Khê","Xã Cự Đồng","Xã Dân Chủ","Xã Dũng Tiến","Xã Hiền Lương","Xã Hiền Quan","Xã Hoàng An","Xã Hoàng Cương","Xã Hy Cương","Xã Hùng Việt","Xã Hương Cần","Xã Hạ Hòa","Xã Hải Lựu","Xã Hội Thịnh","Xã Hợp Kim","Xã Hợp Lý","Xã Khả Cửu","Xã Kim Bôi","Xã Lai Đồng","Xã Liên Châu","Xã Liên Hòa","Xã Liên Minh","Xã Liên Sơn","Xã Long Cốc","Xã Lâm Thao","Xã Lương Sơn","Xã Lạc Lương","Xã Lạc Sơn","Xã Lạc Thủy","Xã Lập Thạch","Xã Mai Châu","Xã Mai Hạ","Xã Minh Hòa","Xã Minh Đài","Xã Mường Bi","Xã Mường Hoa","Xã Mường Thàng","Xã Mường Vang","Xã Mường Động","Xã Nguyệt Đức","Xã Ngọc Sơn","Xã Nhân Nghĩa","Xã Nật Sơn","Xã Phù Ninh","Xã Phùng Nguyên","Xã Phú Khê","Xã Phú Mỹ","Xã Pà Cò","Xã Quy Đức","Xã Quyết Thắng","Xã Quảng Yên","Xã Sông Lô","Xã Sơn Lương","Xã Sơn Đông","Xã Tam Dương","Xã Tam Dương Bắc","Xã Tam Hồng","Xã Tam Nông","Xã Tam Sơn","Xã Tam Đảo","Xã Thanh Ba","Xã Thanh Sơn","Xã Thanh Thủy","Xã Thu Cúc","Xã Thung Nai","Xã Thái Hòa","Xã Thượng Cốc","Xã Thượng Long","Xã Thịnh Minh","Xã Thọ Văn","Xã Thổ Tang","Xã Tiên Lương","Xã Tiên Lữ","Xã Tiền Phong","Xã Toàn Thắng","Xã Trung Sơn","Xã Trạm Thản","Xã Tu Vũ","Xã Tân Lạc","Xã Tân Mai","Xã Tân Pheo","Xã Tân Sơn","Xã Tây Cốc","Xã Tề Lỗ","Xã Vân Bán","Xã Vân Sơn","Xã Võ Miếu","Xã Văn Lang","Xã Văn Miếu","Xã Vĩnh An","Xã Vĩnh Chân","Xã Vĩnh Hưng","Xã Vĩnh Phú","Xã Vĩnh Thành","Xã Vĩnh Tường","Xã Vạn Xuân","Xã Xuân Lãng","Xã Xuân Lũng","Xã Xuân Viên","Xã Xuân Đài","Xã Yên Kỳ","Xã Yên Lãng","Xã Yên Lạc","Xã Yên Lập","Xã Yên Phú","Xã Yên Sơn","Xã Yên Thủy","Xã Yên Trị","Xã Đan Thượng","Xã Đoan Hùng","Xã Đà Bắc","Xã Đào Xá","Xã Đông Thành","Xã Đại Đình","Xã Đại Đồng","Xã Đạo Trù","Xã Đồng Lương","Xã Đức Nhàn"],"Quảng Ngãi":["Phường Cẩm Thành","Phường Kon Tum","Phường Nghĩa Lộ","Phường Sa Huỳnh","Phường Trà Câu","Phường Trương Quang Trọng","Phường Đăk Bla","Phường Đăk Cấm","Phường Đức Phổ","Xã An Phú","Xã Ba Dinh","Xã Ba Gia","Xã Ba Tô","Xã Ba Tơ","Xã Ba Vinh","Xã Ba Vì","Xã Ba Xa","Xã Ba Động","Xã Bình Chương","Xã Bình Minh","Xã Bình Sơn","Xã Bờ Y","Xã Cà Đam","Xã Dục Nông","Xã Ia Chim","Xã Ia Tơi","Xã Ia Đal","Xã Khánh Cường","Xã Kon Braih","Xã Kon Plông","Xã Kon Đào","Xã Long Phụng","Xã Lân Phong","Xã Minh Long","Xã Mô Rai","Xã Măng Bút","Xã Măng Ri","Xã Măng Đen","Xã Mỏ Cày","Xã Mộ Đức","Xã Nghĩa Giang","Xã Nghĩa Hành","Xã Nguyễn Nghiêm","Xã Ngọc Linh","Xã Ngọk Bay","Xã Ngọk Réo","Xã Ngọk Tụ","Xã Phước Giang","Xã Rờ Kơi","Xã Sa Bình","Xã Sa Loong","Xã Sa Thầy","Xã Sơn Hà","Xã Sơn Hạ","Xã Sơn Kỳ","Xã Sơn Linh","Xã Sơn Mai","Xã Sơn Thủy","Xã Sơn Tây","Xã Sơn Tây Hạ","Xã Sơn Tây Thượng","Xã Sơn Tịnh","Xã Thanh Bồng","Xã Thiện Tín","Xã Thọ Phong","Xã Trà Bồng","Xã Trà Giang","Xã Trường Giang","Xã Tu Mơ Rông","Xã Tây Trà","Xã Tây Trà Bồng","Xã Tư Nghĩa","Xã Tịnh Khê","Xã Vạn Tường","Xã Vệ Giang","Xã Xốp","Xã Ya Ly","Xã Đình Cương","Xã Đông Sơn","Xã Đông Trà Bồng","Xã Đăk Hà","Xã Đăk Kôi","Xã Đăk Long","Xã Đăk Mar","Xã Đăk Môn","Xã Đăk Plô","Xã Đăk Pxi","Xã Đăk Pék","Xã Đăk Rve","Xã Đăk Rơ Wa","Xã Đăk Sao","Xã Đăk Tô","Xã Đăk Tờ Kan","Xã Đăk Ui","Xã Đặng Thùy Trâm","Đặc khu Lý Sơn"],"Quảng Ninh":["Phường An Sinh","Phường Bãi Cháy","Phường Bình Khê","Phường Cao Xanh","Phường Cẩm Phả","Phường Cửa Ông","Phường Hiệp Hòa","Phường Hoàng Quế","Phường Hoành Bồ","Phường Hà An","Phường Hà Lầm","Phường Hà Tu","Phường Hạ Long","Phường Hồng Gai","Phường Liên Hòa","Phường Móng Cái 1","Phường Móng Cái 2","Phường Móng Cái 3","Phường Mông Dương","Phường Mạo Khê","Phường Phong Cốc","Phường Quang Hanh","Phường Quảng Yên","Phường Tuần Châu","Phường Uông Bí","Phường Việt Hưng","Phường Vàng Danh","Phường Yên Tử","Phường Đông Mai","Phường Đông Triều","Xã Ba Chẽ","Xã Bình Liêu","Xã Cái Chiên","Xã Hoành Mô","Xã Hải Hòa","Xã Hải Lạng","Xã Hải Ninh","Xã Hải Sơn","Xã Kỳ Thượng","Xã Lương Minh","Xã Lục Hồn","Xã Quảng Hà","Xã Quảng La","Xã Quảng Tân","Xã Quảng Đức","Xã Thống Nhất","Xã Tiên Yên","Xã Vĩnh Thực","Xã Điền Xá","Xã Đông Ngũ","Xã Đường Hoa","Xã Đầm Hà","Đặc khu Cô Tô","Đặc khu Vân Đồn"],"Quảng Trị":["Phường Ba Đồn","Phường Bắc Gianh","Phường Nam Đông Hà","Phường Quảng Trị","Phường Đông Hà","Phường Đồng Hới","Phường Đồng Sơn","Phường Đồng Thuận","Xã A Dơi","Xã Ba Lòng","Xã Bắc Trạch","Xã Bến Hải","Xã Bến Quan","Xã Bố Trạch","Xã Cam Hồng","Xã Cam Lộ","Xã Cồn Tiên","Xã Cửa Tùng","Xã Cửa Việt","Xã Diên Sanh","Xã Dân Hóa","Xã Gio Linh","Xã Hiếu Giang","Xã Hoàn Lão","Xã Hòa Trạch","Xã Hướng Hiệp","Xã Hướng Lập","Xã Hướng Phùng","Xã Hải Lăng","Xã Khe Sanh","Xã Kim Ngân","Xã Kim Phú","Xã Kim Điền","Xã La Lay","Xã Lao Bảo","Xã Lìa","Xã Lệ Ninh","Xã Lệ Thủy","Xã Minh Hóa","Xã Mỹ Thủy","Xã Nam Ba Đồn","Xã Nam Cửa Việt","Xã Nam Gianh","Xã Nam Hải Lăng","Xã Nam Trạch","Xã Ninh Châu","Xã Phong Nha","Xã Phú Trạch","Xã Quảng Ninh","Xã Quảng Trạch","Xã Sen Ngư","Xã Thượng Trạch","Xã Triệu Bình","Xã Triệu Cơ","Xã Triệu Phong","Xã Trung Thuần","Xã Trường Ninh","Xã Trường Phú","Xã Trường Sơn","Xã Tuyên Bình","Xã Tuyên Hóa","Xã Tuyên Lâm","Xã Tuyên Phú","Xã Tuyên Sơn","Xã Tà Rụt","Xã Tân Gianh","Xã Tân Lập","Xã Tân Mỹ","Xã Tân Thành","Xã Vĩnh Hoàng","Xã Vĩnh Linh","Xã Vĩnh Thủy","Xã Vĩnh Định","Xã Ái Tử","Xã Đakrông","Xã Đông Trạch","Xã Đồng Lê","Đặc khu Cồn Cỏ"],"Sơn La":["Phường Chiềng An","Phường Chiềng Cơi","Phường Chiềng Sinh","Phường Mộc Châu","Phường Mộc Sơn","Phường Thảo Nguyên","Phường Tô Hiệu","Phường Vân Sơn","Xã Bình Thuận","Xã Bó Sinh","Xã Bắc Yên","Xã Chiềng Hoa","Xã Chiềng Hặc","Xã Chiềng Khoong","Xã Chiềng Khương","Xã Chiềng La","Xã Chiềng Lao","Xã Chiềng Mai","Xã Chiềng Mung","Xã Chiềng Sung","Xã Chiềng Sơ","Xã Chiềng Sơn","Xã Chiềng Sại","Xã Co Mạ","Xã Gia Phù","Xã Huổi Một","Xã Kim Bon","Xã Long Hẹ","Xã Lóng Phiêng","Xã Lóng Sập","Xã Mai Sơn","Xã Muổi Nọi","Xã Mường Bang","Xã Mường Bám","Xã Mường Bú","Xã Mường Chanh","Xã Mường Chiên","Xã Mường Cơi","Xã Mường Giôn","Xã Mường Hung","Xã Mường Khiêng","Xã Mường La","Xã Mường Lèo","Xã Mường Lạn","Xã Mường Lầm","Xã Mường Sại","Xã Mường É","Xã Ngọc Chiến","Xã Nậm Lầu","Xã Nậm Ty","Xã Phiêng Cằm","Xã Phiêng Khoài","Xã Phiêng Pằn","Xã Phù Yên","Xã Púng Bánh","Xã Pắc Ngà","Xã Quỳnh Nhai","Xã Song Khủa","Xã Suối Tọ","Xã Sông Mã","Xã Sốp Cộp","Xã Thuận Châu","Xã Tà Hộc","Xã Tà Xùa","Xã Tân Phong","Xã Tân Yên","Xã Tô Múa","Xã Tường Hạ","Xã Tạ Khoa","Xã Vân Hồ","Xã Xuân Nha","Xã Xím Vàng","Xã Yên Châu","Xã Yên Sơn","Xã Đoàn Kết"],"TP. Cần Thơ":["Phường An Bình","Phường Bình Thủy","Phường Cái Khế","Phường Cái Răng","Phường Hưng Phú","Phường Khánh Hòa","Phường Long Bình","Phường Long Mỹ","Phường Long Phú 1","Phường Long Tuyền","Phường Mỹ Quới","Phường Mỹ Xuyên","Phường Ngã Bảy","Phường Ngã Năm","Phường Ninh Kiều","Phường Phú Lợi","Phường Phước Thới","Phường Sóc Trăng","Phường Thuận Hưng","Phường Thốt Nốt","Phường Thới An Đông","Phường Thới Long","Phường Trung Nhứt","Phường Tân An","Phường Tân Lộc","Phường Vĩnh Châu","Phường Vĩnh Phước","Phường Vị Thanh","Phường Vị Tân","Phường Ô Môn","Phường Đại Thành","Xã An Lạc Thôn","Xã An Ninh","Xã An Thạnh","Xã Châu Thành","Xã Cù Lao Dung","Xã Cờ Đỏ","Xã Gia Hòa","Xã Hiệp Hưng","Xã Hòa An","Xã Hòa Tú","Xã Hỏa Lựu","Xã Hồ Đắc Kiện","Xã Kế Sách","Xã Lai Hòa","Xã Liêu Tú","Xã Long Hưng","Xã Long Phú","Xã Lâm Tân","Xã Lương Tâm","Xã Lịch Hội Thượng","Xã Mỹ Hương","Xã Mỹ Phước","Xã Mỹ Tú","Xã Ngọc Tố","Xã Nhu Gia","Xã Nhơn Mỹ","Xã Nhơn Ái","Xã Phong Nẫm","Xã Phong Điền","Xã Phú Hữu","Xã Phú Lộc","Xã Phú Tâm","Xã Phương Bình","Xã Phụng Hiệp","Xã Thuận Hòa","Xã Thạnh An","Xã Thạnh Hòa","Xã Thạnh Phú","Xã Thạnh Quới","Xã Thạnh Thới An","Xã Thạnh Xuân","Xã Thới An Hội","Xã Thới Hưng","Xã Thới Lai","Xã Trung Hưng","Xã Trường Khánh","Xã Trường Long","Xã Trường Long Tây","Xã Trường Thành","Xã Trường Xuân","Xã Trần Đề","Xã Tài Văn","Xã Tân Bình","Xã Tân Hòa","Xã Tân Long","Xã Tân Phước Hưng","Xã Tân Thạnh","Xã Vĩnh Hải","Xã Vĩnh Lợi","Xã Vĩnh Thuận Đông","Xã Vĩnh Thạnh","Xã Vĩnh Trinh","Xã Vĩnh Tường","Xã Vĩnh Viễn","Xã Vị Thanh 1","Xã Vị Thủy","Xã Xà Phiên","Xã Đông Hiệp","Xã Đông Phước","Xã Đông Thuận","Xã Đại Hải","Xã Đại Ngãi"],"TP. Huế":["Phường An Cựu","Phường Dương Nỗ","Phường Hóa Châu","Phường Hương An","Phường Hương Thủy","Phường Hương Trà","Phường Kim Long","Phường Kim Trà","Phường Mỹ Thượng","Phường Phong Dinh","Phường Phong Phú","Phường Phong Quảng","Phường Phong Thái","Phường Phong Điền","Phường Phú Bài","Phường Phú Xuân","Phường Thanh Thủy","Phường Thuận An","Phường Thuận Hóa","Phường Thủy Xuân","Phường Vỹ Dạ","Xã A Lưới 1","Xã A Lưới 2","Xã A Lưới 3","Xã A Lưới 4","Xã A Lưới 5","Xã Bình Điền","Xã Chân Mây - Lăng Cô","Xã Hưng Lộc","Xã Khe Tre","Xã Long Quảng","Xã Lộc An","Xã Nam Đông","Xã Phú Hồ","Xã Phú Lộc","Xã Phú Vang","Xã Phú Vinh","Xã Quảng Điền","Xã Vinh Lộc","Xã Đan Điền"],"TP. Hà Nội":["Phường Ba Đình","Phường Bạch Mai","Phường Bồ Đề","Phường Chương Mỹ","Phường Cầu Giấy","Phường Cửa Nam","Phường Dương Nội","Phường Giảng Võ","Phường Hai Bà Trưng","Phường Hoàn Kiếm","Phường Hoàng Liệt","Phường Hoàng Mai","Phường Hà Đông","Phường Hồng Hà","Phường Khương Đình","Phường Kim Liên","Phường Kiến Hưng","Phường Long Biên","Phường Láng","Phường Lĩnh Nam","Phường Nghĩa Đô","Phường Ngọc Hà","Phường Phú Diễn","Phường Phú Lương","Phường Phú Thượng","Phường Phúc Lợi","Phường Phương Liệt","Phường Sơn Tây","Phường Thanh Liệt","Phường Thanh Xuân","Phường Thượng Cát","Phường Tây Hồ","Phường Tây Mỗ","Phường Tây Tựu","Phường Tùng Thiện","Phường Tương Mai","Phường Từ Liêm","Phường Việt Hưng","Phường Văn Miếu - Quốc Tử Giám","Phường Vĩnh Hưng","Phường Vĩnh Tuy","Phường Xuân Phương","Phường Xuân Đỉnh","Phường Yên Hòa","Phường Yên Nghĩa","Phường Yên Sở","Phường Ô Chợ Dừa","Phường Đông Ngạc","Phường Đại Mỗ","Phường Định Công","Phường Đống Đa","Xã An Khánh","Xã Ba Vì","Xã Bát Tràng","Xã Bình Minh","Xã Bất Bạt","Xã Chuyên Mỹ","Xã Chương Dương","Xã Cổ Đô","Xã Dân Hòa","Xã Dương Hòa","Xã Gia Lâm","Xã Hoài Đức","Xã Hát Môn","Xã Hòa Lạc","Xã Hòa Phú","Xã Hòa Xá","Xã Hưng Đạo","Xã Hương Sơn","Xã Hạ Bằng","Xã Hồng Sơn","Xã Hồng Vân","Xã Kim Anh","Xã Kiều Phú","Xã Liên Minh","Xã Minh Châu","Xã Mê Linh","Xã Mỹ Đức","Xã Nam Phù","Xã Ngọc Hồi","Xã Nội Bài","Xã Phù Đổng","Xã Phú Cát","Xã Phú Nghĩa","Xã Phú Xuyên","Xã Phúc Lộc","Xã Phúc Sơn","Xã Phúc Thịnh","Xã Phúc Thọ","Xã Phượng Dực","Xã Quang Minh","Xã Quảng Bị","Xã Quảng Oai","Xã Quốc Oai","Xã Suối Hai","Xã Sóc Sơn","Xã Sơn Đồng","Xã Tam Hưng","Xã Thanh Oai","Xã Thanh Trì","Xã Thiên Lộc","Xã Thuận An","Xã Thư Lâm","Xã Thường Tín","Xã Thượng Phúc","Xã Thạch Thất","Xã Tiến Thắng","Xã Trung Giã","Xã Trần Phú","Xã Tây Phương","Xã Vân Đình","Xã Vĩnh Thanh","Xã Vật Lại","Xã Xuân Mai","Xã Yên Bài","Xã Yên Lãng","Xã Yên Xuân","Xã Ô Diên","Xã Đa Phúc","Xã Đan Phượng","Xã Đoài Phương","Xã Đông Anh","Xã Đại Thanh","Xã Đại Xuyên","Xã Ứng Hòa","Xã Ứng Thiên"],"TP. Hải Phòng":["Phường An Biên","Phường An Dương","Phường An Hải","Phường An Phong","Phường Bạch Đằng","Phường Bắc An Phụ","Phường Chu Văn An","Phường Chí Linh","Phường Dương Kinh","Phường Gia Viên","Phường Hòa Bình","Phường Hưng Đạo","Phường Hải An","Phường Hải Dương","Phường Hồng An","Phường Hồng Bàng","Phường Kinh Môn","Phường Kiến An","Phường Lê Chân","Phường Lê Thanh Nghị","Phường Lê Ích Mộc","Phường Lê Đại Hành","Phường Lưu Kiếm","Phường Nam Triệu","Phường Nam Đồ Sơn","Phường Nam Đồng","Phường Nguyễn Trãi","Phường Nguyễn Đại Năng","Phường Ngô Quyền","Phường Nhị Chiểu","Phường Phù Liễn","Phường Phạm Sư Mạnh","Phường Thiên Hương","Phường Thành Đông","Phường Thạch Khôi","Phường Thủy Nguyên","Phường Trần Hưng Đạo","Phường Trần Liễu","Phường Trần Nhân Tông","Phường Tân Hưng","Phường Tứ Minh","Phường Việt Hòa","Phường Ái Quốc","Phường Đông Hải","Phường Đồ Sơn","Xã An Hưng","Xã An Khánh","Xã An Lão","Xã An Phú","Xã An Quang","Xã An Thành","Xã An Trường","Xã Bình Giang","Xã Bắc Thanh Miện","Xã Chí Minh","Xã Chấn Hưng","Xã Cẩm Giang","Xã Cẩm Giàng","Xã Gia Lộc","Xã Gia Phúc","Xã Hà Bắc","Xã Hà Nam","Xã Hà Tây","Xã Hà Đông","Xã Hùng Thắng","Xã Hải Hưng","Xã Hồng Châu","Xã Hợp Tiến","Xã Khúc Thừa Dụ","Xã Kim Thành","Xã Kiến Hưng","Xã Kiến Hải","Xã Kiến Minh","Xã Kiến Thụy","Xã Kẻ Sặt","Xã Lai Khê","Xã Lạc Phượng","Xã Mao Điền","Xã Nam An Phụ","Xã Nam Sách","Xã Nam Thanh Miện","Xã Nghi Dương","Xã Nguyên Giáp","Xã Nguyễn Bỉnh Khiêm","Xã Nguyễn Lương Bằng","Xã Ninh Giang","Xã Phú Thái","Xã Quyết Thắng","Xã Thanh Hà","Xã Thanh Miện","Xã Thái Tân","Xã Thượng Hồng","Xã Tiên Lãng","Xã Tiên Minh","Xã Trường Tân","Xã Trần Phú","Xã Tuệ Tĩnh","Xã Tân An","Xã Tân Kỳ","Xã Tân Minh","Xã Tứ Kỳ","Xã Việt Khê","Xã Vĩnh Am","Xã Vĩnh Bảo","Xã Vĩnh Hòa","Xã Vĩnh Hải","Xã Vĩnh Lại","Xã Vĩnh Thuận","Xã Vĩnh Thịnh","Xã Yết Kiêu","Xã Đường An","Xã Đại Sơn","Đặc khu Bạch Long Vĩ","Đặc khu Cát Hải"],"TP. Đà Nẵng":["Phường An Hải","Phường An Khê","Phường An Thắng","Phường Bàn Thạch","Phường Cẩm Lệ","Phường Hòa Cường","Phường Hòa Khánh","Phường Hòa Xuân","Phường Hương Trà","Phường Hải Châu","Phường Hải Vân","Phường Hội An","Phường Hội An Tây","Phường Hội An Đông","Phường Liên Chiểu","Phường Ngũ Hành Sơn","Phường Quảng Phú","Phường Sơn Trà","Phường Tam Kỳ","Phường Thanh Khê","Phường Điện Bàn","Phường Điện Bàn Bắc","Phường Điện Bàn Đông","Xã Avương","Xã Bà Nà","Xã Bến Giằng","Xã Bến Hiên","Xã Chiên Đàn","Xã Duy Nghĩa","Xã Duy Xuyên","Xã Gò Nổi","Xã Hiệp Đức","Xã Hà Nha","Xã Hòa Tiến","Xã Hòa Vang","Xã Hùng Sơn","Xã Khâm Đức","Xã La Dêê","Xã La Êê","Xã Lãnh Ngọc","Xã Nam Giang","Xã Nam Phước","Xã Nam Trà My","Xã Nông Sơn","Xã Núi Thành","Xã Phú Ninh","Xã Phú Thuận","Xã Phước Chánh","Xã Phước Hiệp","Xã Phước Năng","Xã Phước Thành","Xã Phước Trà","Xã Quế Phước","Xã Quế Sơn","Xã Quế Sơn Trung","Xã Sông Kôn","Xã Sông Vàng","Xã Sơn Cẩm Hà","Xã Tam Anh","Xã Tam Hải","Xã Tam Mỹ","Xã Tam Xuân","Xã Thu Bồn","Xã Thăng An","Xã Thăng Bình","Xã Thăng Phú","Xã Thăng Trường","Xã Thăng Điền","Xã Thượng Đức","Xã Thạnh Bình","Xã Thạnh Mỹ","Xã Tiên Phước","Xã Trà Giáp","Xã Trà Leng","Xã Trà Linh","Xã Trà Liên","Xã Trà My","Xã Trà Tân","Xã Trà Tập","Xã Trà Vân","Xã Trà Đốc","Xã Tân Hiệp","Xã Tây Giang","Xã Tây Hồ","Xã Việt An","Xã Vu Gia","Xã Xuân Phú","Xã Điện Bàn Tây","Xã Đông Giang","Xã Đại Lộc","Xã Đắc Pring","Xã Đồng Dương","Xã Đức Phú","Đặc khu Hoàng Sa"],"Thanh Hóa":["Phường Bỉm Sơn","Phường Hàm Rồng","Phường Hạc Thành","Phường Hải Bình","Phường Hải Lĩnh","Phường Nam Sầm Sơn","Phường Nghi Sơn","Phường Nguyệt Viên","Phường Ngọc Sơn","Phường Quang Trung","Phường Quảng Phú","Phường Sầm Sơn","Phường Trúc Lâm","Phường Tân Dân","Phường Tĩnh Gia","Phường Đào Duy Từ","Phường Đông Quang","Phường Đông Sơn","Phường Đông Tiến","Xã An Nông","Xã Ba Đình","Xã Biện Thượng","Xã Bá Thước","Xã Bát Mọt","Xã Các Sơn","Xã Công Chính","Xã Cẩm Thạch","Xã Cẩm Thủy","Xã Cẩm Tân","Xã Cẩm Tú","Xã Cẩm Vân","Xã Cổ Lũng","Xã Giao An","Xã Hiền Kiệt","Xã Hoa Lộc","Xã Hoạt Giang","Xã Hoằng Châu","Xã Hoằng Giang","Xã Hoằng Hóa","Xã Hoằng Lộc","Xã Hoằng Phú","Xã Hoằng Sơn","Xã Hoằng Thanh","Xã Hoằng Tiến","Xã Hà Long","Xã Hà Trung","Xã Hóa Quỳ","Xã Hậu Lộc","Xã Hồ Vương","Xã Hồi Xuân","Xã Hợp Tiến","Xã Kim Tân","Xã Kiên Thọ","Xã Lam Sơn","Xã Linh Sơn","Xã Luận Thành","Xã Lĩnh Toại","Xã Lưu Vệ","Xã Lương Sơn","Xã Minh Sơn","Xã Mường Chanh","Xã Mường Lát","Xã Mường Lý","Xã Mường Mìn","Xã Mậu Lâm","Xã Na Mèo","Xã Nam Xuân","Xã Nga An","Xã Nga Sơn","Xã Nga Thắng","Xã Nguyệt Ấn","Xã Ngọc Liên","Xã Ngọc Lặc","Xã Ngọc Trạo","Xã Nhi Sơn","Xã Như Thanh","Xã Như Xuân","Xã Nông Cống","Xã Phú Lệ","Xã Phú Xuân","Xã Pù Luông","Xã Pù Nhi","Xã Quan Sơn","Xã Quang Chiểu","Xã Quý Lương","Xã Quý Lộc","Xã Quảng Bình","Xã Quảng Chính","Xã Quảng Ngọc","Xã Quảng Ninh","Xã Quảng Yên","Xã Sao Vàng","Xã Sơn Thủy","Xã Sơn Điện","Xã Tam Chung","Xã Tam Lư","Xã Tam Thanh","Xã Thanh Kỳ","Xã Thanh Phong","Xã Thanh Quân","Xã Thiên Phủ","Xã Thiết Ống","Xã Thiệu Hóa","Xã Thiệu Quang","Xã Thiệu Tiến","Xã Thiệu Toán","Xã Thiệu Trung","Xã Thành Vinh","Xã Thăng Bình","Xã Thường Xuân","Xã Thượng Ninh","Xã Thạch Bình","Xã Thạch Lập","Xã Thạch Quảng","Xã Thắng Lộc","Xã Thắng Lợi","Xã Thọ Bình","Xã Thọ Long","Xã Thọ Lập","Xã Thọ Ngọc","Xã Thọ Phú","Xã Thọ Xuân","Xã Tiên Trang","Xã Triệu Lộc","Xã Triệu Sơn","Xã Trung Chính","Xã Trung Hạ","Xã Trung Lý","Xã Trung Sơn","Xã Trung Thành","Xã Trường Lâm","Xã Trường Văn","Xã Tân Ninh","Xã Tân Thành","Xã Tân Tiến","Xã Tây Đô","Xã Tượng Lĩnh","Xã Tống Sơn","Xã Vân Du","Xã Văn Nho","Xã Văn Phú","Xã Vĩnh Lộc","Xã Vạn Lộc","Xã Vạn Xuân","Xã Xuân Bình","Xã Xuân Chinh","Xã Xuân Du","Xã Xuân Hòa","Xã Xuân Lập","Xã Xuân Thái","Xã Xuân Tín","Xã Yên Khương","Xã Yên Nhân","Xã Yên Ninh","Xã Yên Phú","Xã Yên Thắng","Xã Yên Thọ","Xã Yên Trường","Xã Yên Định","Xã Điền Lư","Xã Điền Quang","Xã Đông Thành","Xã Định Hòa","Xã Định Tân","Xã Đồng Lương","Xã Đồng Tiến"],"Thái Nguyên":["Phường Bá Xuyên","Phường Bách Quang","Phường Bắc Kạn","Phường Gia Sàng","Phường Linh Sơn","Phường Phan Đình Phùng","Phường Phúc Thuận","Phường Phổ Yên","Phường Quan Triều","Phường Quyết Thắng","Phường Sông Công","Phường Trung Thành","Phường Tích Lương","Phường Vạn Xuân","Phường Đức Xuân","Xã An Khánh","Xã Ba Bể","Xã Bình Thành","Xã Bình Yên","Xã Bạch Thông","Xã Bằng Thành","Xã Bằng Vân","Xã Cao Minh","Xã Chợ Mới","Xã Chợ Rã","Xã Chợ Đồn","Xã Côn Minh","Xã Cường Lợi","Xã Cẩm Giàng","Xã Dân Tiến","Xã Hiệp Lực","Xã Hợp Thành","Xã Kha Sơn","Xã Kim Phượng","Xã La Bằng","Xã La Hiên","Xã Lam Vỹ","Xã Na Rì","Xã Nam Cường","Xã Nam Hòa","Xã Nghinh Tường","Xã Nghiên Loan","Xã Nghĩa Tá","Xã Ngân Sơn","Xã Nà Phặc","Xã Phong Quang","Xã Phú Bình","Xã Phú Lương","Xã Phú Lạc","Xã Phú Thịnh","Xã Phú Xuyên","Xã Phú Đình","Xã Phúc Lộc","Xã Phượng Tiến","Xã Phủ Thông","Xã Quang Sơn","Xã Quân Chu","Xã Quảng Bạch","Xã Sảng Mộc","Xã Thanh Mai","Xã Thanh Thịnh","Xã Thành Công","Xã Thượng Minh","Xã Thượng Quan","Xã Thần Sa","Xã Trung Hội","Xã Tràng Xá","Xã Trại Cau","Xã Trần Phú","Xã Tân Cương","Xã Tân Khánh","Xã Tân Kỳ","Xã Tân Thành","Xã Vô Tranh","Xã Võ Nhai","Xã Văn Hán","Xã Văn Lang","Xã Văn Lăng","Xã Vĩnh Thông","Xã Vạn Phú","Xã Xuân Dương","Xã Yên Bình","Xã Yên Phong","Xã Yên Thịnh","Xã Yên Trạch","Xã Điềm Thụy","Xã Đại Phúc","Xã Đại Từ","Xã Định Hóa","Xã Đồng Hỷ","Xã Đồng Phúc","Xã Đức Lương"],"Tuyên Quang":["Phường An Tường","Phường Bình Thuận","Phường Hà Giang 1","Phường Hà Giang 2","Phường Minh Xuân","Phường Mỹ Lâm","Phường Nông Tiến","Xã Bình An","Xã Bình Ca","Xã Bình Xa","Xã Bạch Ngọc","Xã Bạch Xa","Xã Bạch Đích","Xã Bản Máy","Xã Bắc Mê","Xã Bắc Quang","Xã Bằng Hành","Xã Bằng Lang","Xã Cao Bồ","Xã Chiêm Hóa","Xã Cán Tỷ","Xã Côn Lôn","Xã Du Già","Xã Giáp Trung","Xã Hoàng Su Phì","Xã Hàm Yên","Xã Hòa An","Xã Hùng An","Xã Hùng Lợi","Xã Hùng Đức","Xã Hồ Thầu","Xã Hồng Sơn","Xã Hồng Thái","Xã Khuôn Lùng","Xã Khâu Vai","Xã Kim Bình","Xã Kiên Đài","Xã Kiến Thiết","Xã Lao Chải","Xã Linh Hồ","Xã Liên Hiệp","Xã Lâm Bình","Xã Lùng Tám","Xã Lũng Cú","Xã Lũng Phìn","Xã Lực Hành","Xã Minh Ngọc","Xã Minh Quang","Xã Minh Sơn","Xã Minh Thanh","Xã Minh Tân","Xã Mèo Vạc","Xã Mậu Duệ","Xã Nghĩa Thuận","Xã Ngọc Long","Xã Ngọc Đường","Xã Nhữ Khê","Xã Niêm Sơn","Xã Nà Hang","Xã Nấm Dẩn","Xã Nậm Dịch","Xã Phù Lưu","Xã Phú Linh","Xã Phú Lương","Xã Phố Bảng","Xã Pà Vầy Sủ","Xã Pờ Ly Ngài","Xã Quang Bình","Xã Quản Bạ","Xã Quảng Nguyên","Xã Sà Phìn","Xã Sơn Dương","Xã Sơn Thủy","Xã Sơn Vĩ","Xã Sủng Máng","Xã Thanh Thủy","Xã Thuận Hòa","Xã Thàng Tín","Xã Thái Bình","Xã Thái Hòa","Xã Thái Sơn","Xã Thông Nguyên","Xã Thượng Lâm","Xã Thượng Nông","Xã Thượng Sơn","Xã Thắng Mố","Xã Tiên Nguyên","Xã Tiên Yên","Xã Tri Phú","Xã Trung Hà","Xã Trung Sơn","Xã Trung Thịnh","Xã Trường Sinh","Xã Tát Ngà","Xã Tân An","Xã Tân Long","Xã Tân Mỹ","Xã Tân Quang","Xã Tân Thanh","Xã Tân Tiến","Xã Tân Trào","Xã Tân Trịnh","Xã Tùng Bá","Xã Tùng Vài","Xã Việt Lâm","Xã Vĩnh Tuy","Xã Vị Xuyên","Xã Xuân Giang","Xã Xuân Vân","Xã Xín Mần","Xã Yên Cường","Xã Yên Hoa","Xã Yên Lập","Xã Yên Minh","Xã Yên Nguyên","Xã Yên Phú","Xã Yên Sơn","Xã Yên Thành","Xã Đông Thọ","Xã Đường Hồng","Xã Đường Thượng","Xã Đồng Tâm","Xã Đồng Văn","Xã Đồng Yên"],"Tây Ninh":["Phường An Tịnh","Phường Bình Minh","Phường Gia Lộc","Phường Gò Dầu","Phường Hòa Thành","Phường Khánh Hậu","Phường Kiến Tường","Phường Long An","Phường Long Hoa","Phường Ninh Thạnh","Phường Thanh Điền","Phường Trảng Bàng","Phường Tân An","Phường Tân Ninh","Xã An Lục Long","Xã An Ninh","Xã Bình Hiệp","Xã Bình Hòa","Xã Bình Thành","Xã Bình Đức","Xã Bến Cầu","Xã Bến Lức","Xã Châu Thành","Xã Cần Giuộc","Xã Cần Đước","Xã Cầu Khởi","Xã Dương Minh Châu","Xã Hiệp Hòa","Xã Hòa Hội","Xã Hòa Khánh","Xã Hưng Thuận","Xã Hưng Điền","Xã Hảo Đước","Xã Hậu Nghĩa","Xã Hậu Thạnh","Xã Khánh Hưng","Xã Long Cang","Xã Long Chữ","Xã Long Hựu","Xã Long Thuận","Xã Lương Hòa","Xã Lộc Ninh","Xã Mộc Hóa","Xã Mỹ An","Xã Mỹ Hạnh","Xã Mỹ Lệ","Xã Mỹ Lộc","Xã Mỹ Quý","Xã Mỹ Thạnh","Xã Mỹ Yên","Xã Nhơn Hòa Lập","Xã Nhơn Ninh","Xã Nhựt Tảo","Xã Ninh Điền","Xã Phước Chỉ","Xã Phước Lý","Xã Phước Thạnh","Xã Phước Vinh","Xã Phước Vĩnh Tây","Xã Rạch Kiến","Xã Thuận Mỹ","Xã Thạnh Bình","Xã Thạnh Hóa","Xã Thạnh Lợi","Xã Thạnh Phước","Xã Thạnh Đức","Xã Thủ Thừa","Xã Truông Mít","Xã Trà Vong","Xã Tuyên Bình","Xã Tuyên Thạnh","Xã Tân Biên","Xã Tân Châu","Xã Tân Hòa","Xã Tân Hưng","Xã Tân Hội","Xã Tân Long","Xã Tân Lân","Xã Tân Lập","Xã Tân Phú","Xã Tân Thành","Xã Tân Thạnh","Xã Tân Trụ","Xã Tân Tây","Xã Tân Tập","Xã Tân Đông","Xã Tầm Vu","Xã Vàm Cỏ","Xã Vĩnh Châu","Xã Vĩnh Công","Xã Vĩnh Hưng","Xã Vĩnh Thạnh","Xã Đông Thành","Xã Đức Huệ","Xã Đức Hòa","Xã Đức Lập"],"Vĩnh Long":["Phường An Hội","Phường Bình Minh","Phường Bến Tre","Phường Cái Vồn","Phường Duyên Hải","Phường Hòa Thuận","Phường Long Châu","Phường Long Đức","Phường Nguyệt Hóa","Phường Phú Khương","Phường Phú Tân","Phường Phước Hậu","Phường Sơn Đông","Phường Thanh Đức","Phường Trà Vinh","Phường Trường Long Hòa","Phường Tân Hạnh","Phường Tân Ngãi","Phường Đông Thành","Xã An Bình","Xã An Hiệp","Xã An Ngãi Trung","Xã An Phú Tân","Xã An Qui","Xã An Trường","Xã An Định","Xã Ba Tri","Xã Bình Phước","Xã Bình Phú","Xã Bình Đại","Xã Bảo Thạnh","Xã Châu Hòa","Xã Châu Hưng","Xã Châu Thành","Xã Chợ Lách","Xã Càng Long","Xã Cái Ngang","Xã Cái Nhum","Xã Cầu Kè","Xã Cầu Ngang","Xã Giao Long","Xã Giồng Trôm","Xã Hiếu Phụng","Xã Hiếu Thành","Xã Hiệp Mỹ","Xã Hàm Giang","Xã Hòa Bình","Xã Hòa Hiệp","Xã Hòa Minh","Xã Hùng Hòa","Xã Hưng Khánh Trung","Xã Hưng Mỹ","Xã Hưng Nhượng","Xã Hương Mỹ","Xã Long Hiệp","Xã Long Hòa","Xã Long Hồ","Xã Long Hữu","Xã Long Thành","Xã Long Vĩnh","Xã Lưu Nghiệp Anh","Xã Lương Hòa","Xã Lương Phú","Xã Lộc Thuận","Xã Lục Sĩ Thành","Xã Mỏ Cày","Xã Mỹ Chánh Hòa","Xã Mỹ Long","Xã Mỹ Thuận","Xã Ngãi Tứ","Xã Ngũ Lạc","Xã Nhuận Phú Tân","Xã Nhơn Phú","Xã Nhị Long","Xã Nhị Trường","Xã Phong Thạnh","Xã Phú Phụng","Xã Phú Quới","Xã Phú Thuận","Xã Phú Túc","Xã Phước Long","Xã Phước Mỹ Trung","Xã Quới An","Xã Quới Thiện","Xã Quới Điền","Xã Song Lộc","Xã Song Phú","Xã Tam Bình","Xã Tam Ngãi","Xã Thành Thới","Xã Thạnh Hải","Xã Thạnh Phong","Xã Thạnh Phú","Xã Thạnh Phước","Xã Thạnh Trị","Xã Thới Thuận","Xã Tiên Thủy","Xã Tiểu Cần","Xã Trung Hiệp","Xã Trung Ngãi","Xã Trung Thành","Xã Trà Côn","Xã Trà Cú","Xã Trà Ôn","Xã Tân An","Xã Tân Hào","Xã Tân Hòa","Xã Tân Long Hội","Xã Tân Lược","Xã Tân Phú","Xã Tân Quới","Xã Tân Thành Bình","Xã Tân Thủy","Xã Tân Xuân","Xã Tập Ngãi","Xã Tập Sơn","Xã Vinh Kim","Xã Vĩnh Xuân","Xã Vĩnh Thành","Xã Đôn Châu","Xã Đông Hải","Xã Đại An","Xã Đại Điền","Xã Đồng Khởi"],"Điện Biên":["Phường Mường Lay","Phường Mường Thanh","Phường Điện Biên Phủ","Xã Búng Lao","Xã Chiềng Sinh","Xã Chà Tở","Xã Mường Chà","Xã Mường Luân","Xã Mường Lạn","Xã Mường Mùn","Xã Mường Nhà","Xã Mường Nhé","Xã Mường Phăng","Xã Mường Pồn","Xã Mường Toong","Xã Mường Tùng","Xã Mường Ảng","Xã Na Sang","Xã Na Son","Xã Nà Bủng","Xã Nà Hỳ","Xã Nà Tấu","Xã Nậm Nèn","Xã Núa Ngam","Xã Nậm Kè","Xã Pa Ham","Xã Phình Giàng","Xã Pu Nhi","Xã Pú Nhung","Xã Quài Tở","Xã Quảng Lâm","Xã Sam Mứn","Xã Si Pa Phìn","Xã Sáng Nhè","Xã Sín Chải","Xã Sín Thầu","Xã Sính Phình","Xã Thanh An","Xã Thanh Nưa","Xã Thanh Yên","Xã Tuần Giáo","Xã Tìa Dình","Xã Tủa Chùa","Xã Tủa Thàng","Xã Xa Dung"],"Đắk Lắk":["Phường Buôn Hồ","Phường Buôn Ma Thuột","Phường Bình Kiến","Phường Cư Bao","Phường Ea Kao","Phường Hòa Hiệp","Phường Phú Yên","Phường Sông Cầu","Phường Thành Nhất","Phường Tuy Hòa","Phường Tân An","Phường Tân Lập","Phường Xuân Đài","Phường Đông Hòa","Xã Buôn Đôn","Xã Cuôr Đăng","Xã Cư M’gar","Xã Cư M’ta","Xã Cư Prao","Xã Cư Pui","Xã Cư Pơng","Xã Cư Yang","Xã Dang Kang","Xã Dliê Ya","Xã Dray Bhăng","Xã Dur Kmăl","Xã Ea Bung","Xã Ea Bá","Xã Ea Drông","Xã Ea Drăng","Xã Ea Hiao","Xã Ea H’Leo","Xã Ea Kar","Xã Ea Khăl","Xã Ea Kiết","Xã Ea Kly","Xã Ea Knuếc","Xã Ea Knốp","Xã Ea Ktur","Xã Ea Ly","Xã Ea M’Droh","Xã Ea Na","Xã Ea Ning","Xã Ea Nuôl","Xã Ea Phê","Xã Ea Păl","Xã Ea Riêng","Xã Ea Rốk","Xã Ea Súp","Xã Ea Trang","Xã Ea Tul","Xã Ea Wer","Xã Ea Wy","Xã Ea Ô","Xã Hòa Mỹ","Xã Hòa Phú","Xã Hòa Sơn","Xã Hòa Thịnh","Xã Hòa Xuân","Xã Ia Lốp","Xã Ia Rvê","Xã Krông Ana","Xã Krông Bông","Xã Krông Búk","Xã Krông Nô","Xã Krông Năng","Xã Krông Pắc","Xã Krông Á","Xã Liên Sơn Lắk","Xã M’Drắk","Xã Nam Ka","Xã Phú Hòa 1","Xã Phú Hòa 2","Xã Phú Mỡ","Xã Phú Xuân","Xã Pơng Drang","Xã Quảng Phú","Xã Suối Trai","Xã Sông Hinh","Xã Sơn Hòa","Xã Sơn Thành","Xã Tam Giang","Xã Tuy An Bắc","Xã Tuy An Nam","Xã Tuy An Tây","Xã Tuy An Đông","Xã Tân Tiến","Xã Tây Hòa","Xã Tây Sơn","Xã Vân Hòa","Xã Vụ Bổn","Xã Xuân Cảnh","Xã Xuân Lãnh","Xã Xuân Lộc","Xã Xuân Phước","Xã Xuân Thọ","Xã Yang Mao","Xã Ô Loan","Xã Đắk Liêng","Xã Đắk Phơi","Xã Đồng Xuân","Xã Đức Bình"],"Đồng Nai":["Phường An Lộc","Phường Biên Hòa","Phường Bình Long","Phường Bình Lộc","Phường Bình Phước","Phường Bảo Vinh","Phường Chơn Thành","Phường Hàng Gòn","Phường Hố Nai","Phường Long Bình","Phường Long Hưng","Phường Long Khánh","Phường Minh Hưng","Phường Phước Bình","Phường Phước Long","Phường Phước Tân","Phường Tam Hiệp","Phường Tam Phước","Phường Trảng Dài","Phường Trấn Biên","Phường Tân Triều","Phường Xuân Lập","Phường Đồng Xoài","Xã An Phước","Xã An Viễn","Xã Bom Bo","Xã Bàu Hàm","Xã Bình An","Xã Bình Minh","Xã Bình Tân","Xã Bù Gia Mập","Xã Bù Đăng","Xã Cẩm Mỹ","Xã Dầu Giây","Xã Gia Kiệm","Xã Hưng Phước","Xã Hưng Thịnh","Xã La Ngà","Xã Long Hà","Xã Long Phước","Xã Long Thành","Xã Lộc Hưng","Xã Lộc Ninh","Xã Lộc Quang","Xã Lộc Thành","Xã Lộc Thạnh","Xã Lộc Tấn","Xã Minh Đức","Xã Nam Cát Tiên","Xã Nghĩa Trung","Xã Nha Bích","Xã Nhơn Trạch","Xã Phú Hòa","Xã Phú Lâm","Xã Phú Lý","Xã Phú Nghĩa","Xã Phú Riềng","Xã Phú Trung","Xã Phú Vinh","Xã Phước An","Xã Phước Sơn","Xã Phước Thái","Xã Sông Ray","Xã Thanh Sơn","Xã Thiện Hưng","Xã Thuận Lợi","Xã Thọ Sơn","Xã Thống Nhất","Xã Trảng Bom","Xã Trị An","Xã Tà Lài","Xã Tân An","Xã Tân Hưng","Xã Tân Khai","Xã Tân Lợi","Xã Tân Phú","Xã Tân Quan","Xã Tân Tiến","Xã Xuân Bắc","Xã Xuân Hòa","Xã Xuân Lộc","Xã Xuân Phú","Xã Xuân Quế","Xã Xuân Thành","Xã Xuân Đông","Xã Xuân Đường","Xã Xuân Định","Xã Đa Kia","Xã Đak Lua","Xã Đak Nhau","Xã Đăk Ơ","Xã Đại Phước","Xã Định Quán","Xã Đồng Phú","Xã Đồng Tâm"],"Đồng Tháp":["Phường An Bình","Phường Bình Xuân","Phường Cai Lậy","Phường Cao Lãnh","Phường Gò Công","Phường Hồng Ngự","Phường Long Thuận","Phường Mỹ Ngãi","Phường Mỹ Phong","Phường Mỹ Phước Tây","Phường Mỹ Tho","Phường Mỹ Trà","Phường Nhị Quý","Phường Sa Đéc","Phường Sơn Qui","Phường Thanh Hòa","Phường Thường Lạc","Phường Thới Sơn","Phường Trung An","Phường Đạo Thạnh","Xã An Hòa","Xã An Hữu","Xã An Long","Xã An Phước","Xã An Thạnh Thủy","Xã Ba Sao","Xã Bình Hàng Trung","Xã Bình Ninh","Xã Bình Phú","Xã Bình Thành","Xã Bình Trưng","Xã Châu Thành","Xã Chợ Gạo","Xã Cái Bè","Xã Gia Thuận","Xã Gò Công Đông","Xã Hiệp Đức","Xã Hòa Long","Xã Hưng Thạnh","Xã Hậu Mỹ","Xã Hội Cư","Xã Kim Sơn","Xã Lai Vung","Xã Long Bình","Xã Long Hưng","Xã Long Khánh","Xã Long Phú Thuận","Xã Long Tiên","Xã Long Định","Xã Lương Hòa Lạc","Xã Lấp Vò","Xã Mỹ An Hưng","Xã Mỹ Hiệp","Xã Mỹ Lợi","Xã Mỹ Quí","Xã Mỹ Thiện","Xã Mỹ Thành","Xã Mỹ Thọ","Xã Mỹ Tịnh An","Xã Mỹ Đức Tây","Xã Ngũ Hiệp","Xã Phong Hòa","Xã Phong Mỹ","Xã Phú Cường","Xã Phú Hựu","Xã Phú Thành","Xã Phú Thọ","Xã Phương Thịnh","Xã Tam Nông","Xã Thanh Bình","Xã Thanh Hưng","Xã Thanh Mỹ","Xã Tháp Mười","Xã Thường Phước","Xã Thạnh Phú","Xã Tràm Chim","Xã Trường Xuân","Xã Tân Dương","Xã Tân Hòa","Xã Tân Hương","Xã Tân Hồng","Xã Tân Hộ Cơ","Xã Tân Khánh Trung","Xã Tân Long","Xã Tân Nhuận Đông","Xã Tân Phú","Xã Tân Phú Trung","Xã Tân Phú Đông","Xã Tân Phước 1","Xã Tân Phước 2","Xã Tân Phước 3","Xã Tân Thuận Bình","Xã Tân Thành","Xã Tân Thạnh","Xã Tân Thới","Xã Tân Điền","Xã Tân Đông","Xã Vĩnh Bình","Xã Vĩnh Hựu","Xã Vĩnh Kim","Xã Đốc Binh Kiều","Xã Đồng Sơn"]};
+const TINH = Object.keys(DVHC);
+$("o-tinh").innerHTML = '<option value="">Chọn tỉnh/thành</option>' + TINH.map(t=>`<option>${t}</option>`).join("");
+function fillPhuong(keep){
+  const t=$("o-tinh").value, s=$("o-phuong");
+  if(!t||!DVHC[t]){ s.innerHTML='<option value="">Chọn tỉnh/thành trước</option>'; s.disabled=true; return; }
+  const L=[...DVHC[t]].sort((a,b)=>a.localeCompare(b,"vi"));
+  s.innerHTML='<option value="">Chọn phường/xã ('+L.length+')</option>'+L.map(x=>`<option>${x}</option>`).join("");
+  s.disabled=false;
+  if(keep && L.includes(keep)) s.value=keep;
+}
+// Viết hoa chữ cái đầu mỗi chữ trong họ tên
+const hoaTen = s => s.trim().replace(/\s+/g," ").toLocaleLowerCase("vi").replace(/(^|\s)(\S)/g,(x,a,b)=>a+b.toLocaleUpperCase("vi"));
+const store = { get(k){ try{ return JSON.parse(localStorage.getItem(k)||"null"); }catch{ return null; } }, set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch{} } };
+const F = ["o-ten","o-sdt","o-sdt2","o-duong","o-phuong","o-tinh","o-note","o-fb"];
+let CART = store.get("tgbs_cart") || {};
+const saved = store.get("tgbs_kh") || {};
+F.forEach(id=>{ if(saved[id] && id!=="o-note" && id!=="o-phuong") $(id).value = saved[id]; });
+fillPhuong(saved["o-phuong"]);
+$("o-ten").addEventListener("blur",()=>{ const v=hoaTen($("o-ten").value); if(v!==$("o-ten").value){ $("o-ten").value=v; $("o-ten").dispatchEvent(new Event("input")); } });
+// Mã SKU theo file HOT FOOD - DANH MỤC SKU (tab SKU theo nhóm)
+const SKU = {"Lõi vai bông tuyết BOKOBE": "BO002", "Thăn ngoại bông tuyết BOKOBE": "BO003", "Gù bò hoa tuyết BOKOBE": "BO004", "Sườn hoa tuyết BOKOBE": "BO005", "Thăn nội mông hoa tuyết BOKOBE": "BO006", "Ba chỉ bò Mỹ (trải, cuộn)": "BO008", "Sườn bò Mỹ 3 xương": "BO010", "Lõi vai bò Mỹ": "BO014", "Thịt xay bò Mỹ": "BO016", "Bắp hoa lõi rùa bò Mỹ thái mỏng": "BO021", "Thăn ngoại Wagyu A5": "BO017", "Sườn bò không xương": "BO011", "Dẻ sườn (ACC chilled)": "BO013", "Gù bò (Tey *A)": "BO009", "Bắp bò thái mỏng, cắt lúc lắc": "BO012", "Bò viên gân HOT FOOD": "BO007", "Ngọc dương bò": "BO026", "Đầu thăn trâu bông tuyết KING BBQ": "TR001", "Thăn ngoại trâu bông tuyết KING BBQ": "TR002", "Sườn cừu Úc cắt kiểu Pháp": "KH008", "Gan ngỗng Pháp": "KH001", "Nạc dăm heo": "HE001", "Hàu Nhật Hyogo": "HS003", "Vẹm nửa mảnh New Zealand": "HS001", "Vẹm nguyên mảnh Chile": "HS002", "Bào ngư": "HS004", "Ốc bu lốt": "HS005", "Rong biển tầm mè": "KH002", "Gầu bò": "BO024", "Thịt xay bò trâu": "BO019", "Xương ống tủy bò": "BO015", "Gân y bò": "BO023", "Lòng bò sữa Hàn Quốc": "BO025", "Ba chỉ heo Nga": "HE003", "Nạc nọng heo": "HE002", "Xương cá hồi": "HS006", "Khoai tây": "KH004", "Phô mai bào Mozzarella": "KH007", "Sốt ướp Hàn Quốc": "KH005", "Sốt bò kho Barora": "KH006"};
+const byKey = k => M.find(m=>m.f===k);
+const fmtQ = (v,u) => (Math.round(v*10)/10).toLocaleString("vi-VN")+" "+u;
+const GIFT = [[1,2,"1 kg","Phí giao 30.000–50.000đ tùy khu vực"],[2,3,"2 kg","Miễn phí giao nội thành TP.HCM cũ"],[3,4,"3 kg","Tặng 1 hũ sốt + miễn phí giao nội thành"],[4,5,"4 kg","Tặng 500g bò viên gân + miễn phí giao nội thành"],[5,8,"5–7 kg","Tặng 500g ba chỉ heo Nga + 1 thẻ cào may mắn"],[8,10,"8–9 kg","Tặng 1 lọ sốt ướp Hàn Quốc + 1 thẻ cào"],[10,15,"10–14 kg","Tặng 1 buồng gan ngỗng Pháp (khoảng 500g) + 1 thẻ cào"],[15,1e9,"Từ 15 kg","Tính giá sỉ, không tặng quà, nhân viên báo giá riêng"]];
+function calc(){
+  let total=0, kg=0; const L=[];
+  for(const [k,v] of Object.entries(CART)){ const m=byKey(k); if(!m||!v) continue; total+=v*m.p; if(m.g!=="kem"&&m.u==="kg") kg+=v; L.push([m,v]); }
+  return {total,kg,L};
+}
+function giftText(kg){
+  if(kg<1) return "Chọn từ 1 kg món chính để nhận ưu đãi.";
+  const t=GIFT.find(([a,b])=>kg>=a&&kg<b); let s="Mốc "+t[2]+": "+t[3];
+  if(kg<15) s += kg>=5 ? ". Tặng thùng xốp + đá khô." : ". Tính phí thùng xốp + đá khô.";
+  return s;
+}
+function paintQty(){
+  document.querySelectorAll(".qty[data-k]").forEach(q=>{ const m=byKey(q.dataset.k), v=CART[q.dataset.k]||0; q.querySelector("output").textContent=fmtQ(v,m.u); q.closest(".item").classList.toggle("sel",v>0); });
+}
+function drawCart(){
+  const {total,kg,L}=calc();
+  $("dat-hang").classList.toggle("empty", !L.length && !document.body.classList.contains("edit"));
+  $("lines").innerHTML = L.length ? L.map(([m,v])=>`<li><span>${m.n} × ${fmtQ(v,m.u)}</span><b>${vnd(v*m.p)}</b></li>`).join("") : '<li><span>Chưa chọn món nào. Bấm + ở bảng giá bên dưới để chọn.</span><a href="#menu" style="font-weight:700;color:#c8102e;white-space:nowrap">Xem bảng giá ↓</a></li>';
+  $("total").textContent=vnd(total); $("kg").textContent=fmtQ(kg,"kg"); $("gift").textContent=giftText(kg);
+  $("cbar").classList.toggle("on", L.length>0); document.body.classList.toggle("hasbar", L.length>0);
+  $("cbar-t").textContent = `Giỏ hàng (${L.length} món) · ${vnd(total)}`;
+  paintQty(); updSend();
+}
+$("list").addEventListener("click",e=>{
+  const b=e.target.closest(".qty button"); if(!b) return;
+  const k=b.closest(".qty").dataset.k, m=byKey(k), step=m.u==="kg"?0.5:1;
+  const v=Math.max(0,(CART[k]||0)+(b.classList.contains("pl")?step:-step));
+  if(v) CART[k]=v; else delete CART[k];
+  store.set("tgbs_cart",CART); drawCart();
+});
+const val = id => $(id).value.trim();
+function info(){ return {ten:hoaTen(val("o-ten")),sdt:val("o-sdt"),sdt2:val("o-sdt2"),duong:val("o-duong"),phuong:val("o-phuong"),tinh:val("o-tinh"),note:val("o-note"),fb:val("o-fb")}; }
+function orderText(){
+  const {total,kg,L}=calc(), i=info();
+  return ["ĐƠN ĐẶT HÀNG – THẾ GIỚI BÒ SẠCH",
+    ...L.map(([m,v])=>`- ${m.n}: ${fmtQ(v,m.u)} x ${vnd(m.p)} = ${vnd(v*m.p)}`),
+    `Tạm tính: ${vnd(total)}`, `Số kg tính quà: ${fmtQ(kg,"kg")}`, giftText(kg), "",
+    `Họ tên: ${i.ten}`, `SĐT: ${i.sdt}${i.sdt2?" / "+i.sdt2:""}`,
+    `Địa chỉ: ${[i.duong,i.phuong,i.tinh].filter(Boolean).join(", ")}`,
+    i.note?`Ghi chú: ${i.note}`:null, i.fb?`Facebook: ${i.fb}`:null].filter(x=>x!==null).join("\n");
+}
+function check(){
+  const need=["o-ten","o-sdt","o-duong","o-phuong","o-tinh"]; let ok=true;
+  need.forEach(id=>{ const bad=!val(id); $(id).classList.toggle("bad",bad); if(bad) ok=false; });
+  const d=val("o-sdt").replace(/\D/g,""); if(d && (d.length<9||d.length>11)){ $("o-sdt").classList.add("bad"); ok=false; }
+  return ok;
+}
+function msg(t,c){ const o=$("omsg"); o.textContent=t; o.className=c||""; }
+const newMa = () => "TG" + Date.now().toString(36).toUpperCase().slice(-5) + Math.random().toString(36).slice(2,4).toUpperCase();
+let MA_DON = newMa();
+function huyUrl(o){ return ORDER_URL+(ORDER_URL.includes("?")?"&":"?")+new URLSearchParams({huy:"1",ma:o.ma,sdt:o.sdt}).toString(); }
+// Nút hủy 2 bước: bấm "Hủy đơn" → hiện "Xác nhận hủy" (link gửi Google) / "Không hủy"
+function drawHuy(box,o){
+  box.innerHTML="";
+  if(!o) return;
+  if(o.huy){ const s=document.createElement("span"); s.className="done"; s.textContent="Đơn "+o.ma+" đã gửi yêu cầu hủy."; box.append(s); return; }
+  const b=document.createElement("button"); b.type="button"; b.className="lk"; b.textContent="Hủy đơn này";
+  b.addEventListener("click",()=>{
+    box.innerHTML="";
+    const q=document.createElement("p"); q.style.margin="4px 0"; q.textContent="Anh/chị chắc chắn muốn hủy đơn "+o.ma+"?"; box.append(q);
+    const a=document.createElement("a"); a.className="cf"; a.href=huyUrl(o); a.textContent="Xác nhận hủy";
+    a.addEventListener("click",()=>{ o.huy=1; store.set("tgbs_last",o); setTimeout(()=>{ drawHuy($("huy-box"),o); if($("okbox").hidden) drawLast(); },300); });
+    const n=document.createElement("button"); n.type="button"; n.className="no"; n.textContent="Không hủy";
+    n.addEventListener("click",()=>drawHuy(box,o));
+    box.append(a,n);
+  });
+  box.append(b);
+}
+function drawLast(){
+  const o=store.get("tgbs_last"), el=$("last");
+  if(!o||!o.ma||!ORDER_URL){ el.hidden=true; return; }
+  el.hidden=false; el.innerHTML="";
+  const t=document.createElement("div"); t.textContent=`Đơn gần nhất ${o.ma} · ${o.t||""} · ${vnd(o.tong||0)}`; el.append(t);
+  const box=document.createElement("div"); box.className="huy"; box.style.marginTop="4px"; el.append(box); drawHuy(box,o);
+}
+function updSend(){
+  const a=$("o-send");
+  if(!ORDER_URL){ a.href="#dat-hang"; return; }
+  const {total,kg,L}=calc(), i=info();
+  const q=new URLSearchParams({ten:i.ten,sdt:i.sdt,sdt2:i.sdt2,duong:i.duong,phuong:i.phuong,tinh:i.tinh,note:i.note,fb:i.fb,
+    mon:L.map(([m,v])=>`${m.n}: ${fmtQ(v,m.u)}`).join("; "),items:JSON.stringify(L.map(([m,v])=>[SKU[m.n]||"",m.n,v,m.u,m.p,m.g==="kem"?"Mua kèm":"Tính quà"])),tong:String(total),kg:String(kg),qua:giftText(kg),don:orderText(),ma:MA_DON});
+  a.href=ORDER_URL+(ORDER_URL.includes("?")?"&":"?")+q.toString();
+}
+F.forEach(id=>$(id).addEventListener("input",()=>{ $(id).classList.remove("bad"); const s={}; F.forEach(x=>s[x]=$(x).value); store.set("tgbs_kh",s); updSend(); }));
+$("o-tinh").addEventListener("change",()=>{ fillPhuong(); $("o-tinh").dispatchEvent(new Event("input")); });
+$("o-phuong").addEventListener("change",()=>$("o-phuong").dispatchEvent(new Event("input")));
+async function copyOrder(){
+  try{ await navigator.clipboard.writeText(orderText()); return true; }catch{ return false; }
+}
+$("o-send").addEventListener("click",async e=>{
+  if(!calc().L.length){ e.preventDefault(); msg("Anh/chị chọn món ở bảng giá trước nhé.","err"); return; }
+  if(!check()){ e.preventDefault(); msg("Anh/chị điền đủ các ô có dấu * nhé.","err"); return; }
+  if(!ORDER_URL){ e.preventDefault(); const ok=await copyOrder(); msg(ok?"Đã chép đơn. Anh/chị mở Messenger, dán vào tin nhắn gửi fanpage là xong.":"Máy chưa cho chép tự động. Anh/chị chụp màn hình phần đơn này gửi fanpage nhé.", ok?"ok":"err"); return; }
+  const i=info(), {total,L}=calc();
+  $("ok-t").textContent=`Cảm ơn anh/chị ${i.ten}. Đơn ${vnd(total)} đã được ghi nhận, shop sẽ gọi số ${i.sdt} để xác nhận.`;
+  const now=new Date(), o={ma:MA_DON,sdt:i.sdt,tong:total,t:now.toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})+" "+now.toLocaleDateString("vi-VN")};
+  store.set("tgbs_last",o); $("ok-ma").textContent=o.ma; drawHuy($("huy-box"),o);
+  $("ok-l").innerHTML=""; L.forEach(([m,v])=>{ const li=document.createElement("li"); li.textContent=`${m.n} × ${fmtQ(v,m.u)}`; $("ok-l").append(li); });
+  msg("");
+  setTimeout(()=>{ CART={}; store.set("tgbs_cart",CART); $("o-note").value=""; drawCart(); MA_DON=newMa(); $("last").hidden=true; $("ord-in").hidden=true; $("okbox").hidden=false; $("okbox").scrollIntoView({behavior:"smooth",block:"center"}); },300);
+});
+$("ok-new").addEventListener("click",()=>{ $("okbox").hidden=true; $("ord-in").hidden=false; drawLast(); document.getElementById("menu").scrollIntoView({behavior:"smooth"}); });
+$("o-copy").addEventListener("click",async()=>{
+  if(!calc().L.length){ msg("Anh/chị chọn món ở bảng giá trước nhé.","err"); return; }
+  const ok=await copyOrder(); msg(ok?"Đã chép đơn. Mở Messenger và dán vào tin nhắn gửi fanpage.":"Máy chưa cho chép tự động. Anh/chị chụp màn hình phần đơn này nhé.", ok?"ok":"err");
+});
+drawCart(); drawLast();
+
+addEventListener("claude:export",e=>e.detail.setRows("#list",M.map(m=>({"Nhóm":G.find(g=>g.id===m.g).name,"Món":m.n,"Giá":vnd(m.p)+"/"+m.u}))));
+draw();
+
+(async()=>{
+  const use = window.claude?.use; if(!use) return;
+  db = await use("db");
+  if(db){
+    db.collection("photos").onSnapshot(snap=>{
+      const o={}; snap.docs.forEach(d=>{ const v=d.data()?.asset; if(typeof v==="string"&&/^[\w-]+$/.test(v)) o[d.id]=v; });
+      PH=o; paintAll();
+    },()=>{});
+    db.collection("prices").onSnapshot(snap=>{
+      const o={}; snap.docs.forEach(d=>{ const v=d.data()?.old; if(typeof v==="number"&&v>0) o[d.id]=v; });
+      OLD=o; paintAll();
+    },()=>{});
+    db.collection("docs").onSnapshot(snap=>{
+      DOCS = snap.docs.map(d=>({id:d.id,...d.data()})).filter(d=>typeof d.asset==="string"&&/^[\w-]+$/.test(d.asset)).sort((a,b)=>(a.t||0)-(b.t||0));
+      drawDocs();
+    },()=>{});
+    db.collection("reviews").onSnapshot(snap=>{
+      RVS = snap.docs.map(d=>({id:d.id,...d.data()})).filter(d=>typeof d.asset==="string"&&/^[\w-]+$/.test(d.asset)).sort((a,b)=>(a.t||0)-(b.t||0));
+      drawRv();
+    },()=>{});
+    db.collection("notes").onSnapshot(snap=>{
+      const o={}; snap.docs.forEach(d=>{ const v=d.data()?.t; if(typeof v==="string") o[d.id]=v.slice(0,140); });
+      NT=o; paintAll();
+    },()=>{});
+    db.collection("tags").onSnapshot(snap=>{
+      const o={}; snap.docs.forEach(d=>{ const v=d.data()?.m; if(Array.isArray(v)) o[d.id]=v.filter(x=>MT.some(t=>t[0]===x)); });
+      TG=o; paintAll();
+    },()=>{});
+  }
+  const user = await use("user");
+  const can = (await user?.canEdit?.()) || (await user?.isOwner?.()) || false;
+  if(can && db){ assets = await use("assets"); if(assets) document.body.classList.add("edit"); }
+})();
+}
+</script>
+</body>
+</html>
