@@ -317,7 +317,7 @@ body.dw-on{overflow:hidden}
 <div class="owner">Chế độ chủ trang: bấm <b>Thêm ảnh</b> để tải ảnh, gõ <b>giá gạch</b> vào ô dưới giá rồi bấm ra ngoài để lưu, bấm <b>Áp chảo / Nướng / Lẩu / Chiên / Hấp / Xào / Lúc lắc</b> để bật tắt, gõ <b>ghi chú chế biến</b> vào ô xanh. Khách không thấy các nút này.</div>
 
 <div class="docs" id="docs">
-  <div class="hd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg>Giấy tờ tự công bố sản phẩm</div>
+  <div class="hd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg>Giấy tờ an toàn thực phẩm</div>
   <div class="tick" id="tick"><div class="track" id="track"></div></div>
   <div class="dempty" id="dempty">Chưa có giấy tờ. Bấm "Thêm giấy tờ" để tải ảnh bản tự công bố lên.</div>
   <div class="dman" id="dman"><label class="up">Thêm giấy tờ<input type="file" accept="image/*" id="dup" multiple></label><div id="dlist" style="display:contents"></div></div>
@@ -646,7 +646,7 @@ document.addEventListener("change", async e=>{
   paintOld(it);
 });
 // ===== Giấy tờ tự công bố =====
-const STATIC_DOCS = [{"src": "img/docs/1.jpg", "title": "TCB - Gù bò hoa tuyết BOKOBE"}, {"src": "img/docs/2.jpg", "title": "TCB - Lõi vai bò bông tuyết BOKOBE"}, {"src": "img/docs/3.jpg", "title": "TCB - Sườn bò hoa tuyết BOKOBE"}, {"src": "img/docs/4.jpg", "title": "TCB - Thăn ngoại bò bông tuyết BOKOBE"}, {"src": "img/docs/5.jpg", "title": "TCB - Thăn nội mông bò hoa tuyết BOKOBE"}, {"src": "img/docs/6.jpg", "title": "TCB - Ba chỉ bò Úc"}, {"src": "img/docs/7.jpg", "title": "TCB - Bò viên"}, {"src": "img/docs/8.jpg", "title": "TCB - Ba chỉ bò Canada"}]; // gắn cứng: [{src:"img/docs/1.jpg",title:"..."}]
+const STATIC_DOCS = [{"src":"img/docs/gcn-attp.jpg","title":"Giấy chứng nhận cơ sở đủ điều kiện ATTP","pos":"50% 30%"},{"src": "img/docs/1.jpg", "title": "TCB - Gù bò hoa tuyết BOKOBE"}, {"src": "img/docs/2.jpg", "title": "TCB - Lõi vai bò bông tuyết BOKOBE"}, {"src": "img/docs/3.jpg", "title": "TCB - Sườn bò hoa tuyết BOKOBE"}, {"src": "img/docs/4.jpg", "title": "TCB - Thăn ngoại bò bông tuyết BOKOBE"}, {"src": "img/docs/5.jpg", "title": "TCB - Thăn nội mông bò hoa tuyết BOKOBE"}, {"src": "img/docs/6.jpg", "title": "TCB - Ba chỉ bò Úc"}, {"src": "img/docs/7.jpg", "title": "TCB - Bò viên"}, {"src": "img/docs/8.jpg", "title": "TCB - Ba chỉ bò Canada"}]; // gắn cứng: [{src:"img/docs/1.jpg",title:"..."}]
 let DOCS = null; // từ db: [{id,asset,title,t}]
 const docList = () => DOCS ? DOCS.map(d=>({id:d.id,src:"/_blob/"+d.asset,title:d.title||"TCB"})) : STATIC_DOCS;
 function drawDocs(){
@@ -655,7 +655,7 @@ function drawDocs(){
   $("dempty").style.display = L.length?"none":"";
   tr.textContent="";
   const mk = d => { const b=document.createElement("button"); b.type="button"; b.className="doc";
-    const im=document.createElement("img"); im.src=d.src; im.alt=d.title; im.loading="lazy";
+    const im=document.createElement("img"); im.src=d.src; im.alt=d.title; im.loading="lazy"; if(d.pos) im.style.objectPosition=d.pos;
     const s=document.createElement("span"); s.textContent=d.title; b.append(im,s); b.addEventListener("click",()=>openLb(d)); return b; };
   const reps = L.length ? Math.max(2, Math.ceil(8/L.length)*2) : 0;
   for(let r=0;r<reps;r++) L.forEach(d=>tr.appendChild(mk(d)));
