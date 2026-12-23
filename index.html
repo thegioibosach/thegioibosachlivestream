@@ -1089,10 +1089,13 @@ function drawCart(){
 }
 // Giữ nguyên vị trí món khách đang bấm (phần đặt hàng phía trên mở ra/thu lại không làm trang nhảy)
 // Bấm tên món trong giỏ → nhảy tới đúng món đó để đặt thêm hoặc hủy
-$("lines").addEventListener("click",e=>{ const g=e.target.closest(".goit"); if(!g) return;
-  const k=g.dataset.k; let it=document.querySelector(`.item[data-k="${k}"]`);
+document.addEventListener("click",e=>{ const g=e.target.closest(".goit"); if(!g) return; jumpTo(g.dataset.k); });
+function jumpTo(k){ let it=document.querySelector(`.item[data-k="${k}"]`);
   if(!it){ tab="all"; ["q","q2"].forEach(id=>{ const x=$(id); if(x) x.value=""; }); draw(); paintQty(); it=document.querySelector(`.item[data-k="${k}"]`); }
-  if(!it) return; const go=()=>{ const r=it.getBoundingClientRect(); window.scrollBy(0, r.top-(innerHeight-r.height)/2); }; requestAnimationFrame(()=>{ go(); setTimeout(go,350); }); it.classList.remove("flash"); void it.offsetWidth; it.classList.add("flash"); setTimeout(()=>it.classList.remove("flash"),1800); });
+  if(!it) return; const go=()=>{ const r=it.getBoundingClientRect(); window.scrollBy(0, r.top-(innerHeight-r.height)/2); }; requestAnimationFrame(()=>{ go(); setTimeout(go,350); }); it.classList.remove("flash"); void it.offsetWidth; it.classList.add("flash"); setTimeout(()=>it.classList.remove("flash"),1800); }
+// Dòng món của đơn đã đặt (chuỗi "Tên × SL") → nút nhảy tới món
+function itemLi(x){ const li=document.createElement("li"), m=M.find(m=>String(x).startsWith(m.n+" × "));
+  if(m){ const b=document.createElement("button"); b.type="button"; b.className="goit"; b.dataset.k=m.f; b.title="Xem lại món để đặt thêm"; b.textContent=x+" "; const i=document.createElement("i"); i.textContent="›"; b.append(i); li.append(b); } else li.textContent=x; return li; }
 const PICK={}; // số kg khách đang chọn, chưa bấm Thêm vào giỏ
 function keepPos(el,fn){ const t0=el.getBoundingClientRect().top; fn(); const d=el.getBoundingClientRect().top-t0; if(Math.abs(d)>1) window.scrollBy(0,d); }
 $("list").addEventListener("click",e=>{
@@ -1173,7 +1176,7 @@ function drawLast(){
   const h=document.createElement("div"); h.className="lh"; h.innerHTML=`<span aria-hidden="true">${o.huy?"✕":"✓"}</span>`;
   const t=document.createElement("div"); const b=document.createElement("b"); b.textContent=o.huy?"Đơn đã hủy":"Đơn anh/chị vừa đặt";
   const s=document.createElement("small"); s.textContent=`Mã ${o.ma} · ${o.t||""} · ${vnd(o.tong||0)}`; t.append(b,s); h.append(t); el.append(h);
-  if(o.l&&o.l.length){ const ul=document.createElement("ul"); o.l.forEach(x=>{ const li=document.createElement("li"); li.textContent=x; ul.append(li); }); el.append(ul); }
+  if(o.l&&o.l.length){ const ul=document.createElement("ul"); o.l.forEach(x=>ul.append(itemLi(x))); el.append(ul); }
   if(!o.huy){ const p=document.createElement("p"); p.className="hint"; p.textContent=`Nhân viên sẽ gọi số ${o.sdt} để xác nhận. Muốn đặt thêm, anh/chị chọn món ở bảng giá rồi bấm Đặt hàng.`; el.append(p); }
   const mb=document.createElement("button"); mb.type="button"; mb.className="btn go more"; mb.textContent="🛒 Đặt thêm món";
   mb.addEventListener("click",()=>document.getElementById("menu").scrollIntoView({behavior:"smooth"})); el.append(mb);
@@ -1218,7 +1221,7 @@ function showOk(o){
   LAST_OK=o;
   $("ok-t").textContent=`Cảm ơn anh/chị ${o.ten||""} đã tin chọn Thế Giới Bò Sạch!`;
   $("ok-sdt").textContent=o.sdt; $("ok-ma").textContent=o.ma; $("ok-tt").textContent=vnd(o.tong||0);
-  $("ok-l").innerHTML=""; (o.l||[]).forEach(t=>{ const li=document.createElement("li"); li.textContent=t; $("ok-l").append(li); });
+  $("ok-l").innerHTML=""; (o.l||[]).forEach(t=>$("ok-l").append(itemLi(t)));
   drawHuy($("huy-box"),o);
   $("last").hidden=true; $("ord-in").hidden=true; $("okbox").hidden=false; $("okbox").scrollIntoView({behavior:"smooth",block:"center"});
 }
