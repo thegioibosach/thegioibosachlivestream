@@ -383,6 +383,9 @@ body.dw-on{overflow:hidden}
 .paybox .qr small{max-width:260px;margin:0 auto}
 
 .sum .ship{margin-top:6px;padding:8px 10px;border-radius:10px;background:#eef6ff;border:1px solid #cfe3fb;color:#0b4a8b;font-weight:600;font-size:14px;line-height:1.4}
+
+.sum .shipnote{margin-top:6px;padding:8px 10px;border-radius:10px;background:#fff8e6;border:1px solid #f3d98b;color:#7a5200;font-size:13.5px;line-height:1.45}
+.okcall .oknote{display:block;margin-bottom:4px;font-weight:600}
 </style>
 </head>
 <body>
@@ -419,6 +422,7 @@ body.dw-on{overflow:hidden}
         <div>Số kg tính quà: <b id="kg">0 kg</b></div>
         <div class="gift" id="gift">Chọn món ở bảng giá bên dưới (bấm +) để xem quà.</div>
         <div class="ship" id="ship">🚚 Chọn Tỉnh/Thành và Phường/Xã bên dưới để xem phí giao ước tính.</div>
+        <div class="shipnote" id="shipnote">📩 Đơn có phí giao: nhân viên sẽ báo phí chính xác và gửi đơn hoàn tất cho anh/chị qua Fanpage hoặc Zalo theo số điện thoại đặt hàng.</div>
         <div class="hint">Giá tạm tính theo kg, chưa gồm phí giao và thùng xốp (nếu có). Phí giao tính theo km từ kho Tân Vĩnh Lộc như giá Grab giao hàng, giờ cao điểm hoặc trời mưa có thể cao hơn. Nhân viên gọi xác nhận lại cân thực tế và tổng tiền.</div>
       </div>
       <form class="fm" id="fm" novalidate>
@@ -442,7 +446,7 @@ body.dw-on{overflow:hidden}
           <div class="okic">✓</div>
           <h3>Đặt hàng thành công!</h3>
           <p class="okty" id="ok-t"></p>
-          <div class="okcall"><span aria-hidden="true">📞</span><div>Anh/chị <b>để ý điện thoại</b> giúp shop nhé. Nhân viên Thế Giới Bò Sạch sẽ gọi số <b id="ok-sdt"></b> trong ít phút để xác nhận đơn và báo phí giao.</div></div>
+          <div class="okcall"><span aria-hidden="true">📞</span><div><span class="oknote">Đơn có phí giao: nhân viên sẽ báo phí chính xác và gửi đơn hoàn tất cho anh/chị qua Fanpage hoặc Zalo theo số điện thoại đặt hàng.</span> Anh/chị <b>để ý điện thoại</b> giúp shop nhé. Nhân viên Thế Giới Bò Sạch sẽ gọi số <b id="ok-sdt"></b> trong ít phút để xác nhận đơn và báo phí giao.</div></div>
           <div class="okord"><div class="okma">Mã đơn: <b id="ok-ma"></b></div><ul id="ok-l"></ul><div class="oktt">Tạm tính: <b id="ok-tt"></b></div></div>
           <p class="okpay">💳 Chỉ chuyển khoản vào tài khoản công ty <b>CÔNG TY TNHH HOT FOOD – MB Bank – STK 1689889999</b>, đúng số tiền nhân viên báo. Không nhận cọc. Cần kiểm tra, gọi hotline <a href="tel:0934073886"><b>093 407 3886</b></a>.</p>
           <p class="hint">Thông tin của anh/chị đã được lưu để lần sau đặt nhanh hơn.</p>
@@ -957,7 +961,7 @@ function shipInfo(kg){
   const fee=Math.ceil((13711+Math.max(0,r[0]-2)*4742)/5000)*5000;
   return {fee,km:r[0],t:`🚚 Phí giao ước tính: ${vnd(fee)} (khoảng ${r[0]} km từ kho). Nhân viên báo phí chính xác khi gọi.`};
 }
-function paintShip(){ const el=$("ship"); if(el) el.textContent=shipInfo(calc().kg).t; }
+function paintShip(){ const el=$("ship"); if(!el) return; const s=shipInfo(calc().kg); el.textContent=s.t; $("shipnote").hidden = s.fee===0; }
 function giftText(kg){
   if(kg<1) return "Chọn từ 1 kg món chính để nhận ưu đãi.";
   const t=GIFT.find(([a,b])=>kg>=a&&kg<b); let s="Mốc "+t[2]+": "+t[3];
