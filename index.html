@@ -394,6 +394,10 @@ body.dw-on{overflow:hidden}
 .huy button.cf:disabled{opacity:.45;cursor:not-allowed}
 
 .sum .vat{font-size:13px;color:#166534;margin:2px 0 4px;line-height:1.4}
+
+.oknotfull{margin:10px 0 4px;padding:10px 12px;border:2px solid #f59e0b;background:#fff4e5;color:#b45309;border-radius:12px;font-weight:700;font-size:14px;line-height:1.45}
+.okacts{display:flex;gap:8px;flex-wrap:wrap}.okacts .btn{flex:1 1 160px}
+.btn.save{background:#fff;color:#0b5ea8;border:2px solid #0b5ea8}
 </style>
 </head>
 <body>
@@ -459,7 +463,7 @@ body.dw-on{overflow:hidden}
           <div class="okord"><div class="okma">Mã đơn: <b id="ok-ma"></b></div><ul id="ok-l"></ul><div class="oktt">Tạm tính: <b id="ok-tt"></b></div><div class="vat" style="font-size:13px;color:#166534">Giá đã bao gồm VAT. Đơn có phí giao thì tổng này chưa gồm phí giao.</div></div>
           <p class="okpay">💳 Chỉ chuyển khoản vào tài khoản công ty <b>CÔNG TY TNHH HOT FOOD – MB Bank – STK 1689889999</b>, đúng số tiền nhân viên báo. Không nhận cọc. Cần kiểm tra hoặc khiếu nại, gọi/Zalo hotline <a href="tel:0934073886"><b>093 407 3886</b></a>.</p>
           <p class="hint">Thông tin của anh/chị đã được lưu để lần sau đặt nhanh hơn.</p>
-          <div class="okacts"><button type="button" class="btn go" id="ok-new">🛒 Đặt thêm món</button></div>
+          <p class="oknotfull">⚠️ ĐƠN HÀNG CHƯA ĐẦY ĐỦ. Phí giao hàng thực tế, nhân viên sẽ tổng hợp đơn hoàn chỉnh gửi anh/chị qua Fanpage.</p><div class="okacts"><button type="button" class="btn save" id="ok-img">📷 Lưu ảnh đơn hàng</button><button type="button" class="btn go" id="ok-new">🛒 Đặt thêm món</button></div>
           <div class="huy" id="huy-box"></div>
         </div>
     </div>
@@ -1106,18 +1110,68 @@ $("o-send").addEventListener("click",async e=>{
   try{ await fetch(url,{mode:"no-cors",cache:"no-store"}); }
   catch{ delete a.dataset.busy; a.textContent="Đặt hàng"; updSend(); msg("Chưa gửi được đơn, mạng đang chập chờn. Anh/chị bấm Đặt hàng lần nữa giúp shop nhé.","err"); return; }
   delete a.dataset.busy; a.textContent="Đặt hàng";
-  const now=new Date(), o={ma:MA_DON,sdt:i.sdt,ten:i.ten,tong:total,ts:Date.now(),l:L.map(([m,v])=>`${m.n} × ${fmtQ(v,m.u)}`),t:now.toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})+" "+now.toLocaleDateString("vi-VN")};
+  const kgx=calc().kg, now=new Date(), o={ma:MA_DON,sdt:i.sdt,sdt2:i.sdt2,ten:i.ten,dc:[i.duong,i.phuong,i.tinh].filter(Boolean).join(", "),note:i.note,
+    it:L.map(([m,v])=>[m.n,fmtQ(v,m.u),v*m.p]),ship:shipInfo(kgx).t.replace(/^🚚\s*/,""),qua:giftText(kgx),tong:total,ts:Date.now(),l:L.map(([m,v])=>`${m.n} × ${fmtQ(v,m.u)}`),t:now.toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})+" "+now.toLocaleDateString("vi-VN")};
   store.set("tgbs_last",o);
   CART={}; store.set("tgbs_cart",CART); $("o-note").value=""; drawCart(); MA_DON=newMa();
   showOk(o);
 });
 function showOk(o){
+  LAST_OK=o;
   $("ok-t").textContent=`Cảm ơn anh/chị ${o.ten||""} đã tin chọn Thế Giới Bò Sạch!`;
   $("ok-sdt").textContent=o.sdt; $("ok-ma").textContent=o.ma; $("ok-tt").textContent=vnd(o.tong||0);
   $("ok-l").innerHTML=""; (o.l||[]).forEach(t=>{ const li=document.createElement("li"); li.textContent=t; $("ok-l").append(li); });
   drawHuy($("huy-box"),o);
   $("last").hidden=true; $("ord-in").hidden=true; $("okbox").hidden=false; $("okbox").scrollIntoView({behavior:"smooth",block:"center"});
 }
+// Ảnh đơn hàng (khách lưu lại): vẽ bằng canvas, không cần thư viện ngoài
+let LAST_OK=null;
+function orderImg(o){
+  const W=1080, P=60, c=document.createElement("canvas"), x=c.getContext("2d"), FF='"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
+  const ops=[]; let y=0;
+  const font=(s,w)=>`${w||400} ${s}px ${FF}`;
+  const wrap=(t,s,w,maxW)=>{ x.font=font(s,w); const out=[]; String(t||"").split("\n").forEach(par=>{ let line=""; par.split(" ").forEach(word=>{ const tr=line?line+" "+word:word; if(x.measureText(tr).width>maxW&&line){ out.push(line); line=word; } else line=tr; }); out.push(line); }); return out; };
+  const text=(t,s,o2={})=>{ const lines=wrap(t,s,o2.w,o2.maxW||W-2*P); lines.forEach(l=>{ const yy=(y+=s*1.4); ops.push(()=>{ x.font=font(s,o2.w); x.fillStyle=o2.c||"#10324a"; x.textAlign=o2.al||"left"; x.fillText(l,o2.al==="right"?W-P:o2.al==="center"?W/2:(o2.x||P),yy); }); }); };
+  const gap=g=>{ y+=g; };
+  const line=()=>{ gap(18); const yy=y; ops.push(()=>{ x.strokeStyle="#cfe0ec"; x.lineWidth=2; x.beginPath(); x.moveTo(P,yy); x.lineTo(W-P,yy); x.stroke(); }); gap(8); };
+  // header band drawn later (fixed 170px)
+  y=170;
+  gap(20); text("ĐƠN ĐẶT HÀNG",44,{w:800,al:"center",c:"#0b5ea8"});
+  text("Mã đơn: "+o.ma+"   ·   "+(o.t||""),26,{al:"center",c:"#557286"});
+  line();
+  text("Khách hàng: "+(o.ten||""),30,{w:700});
+  text("SĐT: "+(o.sdt||"")+(o.sdt2?"  ·  "+o.sdt2:""),30);
+  if(o.dc) text("Địa chỉ: "+o.dc,30);
+  if(o.note) text("Ghi chú: "+o.note,28,{c:"#557286"});
+  line();
+  (o.it||o.l.map(s=>[s,"",0])).forEach(([n,q,a])=>{ const y0=y; text(n+(q?" × "+q:""),30,{maxW:W-2*P-230}); const yy=y0+30*1.4; if(a) ops.push(()=>{ x.font=font(30,700); x.fillStyle="#10324a"; x.textAlign="right"; x.fillText(vnd(a),W-P,yy); }); gap(6); });
+  line();
+  const yT=y+44; y=yT; ops.push(()=>{ x.font=font(34,800); x.fillStyle="#10324a"; x.textAlign="left"; x.fillText("Tạm tính",P,yT); x.fillStyle="#d81f26"; x.textAlign="right"; x.fillText(vnd(o.tong||0),W-P,yT); });
+  text("Giá đã gồm VAT, chưa gồm phí giao hàng.",24,{c:"#166534"});
+  if(o.ship) text((/^(Phí|Miễn)/.test(o.ship)?"":"Giao hàng: ")+o.ship,26,{c:"#557286"});
+  if(o.qua) text("Quà: "+o.qua,26,{c:"#557286"});
+  gap(24);
+  const bx=y; const warn=wrap("ĐƠN HÀNG CHƯA ĐẦY ĐỦ. Phí giao hàng thực tế, nhân viên sẽ tổng hợp đơn hoàn chỉnh gửi anh/chị qua Fanpage.",30,700,W-2*P-48);
+  const bh=warn.length*42+40; ops.push(()=>{ x.fillStyle="#fff4e5"; x.strokeStyle="#f59e0b"; x.lineWidth=3; x.beginPath(); x.roundRect(P,bx,W-2*P,bh,18); x.fill(); x.stroke(); x.font=font(30,700); x.fillStyle="#b45309"; x.textAlign="left"; warn.forEach((l,k)=>x.fillText(l,P+24,bx+50+k*42)); });
+  y=bx+bh+20;
+  text("Hotline khiếu nại: 093 407 3886 (không nhận đặt hàng)",24,{al:"center",c:"#557286"});
+  text("Chỉ chuyển khoản: CÔNG TY TNHH HOT FOOD – MB Bank – 1689889999",24,{al:"center",c:"#557286"});
+  gap(P);
+  c.width=W; c.height=Math.ceil(y);
+  x.fillStyle="#ffffff"; x.fillRect(0,0,W,c.height);
+  const g=x.createLinearGradient(0,0,W,0); g.addColorStop(0,"#0b5ea8"); g.addColorStop(1,"#1d8fd8"); x.fillStyle=g; x.fillRect(0,0,W,170);
+  x.fillStyle="#fff"; x.textAlign="center"; x.font=font(52,800); x.fillText("THẾ GIỚI BÒ SẠCH",W/2,92); x.font=font(26,500); x.fillText("Thịt bò nhập khẩu Úc, Mỹ · Công ty TNHH HOT FOOD",W/2,136);
+  ops.forEach(f=>f());
+  return c;
+}
+async function saveOrderImg(o){
+  const b=$("ok-img"); const c=orderImg(o);
+  const blob=await new Promise(r=>c.toBlob(r,"image/png")); const name="don-hang-"+o.ma+".png";
+  try{ const f=new File([blob],name,{type:"image/png"}); if(navigator.canShare&&navigator.canShare({files:[f]})){ await navigator.share({files:[f],title:"Đơn hàng "+o.ma}); return; } }catch(e){ if(e&&e.name==="AbortError") return; }
+  const u=URL.createObjectURL(blob), a=document.createElement("a"); a.href=u; a.download=name; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),4000);
+  b.textContent="Đã lưu ảnh ✓"; setTimeout(()=>b.textContent="📷 Lưu ảnh đơn hàng",2500);
+}
+$("ok-img").addEventListener("click",()=>{ if(LAST_OK) saveOrderImg(LAST_OK); });
 $("ok-new").addEventListener("click",()=>{ $("okbox").hidden=true; $("ord-in").hidden=false; drawLast(); document.getElementById("menu").scrollIntoView({behavior:"smooth"}); });
 $("o-copy").addEventListener("click",async()=>{
   if(!calc().L.length){ msg("Anh/chị chọn món ở bảng giá trước nhé.","err"); return; }
