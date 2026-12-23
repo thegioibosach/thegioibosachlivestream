@@ -585,8 +585,7 @@ let tab="all";
 // Lượt mua thật do anh Khánh cung cấp (tab "Lượt mua" Sheet đơn hàng, 23/12/2026)
 const SOLD = {"BO002": 8638, "BO003": 12365, "BO004": 9566, "BO005": 9882, "BO006": 6550, "BO008": 23654, "BO010": 3202, "BO014": 1231, "BO016": 560, "BO021": 1002, "BO017": 8923, "BO011": 5678, "BO013": 4821, "BO009": 9615, "BO012": 7892, "BO007": 9127, "BO026": 366, "KH008": 865, "KH001": 658, "HE001": 865, "HS003": 321, "HS001": 231, "HS002": 432, "HS004": 531, "HS005": 612, "KH002": 654, "BO024": 236, "BO019": 612, "BO015": 1354, "BO023": 90, "BO025": 218, "HE003": 432, "HE002": 321, "HS006": 50, "KH004": 321, "KH007": 116, "KH005": 641, "KH006": 97, "TR001": 3211, "TR002": 6559};
 function soldTxt(n){ const c=(typeof SKU!=="undefined")&&SKU[n], v=c&&SOLD[c]; if(!v) return "";
-  const t = v>=1000 ? (Math.floor(v/100)/10).toLocaleString("vi-VN")+"k+" : (Math.floor(v/10)*10)+"+";
-  return `<span class="sold">Đã bán ${t}</span>`; }
+  return `<span class="sold">Lượt mua: ${v.toLocaleString("vi-VN")}</span>`; }
 const TI={all:"🛒",bokobe:'<img class="tic" src="img/ic/bokobe.jpg" alt="">',my:"🥩",bo:"🐄",khac:"🐑",hs:"🦪",kem:"🧂",trau:'<img class="tic" src="img/ic/trau.jpg" alt="">'};
 $("tabs").innerHTML = [{id:"all",name:"Tất cả"},...G].map(g=>`<button type="button" data-t="${g.id}"><i aria-hidden="true">${TI[g.id]||"🥩"}</i><span>${g.id==="bokobe"?"Best sale BOKOBE":g.name}</span></button>`).join("");
 const nq = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
