@@ -318,6 +318,17 @@ body.dw-on{overflow:hidden}
 .fold.hot[open] .tap i,.fold.hot[open] .t1,.fold.hot:not([open]) .t2{display:none}
 @media(prefers-reduced-motion:no-preference){.fold.hot:not([open]) .tap i{animation:tapb 1s ease-in-out infinite}.fold.hot:not([open]) .tap{animation:tapg 2s ease-in-out infinite}
 @keyframes tapb{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}@keyframes tapg{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}}
+
+/* Ô tìm tỉnh / phường */
+.cb{position:relative;margin-top:4px}
+.fm .cb input{margin-top:0;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.fm .cb input:disabled{opacity:.6}
+.cb-s{display:none!important}
+.cb-l{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:30;max-height:260px;overflow-y:auto;margin:0;padding:4px;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(6,58,92,.18);font-weight:400}
+.cb-l li{padding:10px 12px;border-radius:8px;cursor:pointer;font-size:15px}
+.cb-l li:hover,.cb-l li.on{background:light-dark(#e6f3fb,#16324a)}
+.cb-l li[aria-selected=true]{font-weight:700;color:var(--ice)}
+.cb-l li.cb-no{cursor:default;color:var(--mute);font-size:13px}
 </style>
 </head>
 <body>
@@ -794,6 +805,49 @@ let CART = store.get("tgbs_cart") || {};
 const saved = store.get("tgbs_kh") || {};
 F.forEach(id=>{ if(saved[id] && id!=="o-note" && id!=="o-phuong") $(id).value = saved[id]; });
 fillPhuong(saved["o-phuong"]);
+// ===== Ô tỉnh/thành, phường/xã: gõ để tìm hoặc chọn từ danh sách =====
+const bo = s => s.toLocaleLowerCase("vi").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/\b(phuong|xa|dac khu|tp\.?|thanh pho|tinh)\b/g," ").replace(/\s+/g," ").trim();
+function combo(sel, ph){
+  const wrap=document.createElement("div"); wrap.className="cb";
+  const inp=document.createElement("input"); inp.type="text"; inp.autocomplete="off"; inp.setAttribute("role","combobox"); inp.setAttribute("aria-expanded","false");
+  const ul=document.createElement("ul"); ul.className="cb-l"; ul.setAttribute("role","listbox"); ul.hidden=true;
+  inp.setAttribute("aria-controls", ul.id = sel.id+"-l");
+  sel.before(wrap); wrap.append(inp,ul,sel); sel.classList.add("cb-s"); sel.tabIndex=-1;
+  let act=-1, items=[];
+  const opts=()=>[...sel.options].filter(o=>o.value);
+  const sync=()=>{ inp.value=sel.value||""; inp.disabled=sel.disabled; inp.placeholder=sel.disabled?(sel.options[0]?.text||""):ph; };
+  const pick=v=>{ sel.value=v; inp.value=v; close(); sel.dispatchEvent(new Event("change")); };
+  const close=()=>{ ul.hidden=true; inp.setAttribute("aria-expanded","false"); act=-1; };
+  const draw=()=>{
+    const q=bo(inp.value===sel.value?"":inp.value), ws=q?q.split(" "):[];
+    items=opts().map(o=>o.value).filter(v=>{ const b=bo(v); return ws.every(w=>b.includes(w)); });
+    ul.textContent="";
+    if(!items.length){ const li=document.createElement("li"); li.className="cb-no"; li.textContent="Không tìm thấy, gõ lại tên khác"; ul.append(li); }
+    items.slice(0,80).forEach((v,i)=>{ const li=document.createElement("li"); li.setAttribute("role","option"); li.textContent=v; li.id=sel.id+"-o"+i;
+      if(v===sel.value) li.setAttribute("aria-selected","true");
+      li.addEventListener("mousedown",e=>{ e.preventDefault(); pick(v); }); ul.append(li); });
+    if(items.length>80){ const li=document.createElement("li"); li.className="cb-no"; li.textContent="Gõ thêm để lọc ("+items.length+" kết quả)"; ul.append(li); }
+    ul.hidden=false; inp.setAttribute("aria-expanded","true"); act=-1;
+  };
+  const hi=i=>{ const L=ul.querySelectorAll('[role=option]'); if(!L.length) return; act=(i+L.length)%L.length; L.forEach((x,j)=>x.classList.toggle("on",j===act)); L[act].scrollIntoView({block:"nearest"}); inp.setAttribute("aria-activedescendant",L[act].id); };
+  inp.addEventListener("focus",()=>{ inp.select(); draw(); });
+  inp.addEventListener("input",draw);
+  inp.addEventListener("keydown",e=>{
+    if(e.key==="ArrowDown"){ e.preventDefault(); if(ul.hidden) draw(); hi(act+1); }
+    else if(e.key==="ArrowUp"){ e.preventDefault(); hi(act-1); }
+    else if(e.key==="Enter"){ if(!ul.hidden){ e.preventDefault(); const v=act>=0?items[act]:(items.length===1?items[0]:null); if(v) pick(v); } }
+    else if(e.key==="Escape"){ close(); sync(); }
+  });
+  inp.addEventListener("blur",()=>{ if(!ul.hidden){ const q=bo(inp.value), ex=items.find(v=>bo(v)===q)||(items.length===1&&q?items[0]:null);
+      if(ex && ex!==sel.value) pick(ex); else { close(); sync(); } } });
+  sel.addEventListener("change",sync);
+  new MutationObserver(sync).observe(sel,{childList:true,attributes:true,attributeFilter:["disabled"]});
+  new MutationObserver(()=>inp.classList.toggle("bad",sel.classList.contains("bad"))).observe(sel,{attributes:true,attributeFilter:["class"]});
+  sel.focus=o=>inp.focus(o); sel.scrollIntoView=o=>inp.scrollIntoView(o);
+  sync();
+}
+combo($("o-tinh"),"Gõ hoặc chọn tỉnh/thành (vd: hồ chí minh)");
+combo($("o-phuong"),"Gõ hoặc chọn phường/xã (vd: bình thạnh)");
 $("o-ten").addEventListener("blur",()=>{ const v=hoaTen($("o-ten").value); if(v!==$("o-ten").value){ $("o-ten").value=v; $("o-ten").dispatchEvent(new Event("input")); } });
 // Mã SKU theo file HOT FOOD - DANH MỤC SKU (tab SKU theo nhóm)
 const SKU = {"Lõi vai bông tuyết BOKOBE": "BO002", "Thăn ngoại bông tuyết BOKOBE": "BO003", "Gù bò hoa tuyết BOKOBE": "BO004", "Sườn hoa tuyết BOKOBE": "BO005", "Thăn nội mông hoa tuyết BOKOBE": "BO006", "Ba chỉ bò Mỹ (trải, cuộn)": "BO008", "Sườn bò Mỹ 3 xương": "BO010", "Lõi vai bò Mỹ": "BO014", "Thịt xay bò Mỹ": "BO016", "Bắp hoa lõi rùa bò Mỹ thái mỏng": "BO021", "Thăn ngoại Wagyu A5": "BO017", "Sườn bò không xương": "BO011", "Dẻ sườn (ACC chilled)": "BO013", "Gù bò (Tey *A)": "BO009", "Bắp bò thái mỏng, cắt lúc lắc": "BO012", "Bò viên gân HOT FOOD": "BO007", "Ngọc dương bò": "BO026", "Đầu thăn trâu bông tuyết KING BBQ": "TR001", "Thăn ngoại trâu bông tuyết KING BBQ": "TR002", "Sườn cừu Úc cắt kiểu Pháp": "KH008", "Gan ngỗng Pháp": "KH001", "Nạc dăm heo": "HE001", "Hàu Nhật Hyogo": "HS003", "Vẹm nửa mảnh New Zealand": "HS001", "Vẹm nguyên mảnh Chile": "HS002", "Bào ngư": "HS004", "Ốc bu lốt": "HS005", "Rong biển tầm mè": "KH002", "Gầu bò": "BO024", "Thịt xay bò trâu": "BO019", "Xương ống tủy bò": "BO015", "Gân y bò": "BO023", "Lòng bò sữa Hàn Quốc": "BO025", "Ba chỉ heo Nga": "HE003", "Nạc nọng heo": "HE002", "Xương cá hồi": "HS006", "Khoai tây": "KH004", "Phô mai bào Mozzarella": "KH007", "Sốt ướp Hàn Quốc": "KH005", "Sốt bò kho Barora": "KH006"};
