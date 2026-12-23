@@ -298,6 +298,8 @@ section#menu{padding-top:8px}
 .dw-ft a{display:flex;align-items:center;min-height:44px;color:var(--top);font-weight:600;text-decoration:none}
 body.dw-on{overflow:hidden}
 .drawer:focus{outline:none}
+
+#o-send.off{opacity:.55}
 </style>
 </head>
 <body>
@@ -796,11 +798,18 @@ function orderText(){
     `Địa chỉ: ${[i.duong,i.phuong,i.tinh].filter(Boolean).join(", ")}`,
     i.note?`Ghi chú: ${i.note}`:null, i.fb?`Facebook: ${i.fb}`:null].filter(x=>x!==null).join("\n");
 }
+const NEED=[["o-ten","Họ và tên"],["o-sdt","Số điện thoại"],["o-duong","Số nhà, tên đường"],["o-tinh","Tỉnh / Thành phố"],["o-phuong","Phường / Xã"]];
+function missing(){
+  const m=NEED.filter(([id])=>!val(id)).map(([id,l])=>({id,l}));
+  const d=val("o-sdt").replace(/\D/g,"");
+  if(d && (d.length<9||d.length>11)) m.push({id:"o-sdt",l:"Số điện thoại (chưa đúng, cần 10 số)"});
+  return m;
+}
 function check(){
-  const need=["o-ten","o-sdt","o-duong","o-phuong","o-tinh"]; let ok=true;
-  need.forEach(id=>{ const bad=!val(id); $(id).classList.toggle("bad",bad); if(bad) ok=false; });
-  const d=val("o-sdt").replace(/\D/g,""); if(d && (d.length<9||d.length>11)){ $("o-sdt").classList.add("bad"); ok=false; }
-  return ok;
+  const m=missing(); NEED.forEach(([id])=>$(id).classList.remove("bad"));
+  m.forEach(x=>$(x.id).classList.add("bad"));
+  if(m.length){ const f=$(m[0].id); f.scrollIntoView({behavior:"smooth",block:"center"}); setTimeout(()=>f.focus({preventScroll:true}),300); }
+  return !m.length;
 }
 function msg(t,c){ const o=$("omsg"); o.textContent=t; o.className=c||""; }
 const newMa = () => "TG" + Date.now().toString(36).toUpperCase().slice(-5) + Math.random().toString(36).slice(2,4).toUpperCase();
@@ -832,8 +841,10 @@ function drawLast(){
 }
 function updSend(){
   const a=$("o-send");
-  if(!ORDER_URL){ a.href="#dat-hang"; return; }
   const {total,kg,L}=calc(), i=info();
+  const ready=!!L.length && !missing().length;
+  a.classList.toggle("off",!ready); a.setAttribute("aria-disabled",String(!ready));
+  if(!ORDER_URL||!ready){ a.href="#dat-hang"; return; }
   const q=new URLSearchParams({ten:i.ten,sdt:i.sdt,sdt2:i.sdt2,duong:i.duong,phuong:i.phuong,tinh:i.tinh,note:i.note,fb:i.fb,
     mon:L.map(([m,v])=>`${m.n}: ${fmtQ(v,m.u)}`).join("; "),items:JSON.stringify(L.map(([m,v])=>[SKU[m.n]||"",m.n,v,m.u,m.p,m.g==="kem"?"Mua kèm":"Tính quà"])),tong:String(total),kg:String(kg),qua:giftText(kg),don:orderText(),ma:MA_DON});
   a.href=ORDER_URL+(ORDER_URL.includes("?")?"&":"?")+q.toString();
@@ -846,7 +857,7 @@ async function copyOrder(){
 }
 $("o-send").addEventListener("click",async e=>{
   if(!calc().L.length){ e.preventDefault(); msg("Anh/chị chọn món ở bảng giá trước nhé.","err"); return; }
-  if(!check()){ e.preventDefault(); msg("Anh/chị điền đủ các ô có dấu * nhé.","err"); return; }
+  if(!check()){ e.preventDefault(); msg("Chưa đặt được đơn. Anh/chị điền giúp: "+[...new Set(missing().map(x=>x.l))].join(", ")+".","err"); return; }
   if(!ORDER_URL){ e.preventDefault(); const ok=await copyOrder(); msg(ok?"Đã chép đơn. Anh/chị mở Messenger, dán vào tin nhắn gửi fanpage là xong.":"Máy chưa cho chép tự động. Anh/chị chụp màn hình phần đơn này gửi fanpage nhé.", ok?"ok":"err"); return; }
   const i=info(), {total,L}=calc();
   $("ok-t").textContent=`Cảm ơn anh/chị ${i.ten}. Đơn ${vnd(total)} đã được ghi nhận, shop sẽ gọi số ${i.sdt} để xác nhận.`;
