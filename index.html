@@ -442,6 +442,8 @@ body.dw-on{overflow:hidden}
 @media(max-width:400px){.addc{font-size:12.5px;gap:4px}}
 
 #cbar-s{background:#fff;color:var(--live);font-weight:800;font-size:15px;opacity:1;padding:8px 14px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+
+#fm{scroll-margin-top:80px}
 </style>
 </head>
 <body>
@@ -601,7 +603,7 @@ body.dw-on{overflow:hidden}
   </div>
 </section>
 
-<a class="cbar" id="cbar" href="#dat-hang"><b id="cbar-t">Giỏ hàng</b><span id="cbar-s">🛍️ Đặt hàng ›</span></a>
+<a class="cbar" id="cbar" href="#fm"><b id="cbar-t">Giỏ hàng</b><span id="cbar-s">🛍️ Đặt hàng ›</span></a>
 
 <div class="fan">
   <div class="wrap">
@@ -1069,15 +1071,16 @@ function drawCart(){
   $("cbar-t").textContent = `Giỏ hàng (${L.length} món) · ${vnd(total)}`;
   paintQty(); updSend();
 }
+// Giữ nguyên vị trí món khách đang bấm (phần đặt hàng phía trên mở ra/thu lại không làm trang nhảy)
+function keepPos(el,fn){ const t0=el.getBoundingClientRect().top; fn(); const d=el.getBoundingClientRect().top-t0; if(Math.abs(d)>1) window.scrollBy(0,d); }
 $("list").addEventListener("click",e=>{
   const ad=e.target.closest(".addc");
   if(ad){ const k=ad.dataset.k; if((CART[k]||0)>0){ document.getElementById("dat-hang").scrollIntoView({behavior:"smooth"}); return; }
-    CART[k]=1; store.set("tgbs_cart",CART); drawCart(); ad.classList.add("pop"); setTimeout(()=>ad.classList.remove("pop"),400); return; }
+    keepPos(ad,()=>{ CART[k]=1; store.set("tgbs_cart",CART); drawCart(); }); ad.classList.add("pop"); setTimeout(()=>ad.classList.remove("pop"),400); return; }
   const b=e.target.closest(".qty button"); if(!b) return;
   const k=b.closest(".qty").dataset.k, m=byKey(k), step=m.u==="kg"?0.5:1;
   const v=Math.max(0,(CART[k]||0)+(b.classList.contains("pl")?step:-step));
-  if(v) CART[k]=v; else delete CART[k];
-  store.set("tgbs_cart",CART); drawCart();
+  keepPos(b,()=>{ if(v) CART[k]=v; else delete CART[k]; store.set("tgbs_cart",CART); drawCart(); });
 });
 const val = id => $(id).value.trim();
 function info(){ return {ten:hoaTen(val("o-ten")),sdt:val("o-sdt"),sdt2:val("o-sdt2"),duong:val("o-duong"),phuong:val("o-phuong"),tinh:val("o-tinh"),note:val("o-note"),fb:val("o-fb")}; }
