@@ -305,6 +305,19 @@ body.dw-on{overflow:hidden}
 .drawer .tic{width:28px;height:28px}
 
 .sold{display:block;font-size:11.5px;color:#5b6b7a;margin-top:2px}
+
+/* Quà theo kg nổi bật */
+.fold.hot{background:linear-gradient(135deg,#fff7e0,#ffe3c2);border:2px solid #ff9f1c;box-shadow:0 3px 12px rgba(255,140,0,.25)}
+.fold.hot summary{grid-template-columns:auto 1fr auto}
+.fold.hot summary b{color:#c2410c}
+.fold.hot summary small{color:#8a4b14}
+.fold.hot summary::after{display:none}
+.fold.hot .tap{grid-column:3;grid-row:1/span 2;font-style:normal;font-weight:800;font-size:13px;color:#fff;background:#e8590c;border-radius:999px;padding:7px 12px 7px 8px;display:flex;align-items:center;gap:4px;white-space:nowrap;box-shadow:0 2px 6px rgba(232,89,12,.4)}
+.fold.hot .tap i{font-style:normal;font-size:16px;display:inline-block}
+.fold.hot[open] .tap{background:#94a3b8;box-shadow:none}
+.fold.hot[open] .tap i,.fold.hot[open] .t1,.fold.hot:not([open]) .t2{display:none}
+@media(prefers-reduced-motion:no-preference){.fold.hot:not([open]) .tap i{animation:tapb 1s ease-in-out infinite}.fold.hot:not([open]) .tap{animation:tapg 2s ease-in-out infinite}
+@keyframes tapb{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}@keyframes tapg{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}}
 </style>
 </head>
 <body>
@@ -410,8 +423,8 @@ body.dw-on{overflow:hidden}
 
 <section class="mini">
   <div class="wrap">
-    <details class="fold">
-      <summary><span>🎁</span><b>Quà theo số kg</b><small>Mua càng nhiều quà càng to · bấm xem</small></summary>
+    <details class="fold hot">
+      <summary><span>🎁</span><b>Quà theo số kg</b><small>Mua càng nhiều quà càng to</small><em class="tap" aria-hidden="true"><i>👆</i><span class="t1">Bấm xem</span><span class="t2">Thu gọn ▴</span></em></summary>
       <p class="note">Chỉ tính các món trong bảng giá chính (không tính món mua kèm). Mỗi đơn nhận quà của 1 mốc cao nhất.</p>
       <div class="tiers" id="tiers"></div>
       <p class="note"><b>Từ 5 kg:</b> tặng thùng xốp + đá khô.<br><b>1–4 kg:</b> nội thành TP.HCM cũ được bọc bạc giữ lạnh. Nếu giao đi tỉnh hoặc anh/chị muốn dùng thùng xốp + đá khô thì tính thêm phí thùng xốp + đá khô.</p>
