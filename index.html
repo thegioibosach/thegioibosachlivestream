@@ -108,7 +108,7 @@ button:focus-visible,label.up:focus-within{outline:3px solid var(--live);outline
 .docs .hd svg{width:18px;height:18px;color:var(--live)}
 .tick{overflow:hidden;padding:8px 0 10px}
 .track{display:flex;gap:12px;width:max-content;padding:0 16px}
-@media(prefers-reduced-motion:no-preference){.tick.run .track{animation:mq var(--d,30s) linear infinite}.tick.run:hover .track{animation-play-state:paused}@keyframes mq{to{transform:translateX(-50%)}}}
+.tick{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}.tick::-webkit-scrollbar{display:none}
 @media(prefers-reduced-motion:reduce){.tick{overflow-x:auto}}
 .doc{flex:none;width:150px;border:1px solid #d3e8f3;border-radius:8px;background:#f4fafd;padding:4px;cursor:zoom-in;font:inherit;color:inherit;text-align:center}
 .doc img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:62% 88%;border-radius:5px;display:block;background:#fff}
@@ -671,6 +671,25 @@ function drawDocs(){
     row.append(inp,del); dl.appendChild(row);
   });
 }
+
+// ===== Dải chạy: tự chạy, khách chạm/kéo thì dừng, thả ra 3 giây chạy tiếp =====
+function autoScroll(el){
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let pos=0, prev=0, until=0, over=false;
+  const hold=()=>{ until=performance.now()+3000; };
+  ["pointerdown","touchstart","touchmove","wheel"].forEach(e=>el.addEventListener(e,hold,{passive:true}));
+  el.addEventListener("mouseenter",()=>over=true); el.addEventListener("mouseleave",()=>{over=false; hold();});
+  const step=t=>{
+    const dt=prev?Math.min(t-prev,100):0; prev=t;
+    const half=el.scrollWidth/2;
+    if(!still && el.classList.contains("run") && !over && t>until && half>el.clientWidth){
+      pos+=28*dt/1000; if(pos>=half) pos-=half; el.scrollLeft=pos;
+    } else { if(half>0 && el.scrollLeft>=half) el.scrollLeft-=half; pos=el.scrollLeft; }
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+autoScroll($("tick")); autoScroll($("rtick"));
 // ===== Feedback thật của khách =====
 const STATIC_RV = []; // gắn cứng: [{src:"img/rv/1.jpg",title:"..."}]
 let RVS = null; // từ db: [{id,asset,title,t}]
