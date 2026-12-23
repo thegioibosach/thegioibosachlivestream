@@ -381,6 +381,8 @@ body.dw-on{overflow:hidden}
 .paybox .qr{text-align:center}
 .paybox .qr img{width:200px;height:200px;background:#fff;border-radius:10px;padding:6px;border:1px solid var(--line);display:block;margin:0 auto 4px}
 .paybox .qr small{max-width:260px;margin:0 auto}
+
+.sum .ship{margin-top:6px;padding:8px 10px;border-radius:10px;background:#eef6ff;border:1px solid #cfe3fb;color:#0b4a8b;font-weight:600;font-size:14px;line-height:1.4}
 </style>
 </head>
 <body>
@@ -416,7 +418,8 @@ body.dw-on{overflow:hidden}
         <div>Tạm tính: <span class="tt" id="total">0đ</span></div>
         <div>Số kg tính quà: <b id="kg">0 kg</b></div>
         <div class="gift" id="gift">Chọn món ở bảng giá bên dưới (bấm +) để xem quà.</div>
-        <div class="hint">Giá tạm tính theo kg, chưa gồm phí giao và thùng xốp (nếu có). Nhân viên gọi xác nhận lại cân thực tế và tổng tiền.</div>
+        <div class="ship" id="ship">🚚 Chọn Tỉnh/Thành và Phường/Xã bên dưới để xem phí giao ước tính.</div>
+        <div class="hint">Giá tạm tính theo kg, chưa gồm phí giao và thùng xốp (nếu có). Phí giao tính theo km từ kho Tân Vĩnh Lộc như giá Grab giao hàng, giờ cao điểm hoặc trời mưa có thể cao hơn. Nhân viên gọi xác nhận lại cân thực tế và tổng tiền.</div>
       </div>
       <form class="fm" id="fm" novalidate>
         <label class="full">Họ và tên khách hàng <i>*</i><input id="o-ten" autocomplete="name" required></label>
@@ -604,7 +607,7 @@ const M = [
 ].map(([g,n,p,u,k])=>({g,n,p,u:u||"kg",f:k||n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}));
 
 const TIERS = [
-  ["1 kg","Phí giao 30.000–50.000đ tùy khu vực"],
+  ["1 kg","Phí giao tính theo km (như Grab)"],
   ["2 kg","Miễn phí giao nội thành TP.HCM cũ"],
   ["3 kg","Tặng 1 hũ sốt + miễn phí giao nội thành"],
   ["4 kg","Tặng 500g bò viên gân + miễn phí giao nội thành"],
@@ -933,12 +936,28 @@ $("o-ten").addEventListener("blur",()=>{ const v=hoaTen($("o-ten").value); if(v!
 const SKU = {"Lõi vai bông tuyết BOKOBE": "BO002", "Thăn ngoại bông tuyết BOKOBE": "BO003", "Gù bò hoa tuyết BOKOBE": "BO004", "Sườn hoa tuyết BOKOBE": "BO005", "Thăn nội mông hoa tuyết BOKOBE": "BO006", "Ba chỉ bò Mỹ (trải, cuộn)": "BO008", "Sườn bò Mỹ 3 xương": "BO010", "Lõi vai bò Mỹ": "BO014", "Thịt xay bò Mỹ": "BO016", "Bắp hoa lõi rùa bò Mỹ thái mỏng": "BO021", "Thăn ngoại Wagyu A5": "BO017", "Sườn bò không xương": "BO011", "Dẻ sườn (ACC chilled)": "BO013", "Gù bò (Tey *A)": "BO009", "Bắp bò thái mỏng, cắt lúc lắc": "BO012", "Bò viên gân HOT FOOD": "BO007", "Ngọc dương bò": "BO026", "Đầu thăn trâu bông tuyết KING BBQ": "TR001", "Thăn ngoại trâu bông tuyết KING BBQ": "TR002", "Sườn cừu Úc cắt kiểu Pháp": "KH008", "Gan ngỗng Pháp": "KH001", "Nạc dăm heo": "HE001", "Hàu Nhật Hyogo": "HS003", "Vẹm nửa mảnh New Zealand": "HS001", "Vẹm nguyên mảnh Chile": "HS002", "Bào ngư": "HS004", "Ốc bu lốt": "HS005", "Rong biển tầm mè": "KH002", "Gầu bò": "BO024", "Thịt xay bò trâu": "BO019", "Xương ống tủy bò": "BO015", "Gân y bò": "BO023", "Lòng bò sữa Hàn Quốc": "BO025", "Ba chỉ heo Nga": "HE003", "Nạc nọng heo": "HE002", "Xương cá hồi": "HS006", "Khoai tây": "KH004", "Phô mai bào Mozzarella": "KH007", "Sốt ướp Hàn Quốc": "KH005", "Sốt bò kho Barora": "KH006"};
 const byKey = k => M.find(m=>m.f===k);
 const fmtQ = (v,u) => (Math.round(v*10)/10).toLocaleString("vi-VN")+" "+u;
-const GIFT = [[1,2,"1 kg","Phí giao 30.000–50.000đ tùy khu vực"],[2,3,"2 kg","Miễn phí giao nội thành TP.HCM cũ"],[3,4,"3 kg","Tặng 1 hũ sốt + miễn phí giao nội thành"],[4,5,"4 kg","Tặng 500g bò viên gân + miễn phí giao nội thành"],[5,8,"5–7 kg","Tặng 500g ba chỉ heo Nga + 1 thẻ cào may mắn"],[8,10,"8–9 kg","Tặng 1 lọ sốt ướp Hàn Quốc + 1 thẻ cào"],[10,15,"10–14 kg","Tặng 1 buồng gan ngỗng Pháp (khoảng 500g) + 1 thẻ cào"],[15,1e9,"Từ 15 kg","Tính giá sỉ, không tặng quà, nhân viên báo giá riêng"]];
+const GIFT = [[1,2,"1 kg","Phí giao tính theo km (như Grab)"],[2,3,"2 kg","Miễn phí giao nội thành TP.HCM cũ"],[3,4,"3 kg","Tặng 1 hũ sốt + miễn phí giao nội thành"],[4,5,"4 kg","Tặng 500g bò viên gân + miễn phí giao nội thành"],[5,8,"5–7 kg","Tặng 500g ba chỉ heo Nga + 1 thẻ cào may mắn"],[8,10,"8–9 kg","Tặng 1 lọ sốt ướp Hàn Quốc + 1 thẻ cào"],[10,15,"10–14 kg","Tặng 1 buồng gan ngỗng Pháp (khoảng 500g) + 1 thẻ cào"],[15,1e9,"Từ 15 kg","Tính giá sỉ, không tặng quà, nhân viên báo giá riêng"]];
 function calc(){
   let total=0, kg=0; const L=[];
   for(const [k,v] of Object.entries(CART)){ const m=byKey(k); if(!m||!v) continue; total+=v*m.p; if(m.g!=="kem"&&m.u==="kg") kg+=v; L.push([m,v]); }
   return {total,kg,L};
 }
+
+// Phí giao ước tính: Grab giao hàng Nhanh (13.711đ 2 km đầu + 4.742đ/km), làm tròn lên 5.000đ.
+// SHIP[phường TP.HCM] = [km đường ước tính từ kho Tân Vĩnh Lộc, 1 nếu nội thành TP.HCM cũ]
+const SHIP = {"Phường An Hội Tây":[16,1],"Phường An Hội Đông":[16,1],"Phường An Khánh":[29,1],"Phường An Lạc":[12,1],"Phường An Nhơn":[16,1],"Phường An Phú":[29,0],"Phường An Phú Đông":[16,1],"Phường An Đông":[16,1],"Phường Bảy Hiền":[12,1],"Phường Bà Rịa":[99,0],"Phường Bàn Cờ":[17,1],"Phường Bình Cơ":[53,0],"Phường Bình Dương":[31,0],"Phường Bình Hòa":[29,0],"Phường Bình Hưng Hòa":[6,1],"Phường Bình Lợi Trung":[21,1],"Phường Bình Phú":[12,1],"Phường Bình Quới":[21,1],"Phường Bình Thạnh":[21,1],"Phường Bình Thới":[12,1],"Phường Bình Tiên":[12,1],"Phường Bình Trưng":[29,1],"Phường Bình Trị Đông":[8,1],"Phường Bình Tân":[5,1],"Phường Bình Tây":[12,1],"Phường Bình Đông":[14,1],"Phường Bến Cát":[69,0],"Phường Bến Thành":[20,1],"Phường Chánh Hiệp":[31,0],"Phường Chánh Hưng":[14,1],"Phường Chánh Phú Hòa":[69,0],"Phường Chợ Lớn":[16,1],"Phường Chợ Quán":[16,1],"Phường Cát Lái":[29,1],"Phường Cầu Kiệu":[17,1],"Phường Cầu Ông Lãnh":[20,1],"Phường Diên Hồng":[15,1],"Phường Dĩ An":[34,0],"Phường Gia Định":[21,1],"Phường Gò Vấp":[16,1],"Phường Hạnh Thông":[16,1],"Phường Hiệp Bình":[29,1],"Phường Hòa Bình":[12,1],"Phường Hòa Hưng":[15,1],"Phường Hòa Lợi":[52,0],"Phường Khánh Hội":[21,1],"Phường Linh Xuân":[29,1],"Phường Long Bình":[29,1],"Phường Long Hương":[99,0],"Phường Long Nguyên":[52,0],"Phường Long Phước":[29,1],"Phường Long Trường":[29,1],"Phường Lái Thiêu":[29,0],"Phường Minh Phụng":[12,1],"Phường Nhiêu Lộc":[17,1],"Phường Phú An":[31,0],"Phường Phú Lâm":[12,1],"Phường Phú Lợi":[31,0],"Phường Phú Mỹ":[78,0],"Phường Phú Nhuận":[17,1],"Phường Phú Thuận":[24,1],"Phường Phú Thạnh":[9,1],"Phường Phú Thọ":[12,1],"Phường Phú Thọ Hòa":[9,1],"Phường Phú Định":[14,1],"Phường Phước Long":[29,1],"Phường Phước Thắng":[101,0],"Phường Rạch Dừa":[101,0],"Phường Sài Gòn":[20,1],"Phường Tam Bình":[29,1],"Phường Tam Long":[99,0],"Phường Tam Thắng":[101,0],"Phường Thuận An":[29,0],"Phường Thuận Giao":[29,0],"Phường Thông Tây Hội":[16,1],"Phường Thạnh Mỹ Tây":[21,1],"Phường Thới An":[16,1],"Phường Thới Hòa":[52,0],"Phường Thủ Dầu Một":[31,0],"Phường Thủ Đức":[29,1],"Phường Trung Mỹ Tây":[16,1],"Phường Tân Bình":[12,1],"Phường Tân Hiệp":[53,0],"Phường Tân Hòa":[12,1],"Phường Tân Hưng":[24,1],"Phường Tân Hải":[78,0],"Phường Tân Khánh":[53,0],"Phường Tân Mỹ":[24,1],"Phường Tân Phú":[9,1],"Phường Tân Phước":[78,0],"Phường Tân Sơn":[12,1],"Phường Tân Sơn Hòa":[12,1],"Phường Tân Sơn Nhất":[12,1],"Phường Tân Sơn Nhì":[9,1],"Phường Tân Thuận":[24,1],"Phường Tân Thành":[78,0],"Phường Tân Thới Hiệp":[16,1],"Phường Tân Tạo":[6,1],"Phường Tân Uyên":[53,0],"Phường Tân Đông Hiệp":[34,0],"Phường Tân Định":[20,1],"Phường Tây Nam":[79,0],"Phường Tây Thạnh":[9,1],"Phường Tăng Nhơn Phú":[29,1],"Phường Vĩnh Hội":[21,1],"Phường Vĩnh Tân":[53,0],"Phường Vũng Tàu":[101,0],"Phường Vườn Lài":[15,1],"Phường Xóm Chiếu":[21,1],"Phường Xuân Hòa":[17,1],"Phường Đông Hòa":[34,0],"Phường Đông Hưng Thuận":[16,1],"Phường Đức Nhuận":[17,1],"Xã An Long":[82,0],"Xã An Nhơn Tây":[29,0],"Xã An Thới Đông":[81,0],"Xã Bà Điểm":[9,0],"Xã Bàu Bàng":[69,0],"Xã Bàu Lâm":[128,0],"Xã Bình Chánh":[18,0],"Xã Bình Châu":[128,0],"Xã Bình Giã":[103,0],"Xã Bình Hưng":[18,0],"Xã Bình Khánh":[81,0],"Xã Bình Lợi":[9,0],"Xã Bình Mỹ":[29,0],"Xã Bắc Tân Uyên":[68,0],"Xã Châu Pha":[78,0],"Xã Châu Đức":[103,0],"Xã Cần Giờ":[81,0],"Xã Củ Chi":[29,0],"Xã Dầu Tiếng":[79,0],"Xã Hiệp Phước":[25,0],"Xã Hòa Hiệp":[128,0],"Xã Hòa Hội":[128,0],"Xã Hóc Môn":[15,0],"Xã Hưng Long":[23,0],"Xã Hồ Tràm":[128,0],"Xã Kim Long":[103,0],"Xã Long Hòa":[79,0],"Xã Long Hải":[113,0],"Xã Long Sơn":[101,0],"Xã Long Điền":[113,0],"Xã Minh Thạnh":[79,0],"Xã Nghĩa Thành":[103,0],"Xã Ngãi Giao":[103,0],"Xã Nhuận Đức":[29,0],"Xã Nhà Bè":[25,0],"Xã Phú Giáo":[82,0],"Xã Phú Hòa Đông":[29,0],"Xã Phước Hòa":[82,0],"Xã Phước Hải":[113,0],"Xã Phước Thành":[82,0],"Xã Thanh An":[81,0],"Xã Thái Mỹ":[29,0],"Xã Thường Tân":[68,0],"Xã Thạnh An":[81,0],"Xã Trừ Văn Thố":[69,0],"Xã Tân An Hội":[29,0],"Xã Tân Nhựt":[12,0],"Xã Tân Vĩnh Lộc":[1,0],"Xã Vĩnh Lộc":[6,0],"Xã Xuyên Mộc":[128,0],"Xã Xuân Sơn":[103,0],"Xã Xuân Thới Sơn":[10,0],"Xã Đông Thạnh":[19,0],"Xã Đất Đỏ":[113,0],"Đặc khu Côn Đảo":null};
+const SHIP_MAX_KM = 40;
+function shipInfo(kg){
+  const tinh=$("o-tinh").value.trim(), ph=$("o-phuong").value.trim();
+  if(!tinh||!ph) return {t:"🚚 Chọn Tỉnh/Thành và Phường/Xã bên dưới để xem phí giao ước tính."};
+  if(tinh!=="TP. Hồ Chí Minh") return {t:"🚚 Giao tỉnh: nhân viên báo phí khi gọi xác nhận (gửi chành hoặc xe tỉnh, thanh toán trước 100%)."};
+  const r=SHIP[ph];
+  if(!r||r[0]>SHIP_MAX_KM) return {t:"🚚 Khu vực xa: nhân viên báo phí giao khi gọi xác nhận."};
+  if(r[1]&&kg>=2) return {fee:0,km:r[0],t:"🚚 Miễn phí giao (nội thành TP.HCM cũ, từ 2 kg)."};
+  const fee=Math.ceil((13711+Math.max(0,r[0]-2)*4742)/5000)*5000;
+  return {fee,km:r[0],t:`🚚 Phí giao ước tính: ${vnd(fee)} (khoảng ${r[0]} km từ kho). Nhân viên báo phí chính xác khi gọi.`};
+}
+function paintShip(){ const el=$("ship"); if(el) el.textContent=shipInfo(calc().kg).t; }
 function giftText(kg){
   if(kg<1) return "Chọn từ 1 kg món chính để nhận ưu đãi.";
   const t=GIFT.find(([a,b])=>kg>=a&&kg<b); let s="Mốc "+t[2]+": "+t[3];
@@ -970,7 +989,7 @@ function orderText(){
   const {total,kg,L}=calc(), i=info();
   return ["ĐƠN ĐẶT HÀNG – THẾ GIỚI BÒ SẠCH",
     ...L.map(([m,v])=>`- ${m.n}: ${fmtQ(v,m.u)} x ${vnd(m.p)} = ${vnd(v*m.p)}`),
-    `Tạm tính: ${vnd(total)}`, `Số kg tính quà: ${fmtQ(kg,"kg")}`, giftText(kg), "",
+    `Tạm tính: ${vnd(total)}`, `Số kg tính quà: ${fmtQ(kg,"kg")}`, giftText(kg), shipInfo(kg).t.replace("🚚 ",""), "",
     `Họ tên: ${i.ten}`, `SĐT: ${i.sdt}${i.sdt2?" / "+i.sdt2:""}`,
     `Địa chỉ: ${[i.duong,i.phuong,i.tinh].filter(Boolean).join(", ")}`,
     i.note?`Ghi chú: ${i.note}`:null, i.fb?`Facebook: ${i.fb}`:null].filter(x=>x!==null).join("\n");
@@ -1027,6 +1046,7 @@ function drawLast(){
 function updSend(){
   const a=$("o-send");
   const {total,kg,L}=calc(), i=info();
+  paintShip();
   const ready=!!L.length && !missing().length;
   a.classList.toggle("off",!ready); a.setAttribute("aria-disabled",String(!ready));
   if(!ORDER_URL||!ready){ a.href="#dat-hang"; return; }
