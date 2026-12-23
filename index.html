@@ -386,6 +386,12 @@ body.dw-on{overflow:hidden}
 
 .sum .shipnote{margin-top:6px;padding:8px 10px;border-radius:10px;background:#fff8e6;border:1px solid #f3d98b;color:#7a5200;font-size:13.5px;line-height:1.45}
 .okcall .oknote{display:block;margin-bottom:4px;font-weight:600}
+
+.huy .lydo{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.huy .lydo .chip{border:1px solid #c9d8ea;background:#fff;color:#16324f;border-radius:999px;padding:7px 12px;font-size:14px;cursor:pointer}
+.huy .lydo .chip.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff;font-weight:600}
+.huy .lykhac{width:100%;box-sizing:border-box;margin:2px 0 8px;padding:9px 10px;border:1px solid #c9d8ea;border-radius:10px;font-size:15px}
+.huy button.cf:disabled{opacity:.45;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -1015,7 +1021,8 @@ function check(){
 function msg(t,c){ const o=$("omsg"); o.textContent=t; o.className=c||""; }
 const newMa = () => "TG" + Date.now().toString(36).toUpperCase().slice(-5) + Math.random().toString(36).slice(2,4).toUpperCase();
 let MA_DON = newMa();
-function huyUrl(o){ return ORDER_URL+(ORDER_URL.includes("?")?"&":"?")+new URLSearchParams({huy:"1",ma:o.ma,sdt:o.sdt}).toString(); }
+function huyUrl(o,lydo){ return ORDER_URL+(ORDER_URL.includes("?")?"&":"?")+new URLSearchParams({huy:"1",ma:o.ma,sdt:o.sdt,lydo:lydo||""}).toString(); }
+const LY_DO=["Giá cao","Không muốn đặt nữa","Bận công việc","Không đúng ngày nhận","Cần gấp","Phí giao hàng cao","Khác"];
 // Nút hủy 2 bước: bấm "Hủy đơn" → hiện "Xác nhận hủy" (link gửi Google) / "Không hủy"
 function drawHuy(box,o){
   box.innerHTML="";
@@ -1024,10 +1031,18 @@ function drawHuy(box,o){
   const b=document.createElement("button"); b.type="button"; b.className="lk"; b.textContent="Hủy đơn này";
   b.addEventListener("click",()=>{
     box.innerHTML="";
-    const q=document.createElement("p"); q.style.margin="4px 0"; q.textContent="Anh/chị chắc chắn muốn hủy đơn "+o.ma+"?"; box.append(q);
-    const a=document.createElement("button"); a.type="button"; a.className="cf"; a.textContent="Xác nhận hủy";
-    a.addEventListener("click",async()=>{ a.disabled=true; a.textContent="Đang hủy…";
-      try{ await fetch(huyUrl(o),{mode:"no-cors",cache:"no-store"}); }catch{ a.disabled=false; a.textContent="Xác nhận hủy"; q.textContent="Chưa hủy được, anh/chị thử lại hoặc nhắn fanpage giúp shop."; return; }
+    const q=document.createElement("p"); q.style.margin="4px 0"; q.textContent="Anh/chị cho shop biết lý do hủy đơn "+o.ma+" nhé:"; box.append(q);
+    let ly=""; const wrap=document.createElement("div"); wrap.className="lydo";
+    const kh=document.createElement("input"); kh.type="text"; kh.maxLength=200; kh.placeholder="Lý do khác (anh/chị ghi giúp shop)"; kh.className="lykhac"; kh.hidden=true;
+    const a=document.createElement("button"); a.type="button"; a.className="cf"; a.textContent="Xác nhận hủy"; a.disabled=true;
+    const ok=()=>{ a.disabled = !ly || (ly==="Khác" && !kh.value.trim()); };
+    LY_DO.forEach(t=>{ const c=document.createElement("button"); c.type="button"; c.className="chip"; c.textContent=t;
+      c.addEventListener("click",()=>{ ly=t; wrap.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===c)); kh.hidden=t!=="Khác"; if(t==="Khác") kh.focus(); ok(); });
+      wrap.append(c); });
+    kh.addEventListener("input",ok); box.append(wrap,kh);
+    a.addEventListener("click",async()=>{ if(a.disabled) return; const lydo = ly==="Khác" ? "Khác: "+kh.value.trim() : ly;
+      a.disabled=true; a.textContent="Đang hủy…";
+      try{ await fetch(huyUrl(o,lydo),{mode:"no-cors",cache:"no-store"}); }catch{ a.disabled=false; a.textContent="Xác nhận hủy"; q.textContent="Chưa hủy được, anh/chị thử lại hoặc nhắn fanpage giúp shop."; return; }
       o.huy=1; store.set("tgbs_last",o); drawHuy($("huy-box"),o); drawLast(); });
     const n=document.createElement("button"); n.type="button"; n.className="no"; n.textContent="Không hủy";
     n.addEventListener("click",()=>drawHuy(box,o));
