@@ -457,6 +457,33 @@ body.dw-on{overflow:hidden}
 .goit i{font-style:normal;font-weight:800}
 .item.flash{animation:itflash 1.8s ease}
 @keyframes itflash{0%,60%{box-shadow:0 0 0 4px #f59e0b,0 6px 20px rgba(245,158,11,.4)}100%{box-shadow:none}}
+
+/* === Chữ linh hoạt theo màn hình (23/12) === */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-size:clamp(14px,3.9vw,16px)}
+.logo b{font-size:clamp(12.5px,3.6vw,16px)}
+.item .n{font-size:clamp(13.5px,3.8vw,15.5px)}
+.item .pr,.item .p b{font-size:clamp(17px,5vw,21px)}
+.sold{font-size:clamp(12px,3.3vw,13px)}
+.addc{font-size:clamp(12.5px,3.6vw,14.5px);padding:4px 8px;line-height:1.15}
+.addc .at{white-space:normal;text-align:center}
+.addc.in{font-size:clamp(12px,3.4vw,14px);padding:4px 8px}
+.addc.in .ai{font-size:1em}
+.huyc{font-size:clamp(12.5px,3.5vw,14px)}
+.qty output{font-size:clamp(14px,4vw,16px)}
+.ord label,.ord .lb{font-size:clamp(13.5px,3.8vw,15px)}
+.ord input,.ord select,.ord textarea{font-size:16px}
+.hint,.ord small{font-size:clamp(12px,3.3vw,13.5px);line-height:1.45}
+h2{font-size:clamp(20px,6vw,28px)}
+@media(max-width:400px){
+  .wrap{padding-left:12px;padding-right:12px}
+  .grid{gap:10px}
+  .item{padding-bottom:10px}
+  .item .body,.item .info{padding:10px}
+  .cbar{padding:8px 12px}
+  #cbar-s{font-size:14px;padding:8px 12px}
+}
+@media(min-width:900px){body{font-size:16px}.item .n{font-size:16px}.addc.in{font-size:12.5px;padding:4px 6px}}
 </style>
 </head>
 <body>
