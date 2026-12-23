@@ -377,6 +377,10 @@ body.dw-on{overflow:hidden}
 .hotline>span:first-child{font-size:24px}
 .hotline small{display:block;font-size:12px;opacity:.9}
 .hotline b{font-size:20px;letter-spacing:.5px}
+
+.paybox .qr{text-align:center}
+.paybox .qr img{width:200px;height:200px;background:#fff;border-radius:10px;padding:6px;border:1px solid var(--line);display:block;margin:0 auto 4px}
+.paybox .qr small{max-width:260px;margin:0 auto}
 </style>
 </head>
 <body>
@@ -437,7 +441,7 @@ body.dw-on{overflow:hidden}
           <p class="okty" id="ok-t"></p>
           <div class="okcall"><span aria-hidden="true">📞</span><div>Anh/chị <b>để ý điện thoại</b> giúp shop nhé. Nhân viên Thế Giới Bò Sạch sẽ gọi số <b id="ok-sdt"></b> trong ít phút để xác nhận đơn và báo phí giao.</div></div>
           <div class="okord"><div class="okma">Mã đơn: <b id="ok-ma"></b></div><ul id="ok-l"></ul><div class="oktt">Tạm tính: <b id="ok-tt"></b></div></div>
-          <p class="okpay">💳 Chỉ chuyển khoản vào tài khoản công ty <b>CÔNG TY TNHH HOT FOOD – STK 1689889999</b>, đúng số tiền nhân viên báo. Không nhận cọc. Cần kiểm tra, gọi hotline <a href="tel:0934073886"><b>093 407 3886</b></a>.</p>
+          <p class="okpay">💳 Chỉ chuyển khoản vào tài khoản công ty <b>CÔNG TY TNHH HOT FOOD – MB Bank – STK 1689889999</b>, đúng số tiền nhân viên báo. Không nhận cọc. Cần kiểm tra, gọi hotline <a href="tel:0934073886"><b>093 407 3886</b></a>.</p>
           <p class="hint">Thông tin của anh/chị đã được lưu để lần sau đặt nhanh hơn.</p>
           <div class="okacts"><button type="button" class="btn go" id="ok-new">🛒 Đặt thêm món</button></div>
           <div class="huy" id="huy-box"></div>
@@ -498,6 +502,8 @@ body.dw-on{overflow:hidden}
       <div class="paybox">
         <div class="warn"><b>⚠️ Lưu ý quan trọng:</b> Thế Giới Bò Sạch chỉ nhận chuyển khoản vào <b>DUY NHẤT 1 tài khoản công ty</b> dưới đây, <b>không dùng tài khoản cá nhân</b>.</div>
         <div class="acct">
+          <div class="qr"><img src="img/qr-mb.png" alt="Mã QR chuyển khoản MB Bank, CÔNG TY TNHH HOT FOOD" width="200" height="200" loading="lazy"><small>Mở app ngân hàng, quét mã để chuyển khoản. Nhập đúng số tiền nhân viên báo.</small></div>
+          <div><small>Ngân hàng</small><b>MB Bank (Ngân hàng TMCP Quân đội)</b></div>
           <div><small>Tên tài khoản</small><b>CÔNG TY TNHH HOT FOOD</b></div>
           <div class="no"><small>Số tài khoản</small><b id="stk">1689889999</b><button type="button" class="cpy" id="cpy-stk">Chép số</button></div>
         </div>
