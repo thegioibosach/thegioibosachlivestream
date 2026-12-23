@@ -407,7 +407,7 @@ body.dw-on{overflow:hidden}
       <summary><span>🎁</span><b>Quà theo số kg</b><small>Mua càng nhiều quà càng to · bấm xem</small></summary>
       <p class="note">Chỉ tính các món trong bảng giá chính (không tính món mua kèm). Mỗi đơn nhận quà của 1 mốc cao nhất.</p>
       <div class="tiers" id="tiers"></div>
-      <p class="note">Từ 5 kg tặng thùng xốp + đá khô; dưới 5 kg tính phí thùng xốp + đá khô.</p>
+      <p class="note"><b>Từ 5 kg:</b> tặng thùng xốp + đá khô.<br><b>1–4 kg:</b> nội thành TP.HCM cũ được bọc bạc giữ lạnh. Nếu giao đi tỉnh hoặc anh/chị muốn dùng thùng xốp + đá khô thì tính thêm phí thùng xốp + đá khô.</p>
     </details>
     <details class="fold">
       <summary><span>📅</span><b>Lịch live tháng 12</b><small>Thứ 3, 5, 7 · 11:30–13:30 · bấm xem</small></summary>
@@ -763,7 +763,7 @@ function calc(){
 function giftText(kg){
   if(kg<1) return "Chọn từ 1 kg món chính để nhận ưu đãi.";
   const t=GIFT.find(([a,b])=>kg>=a&&kg<b); let s="Mốc "+t[2]+": "+t[3];
-  if(kg<15) s += kg>=5 ? ". Tặng thùng xốp + đá khô." : ". Tính phí thùng xốp + đá khô.";
+  if(kg<15) s += kg>=5 ? ". Tặng thùng xốp + đá khô." : ". Nội thành TP.HCM cũ bọc bạc giữ lạnh; đi tỉnh hoặc cần thùng xốp + đá khô thì tính phí.";
   return s;
 }
 function paintQty(){
