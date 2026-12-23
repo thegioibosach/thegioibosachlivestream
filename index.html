@@ -446,6 +446,9 @@ body.dw-on{overflow:hidden}
 #fm{scroll-margin-top:80px}
 
 .addc.off{background:#cbd5e1;color:#475569;box-shadow:none;cursor:not-allowed}
+
+.huyc{display:block;width:100%;margin-top:6px;min-height:34px;border-radius:999px;border:1.5px solid #e11d2a;background:#fff;color:#e11d2a;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.huyc[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -799,7 +802,7 @@ function draw(){
   const hit = m => !q || nq(m.n).includes(q) || MT.some(([id,l])=>nq(l).includes(q) && (TG[m.f]||STATIC_TG[m.f]||[]).includes(id));
   $("list").innerHTML = G.filter(g=>q||tab==="all"||tab===g.id).filter(g=>M.some(m=>m.g===g.id&&hit(m))).map(g=>
     `<h3 class="grp${g.id==="bokobe"?" hot":""}">${g.name}${g.sub?`<small>${g.sub}</small>`:""}</h3><div class="cards">`+
-    M.filter(m=>m.g===g.id&&hit(m)).map(m=>`<div class="item" data-k="${m.f}"><div class="ph" data-k="${m.f}">${m.g==="bokobe"?'<span class="best">BEST SALE</span>':""}<span class="e">Ảnh sản phẩm</span><label class="up">Thêm ảnh<input type="file" accept="image/*"></label><button class="rm" type="button">Xóa ảnh</button></div><div class="tx"><span class="n">${m.n}</span><span class="p"><s class="old"></s>${vnd(m.p)} <span>/ ${m.u}</span></span>${soldTxt(m.n)}<div class="mt">${MT.map(([id,l,ic])=>`<button type="button" data-m="${id}" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg>${l}</button>`).join("")}</div><p class="nt"></p><textarea class="ni" rows="3" maxlength="140" placeholder="Ghi chú chế biến" aria-label="Ghi chú chế biến ${m.n}"></textarea><input class="oi" type="text" inputmode="numeric" placeholder="Giá gạch" aria-label="Giá gạch ${m.n}"><div class="qty" data-k="${m.f}"><button type="button" class="mi" aria-label="Bớt ${m.n}">−</button><output>0 ${m.u}</output><button type="button" class="pl" aria-label="Thêm ${m.n}">+</button></div><button type="button" class="addc" data-k="${m.f}"><span class="ai">🛒</span><span class="at">Thêm vào giỏ</span></button></div></div>`).join("")+`</div>`
+    M.filter(m=>m.g===g.id&&hit(m)).map(m=>`<div class="item" data-k="${m.f}"><div class="ph" data-k="${m.f}">${m.g==="bokobe"?'<span class="best">BEST SALE</span>':""}<span class="e">Ảnh sản phẩm</span><label class="up">Thêm ảnh<input type="file" accept="image/*"></label><button class="rm" type="button">Xóa ảnh</button></div><div class="tx"><span class="n">${m.n}</span><span class="p"><s class="old"></s>${vnd(m.p)} <span>/ ${m.u}</span></span>${soldTxt(m.n)}<div class="mt">${MT.map(([id,l,ic])=>`<button type="button" data-m="${id}" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg>${l}</button>`).join("")}</div><p class="nt"></p><textarea class="ni" rows="3" maxlength="140" placeholder="Ghi chú chế biến" aria-label="Ghi chú chế biến ${m.n}"></textarea><input class="oi" type="text" inputmode="numeric" placeholder="Giá gạch" aria-label="Giá gạch ${m.n}"><div class="qty" data-k="${m.f}"><button type="button" class="mi" aria-label="Bớt ${m.n}">−</button><output>0 ${m.u}</output><button type="button" class="pl" aria-label="Thêm ${m.n}">+</button></div><button type="button" class="addc" data-k="${m.f}"><span class="ai">🛒</span><span class="at">Thêm vào giỏ</span></button><button type="button" class="huyc" data-k="${m.f}" hidden>✕ Hủy đặt</button></div></div>`).join("")+`</div>`
   ).join("") || '<p class="note">Không tìm thấy món phù hợp. Anh chị thử gõ tên khác nhé.</p>';
   if(typeof paintQty==="function") try{ paintQty(); }catch{}
   paintAll();
@@ -1064,7 +1067,8 @@ function paintQty(){
   document.querySelectorAll(".qty[data-k]").forEach(q=>{ const k=q.dataset.k, m=byKey(k), inC=(CART[k]||0)>0, v=inC?CART[k]:(PICK[k]||0); q.querySelector("output").textContent=fmtQ(v,m.u); q.closest(".item").classList.toggle("sel",inC); });
   document.querySelectorAll(".addc[data-k]").forEach(b=>{ const k=b.dataset.k, on=(CART[k]||0)>0, can=on||(PICK[k]||0)>0;
     b.classList.toggle("in",on); b.classList.toggle("off",!can); b.disabled=!can;
-    b.querySelector(".ai").textContent=on?"✓":"🛒"; b.querySelector(".at").textContent=on?"Đã thêm · Bỏ":(can?"Thêm vào giỏ":"Chọn số kg trước"); });
+    b.querySelector(".ai").textContent=on?"✓":"🛒"; b.querySelector(".at").textContent=on?"Xem giỏ hàng":(can?"Thêm vào giỏ":"Chọn số kg trước"); });
+  document.querySelectorAll(".huyc[data-k]").forEach(b=>{ const k=b.dataset.k; b.hidden=!((CART[k]||0)>0||(PICK[k]||0)>0); });
 }
 function drawCart(){
   const {total,kg,L}=calc();
@@ -1079,9 +1083,11 @@ function drawCart(){
 const PICK={}; // số kg khách đang chọn, chưa bấm Thêm vào giỏ
 function keepPos(el,fn){ const t0=el.getBoundingClientRect().top; fn(); const d=el.getBoundingClientRect().top-t0; if(Math.abs(d)>1) window.scrollBy(0,d); }
 $("list").addEventListener("click",e=>{
+  const hc=e.target.closest(".huyc");
+  if(hc){ const k=hc.dataset.k; keepPos(hc.closest(".item"),()=>{ delete CART[k]; PICK[k]=0; store.set("tgbs_cart",CART); drawCart(); }); return; }
   const ad=e.target.closest(".addc");
   if(ad){ const k=ad.dataset.k;
-    if((CART[k]||0)>0){ keepPos(ad,()=>{ delete CART[k]; PICK[k]=0; store.set("tgbs_cart",CART); drawCart(); }); return; }
+    if((CART[k]||0)>0){ document.getElementById("dat-hang").scrollIntoView({behavior:"smooth"}); return; }
     if(!(PICK[k]>0)) return;
     keepPos(ad,()=>{ CART[k]=PICK[k]; store.set("tgbs_cart",CART); drawCart(); }); ad.classList.add("pop"); setTimeout(()=>ad.classList.remove("pop"),400); return; }
   const b=e.target.closest(".qty button"); if(!b) return;
