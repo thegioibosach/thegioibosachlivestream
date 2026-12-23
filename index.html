@@ -520,9 +520,9 @@ h2{font-size:clamp(20px,6vw,28px)}
         <div class="vat">✔ Giá đã bao gồm VAT. Nếu đơn có phí giao, tổng này chưa gồm phí giao (đơn không có phí thì anh/chị bỏ qua dòng này).</div>
         <div>Số kg tính quà: <b id="kg">0 kg</b></div>
         <div class="gift" id="gift">Chọn món ở bảng giá bên dưới (bấm +) để xem quà.</div>
-        <div class="ship" id="ship">🚚 Chọn Tỉnh/Thành và Phường/Xã bên dưới để xem phí giao ước tính.</div>
+        <div class="ship" id="ship">🚚 Phí giao hàng: nhân viên sẽ báo giá chính xác cho anh/chị qua Fanpage, trong đơn tổng đầy đủ.</div>
         <div class="shipnote" id="shipnote">📩 Đơn có phí giao: nhân viên sẽ báo phí chính xác và gửi đơn hoàn tất cho anh/chị qua Fanpage hoặc Zalo theo số điện thoại đặt hàng.</div>
-        <div class="hint">Giá tạm tính theo kg, chưa gồm phí giao và thùng xốp (nếu có). Phí giao tính theo km từ kho Tân Vĩnh Lộc như giá Grab giao hàng, giờ cao điểm hoặc trời mưa có thể cao hơn. Nhân viên gọi xác nhận lại cân thực tế và tổng tiền.</div>
+        <div class="hint">Giá tạm tính theo kg, chưa gồm phí giao và thùng xốp (nếu có). Nhân viên sẽ xác nhận lại cân thực tế, phí giao và gửi đơn tổng đầy đủ cho anh/chị qua Fanpage.</div>
       </div>
       <form class="fm" id="fm" novalidate>
         <label class="full">Họ và tên khách hàng <i>*</i><input id="o-ten" autocomplete="name" required></label>
@@ -712,7 +712,7 @@ const M = [
 ].map(([g,n,p,u,k])=>({g,n,p,u:u||"kg",f:k||n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}));
 
 const TIERS = [
-  ["1 kg","Phí giao tính theo km (như Grab)"],
+  ["1 kg","Phí giao nhân viên báo trong đơn tổng"],
   ["2 kg","Miễn phí giao nội thành TP.HCM cũ"],
   ["3 kg","Tặng 1 hũ sốt + miễn phí giao nội thành"],
   ["4 kg","Tặng 500g bò viên gân + miễn phí giao nội thành"],
@@ -1070,7 +1070,7 @@ $("o-ten").addEventListener("blur",()=>{ const v=hoaTen($("o-ten").value); if(v!
 const SKU = {"Lõi vai bông tuyết BOKOBE": "BO002", "Thăn ngoại bông tuyết BOKOBE": "BO003", "Gù bò hoa tuyết BOKOBE": "BO004", "Sườn hoa tuyết BOKOBE": "BO005", "Thăn nội mông hoa tuyết BOKOBE": "BO006", "Ba chỉ bò Mỹ (trải, cuộn)": "BO008", "Sườn bò Mỹ 3 xương": "BO010", "Lõi vai bò Mỹ": "BO014", "Thịt xay bò Mỹ": "BO016", "Bắp hoa lõi rùa bò Mỹ thái mỏng": "BO021", "Thăn ngoại Wagyu A5": "BO017", "Sườn bò không xương": "BO011", "Dẻ sườn (ACC chilled)": "BO013", "Gù bò (Tey *A)": "BO009", "Bắp bò thái mỏng, cắt lúc lắc": "BO012", "Bò viên gân HOT FOOD": "BO007", "Ngọc dương bò": "BO026", "Đầu thăn trâu bông tuyết KING BBQ": "TR001", "Thăn ngoại trâu bông tuyết KING BBQ": "TR002", "Sườn cừu Úc cắt kiểu Pháp": "KH008", "Gan ngỗng Pháp": "KH001", "Nạc dăm heo": "HE001", "Hàu Nhật Hyogo": "HS003", "Vẹm nửa mảnh New Zealand": "HS001", "Vẹm nguyên mảnh Chile": "HS002", "Bào ngư": "HS004", "Ốc bu lốt": "HS005", "Rong biển tầm mè": "KH002", "Gầu bò": "BO024", "Thịt xay bò trâu": "BO019", "Xương ống tủy bò": "BO015", "Gân y bò": "BO023", "Lòng bò sữa Hàn Quốc": "BO025", "Ba chỉ heo Nga": "HE003", "Nạc nọng heo": "HE002", "Xương cá hồi": "HS006", "Khoai tây": "KH004", "Phô mai bào Mozzarella": "KH007", "Sốt ướp Hàn Quốc": "KH005", "Sốt bò kho Barona": "KH006"};
 const byKey = k => M.find(m=>m.f===k);
 const fmtQ = (v,u) => (Math.round(v*10)/10).toLocaleString("vi-VN")+" "+u;
-const GIFT = [[1,2,"1 kg","Phí giao tính theo km (như Grab)"],[2,3,"2 kg","Miễn phí giao nội thành TP.HCM cũ"],[3,4,"3 kg","Tặng 1 hũ sốt + miễn phí giao nội thành"],[4,5,"4 kg","Tặng 500g bò viên gân + miễn phí giao nội thành"],[5,8,"5–7 kg","Tặng 500g ba chỉ heo Nga + 1 thẻ cào may mắn"],[8,10,"8–9 kg","Tặng 1 lọ sốt ướp Hàn Quốc + 1 thẻ cào"],[10,15,"10–14 kg","Tặng 1 buồng gan ngỗng Pháp (khoảng 500g) + 1 thẻ cào"],[15,1e9,"Từ 15 kg","Tính giá sỉ, không tặng quà, nhân viên báo giá riêng"]];
+const GIFT = [[1,2,"1 kg","Phí giao nhân viên báo trong đơn tổng"],[2,3,"2 kg","Miễn phí giao nội thành TP.HCM cũ"],[3,4,"3 kg","Tặng 1 hũ sốt + miễn phí giao nội thành"],[4,5,"4 kg","Tặng 500g bò viên gân + miễn phí giao nội thành"],[5,8,"5–7 kg","Tặng 500g ba chỉ heo Nga + 1 thẻ cào may mắn"],[8,10,"8–9 kg","Tặng 1 lọ sốt ướp Hàn Quốc + 1 thẻ cào"],[10,15,"10–14 kg","Tặng 1 buồng gan ngỗng Pháp (khoảng 500g) + 1 thẻ cào"],[15,1e9,"Từ 15 kg","Tính giá sỉ, không tặng quà, nhân viên báo giá riêng"]];
 function calc(){
   let total=0, kg=0; const L=[];
   for(const [k,v] of Object.entries(CART)){ const m=byKey(k); if(!m||!v) continue; total+=v*m.p; if(m.g!=="kem"&&m.u==="kg") kg+=v; L.push([m,v]); }
@@ -1083,15 +1083,15 @@ const SHIP = {"Phường An Hội Tây":[16,1],"Phường An Hội Đông":[16,
 const SHIP_MAX_KM = 40;
 function shipInfo(kg){
   const tinh=$("o-tinh").value.trim(), ph=$("o-phuong").value.trim();
-  if(!tinh||!ph) return {t:"🚚 Chọn Tỉnh/Thành và Phường/Xã bên dưới để xem phí giao ước tính."};
-  if(tinh!=="TP. Hồ Chí Minh") return {t:"🚚 Giao tỉnh: nhân viên báo phí khi gọi xác nhận (gửi chành hoặc xe tỉnh, thanh toán trước 100%)."};
+  if(!tinh||!ph) return {t:"🚚 Phí giao hàng: nhân viên sẽ báo giá chính xác cho anh/chị qua Fanpage, trong đơn tổng đầy đủ."};
+  if(tinh!=="TP. Hồ Chí Minh") return {t:"🚚 Giao tỉnh: nhân viên sẽ báo phí giao chính xác cho anh/chị qua Fanpage, trong đơn tổng đầy đủ (gửi chành hoặc xe tỉnh, thanh toán trước 100%)."};
   const r=SHIP[ph];
-  if(!r||r[0]>SHIP_MAX_KM) return {t:"🚚 Khu vực xa: nhân viên báo phí giao khi gọi xác nhận."};
+  if(!r||r[0]>SHIP_MAX_KM) return {t:"🚚 Phí giao hàng: nhân viên sẽ báo giá chính xác cho anh/chị qua Fanpage, trong đơn tổng đầy đủ."};
   if(r[1]&&kg>=2) return {fee:0,km:r[0],t:"🚚 Miễn phí giao (nội thành TP.HCM cũ, từ 2 kg)."};
   const fee=Math.ceil((13711+Math.max(0,r[0]-2)*4742)/5000)*5000;
-  return {fee,km:r[0],t:`🚚 Phí giao ước tính: ${vnd(fee)} (khoảng ${r[0]} km từ kho). Nhân viên báo phí chính xác khi gọi.`};
+  return {t:"🚚 Phí giao hàng: nhân viên sẽ báo giá chính xác cho anh/chị qua Fanpage, trong đơn tổng đầy đủ."};
 }
-function paintShip(){ const el=$("ship"); if(!el) return; const s=shipInfo(calc().kg); el.textContent=s.t; $("shipnote").hidden = s.fee===0; }
+function paintShip(){ const el=$("ship"); if(!el) return; const s=shipInfo(calc().kg); el.textContent=s.t; $("shipnote").hidden = true; }
 function giftText(kg){
   if(kg<1) return "Chọn từ 1 kg món chính để nhận ưu đãi.";
   const t=GIFT.find(([a,b])=>kg>=a&&kg<b); let s="Mốc "+t[2]+": "+t[3];
