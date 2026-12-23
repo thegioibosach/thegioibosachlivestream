@@ -549,7 +549,7 @@ h2{font-size:clamp(20px,6vw,28px)}
           <div class="okord"><div class="okma">Mã đơn: <b id="ok-ma"></b></div><ul id="ok-l"></ul><div class="oktt">Tạm tính: <b id="ok-tt"></b></div><div class="vat" style="font-size:13px;color:#166534">Giá đã bao gồm VAT. Đơn có phí giao thì tổng này chưa gồm phí giao.</div></div>
           <p class="okpay">💳 Chỉ chuyển khoản vào tài khoản công ty <b>CÔNG TY TNHH HOT FOOD – MB Bank – STK 1689889999</b>, đúng số tiền nhân viên báo. Không nhận cọc. Cần kiểm tra hoặc khiếu nại, gọi/Zalo hotline <a href="tel:0934073886"><b>093 407 3886</b></a>.</p>
           <p class="hint">Thông tin của anh/chị đã được lưu để lần sau đặt nhanh hơn.</p>
-          <p class="oknotfull">⚠️ ĐƠN HÀNG CHƯA ĐẦY ĐỦ. Phí giao hàng thực tế, nhân viên sẽ tổng hợp đơn hoàn chỉnh gửi anh/chị qua Fanpage.</p><div class="savebox"><span class="hand" aria-hidden="true">👇</span><button type="button" class="btn save" id="ok-img">📥 Tải ảnh đơn hàng (PNG)</button><p class="savehint">Bấm để tải ảnh đơn về máy, giữ lại đối chiếu với nhân viên.</p><div id="ok-prev" hidden><p class="savehint"><b>Nếu máy chưa tự tải:</b> nhấn giữ vào ảnh dưới đây rồi chọn <b>Lưu ảnh</b>.</p><img id="ok-prev-img" alt="Ảnh đơn hàng"></div></div><div class="okacts"><button type="button" class="btn go" id="ok-new">🛒 Đặt thêm món</button></div>
+          <p class="oknotfull">⚠️ ĐƠN HÀNG CHƯA ĐẦY ĐỦ. Phí giao hàng thực tế, nhân viên sẽ tổng hợp đơn hoàn chỉnh gửi anh/chị qua Fanpage.</p><div class="savebox"><span class="hand" aria-hidden="true">👇</span><button type="button" class="btn save" id="ok-img">📥 Tải ảnh đơn hàng (PNG)</button><p class="savehint">Bấm để tải ảnh đơn về máy, giữ lại đối chiếu với nhân viên.</p><div id="ok-prev" hidden><p class="savehint"><b>Cách khác:</b> nhấn giữ vào ảnh dưới đây rồi chọn <b>Lưu ảnh</b> / <b>Thêm vào Ảnh</b> (Zalo, Messenger: chọn Mở bằng trình duyệt nếu không lưu được).</p><img id="ok-prev-img" alt="Ảnh đơn hàng"></div></div><div class="okacts"><button type="button" class="btn go" id="ok-new">🛒 Đặt thêm món</button></div>
           <div class="huy" id="huy-box"></div>
         </div>
     </div>
@@ -1245,7 +1245,7 @@ $("o-send").addEventListener("click",async e=>{
   showOk(o);
 });
 function showOk(o){
-  LAST_OK=o;
+  LAST_OK=o; IMG_PREP=null; setTimeout(()=>prepOrderImg(o).catch(()=>{}),50);
   $("ok-t").textContent=`Cảm ơn anh/chị ${o.ten||""} đã tin chọn Thế Giới Bò Sạch!`;
   $("ok-sdt").textContent=o.sdt; $("ok-ma").textContent=o.ma; $("ok-tt").textContent=vnd(o.tong||0);
   $("ok-l").innerHTML=""; (o.l||[]).forEach(t=>$("ok-l").append(itemLi(t)));
@@ -1293,12 +1293,31 @@ function orderImg(o,noLogo){
   ops.forEach(f=>f());
   return c;
 }
+// Ảnh đơn: tạo sẵn ngay khi đặt xong, để lúc khách bấm thì điện thoại mở được bảng "Lưu ảnh" ngay
+let IMG_PREP=null;
+const IS_MOBILE=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform));
+async function prepOrderImg(o){
+  let c=orderImg(o), url;
+  try{ url=c.toDataURL("image/png"); }catch(e){ c=orderImg(o,true); url=c.toDataURL("image/png"); }
+  const blob=await new Promise(r=>c.toBlob(r,"image/png")); const name="don-hang-"+o.ma+".png";
+  let file=null; try{ file=new File([blob],name,{type:"image/png"}); }catch(e){}
+  IMG_PREP={o,url,blob,file,name};
+  $("ok-prev-img").src=url; if(IS_MOBILE) $("ok-prev").hidden=false;
+  return IMG_PREP;
+}
+function doneImg(t){ const b=$("ok-img"); b.textContent=t||"✓ Đã lưu ảnh đơn hàng"; b.classList.add("done"); }
 async function saveOrderImg(o){
-  const b=$("ok-img"); let c=orderImg(o), blob;
-  try{ blob=await new Promise(r=>c.toBlob(r,"image/png")); c.toDataURL(); }catch(e){ c=orderImg(o,true); blob=await new Promise(r=>c.toBlob(r,"image/png")); } const name="don-hang-"+o.ma+".png";
-  const u=URL.createObjectURL(blob), a=document.createElement("a"); a.href=u; a.download=name; document.body.append(a); a.click(); a.remove();
-  $("ok-prev-img").src=c.toDataURL("image/png"); $("ok-prev").hidden=false;
-  b.textContent="✓ Đã tải ảnh đơn hàng"; b.classList.add("done"); setTimeout(()=>URL.revokeObjectURL(u),60000);
+  const P = (IMG_PREP&&IMG_PREP.o===o) ? IMG_PREP : await prepOrderImg(o);
+  $("ok-prev").hidden=false;
+  // 1) Điện thoại: bảng chia sẻ của máy (iPhone: "Lưu hình ảnh"; Android: Lưu vào Thư viện/Zalo...)
+  if(IS_MOBILE && P.file && navigator.canShare && navigator.canShare({files:[P.file]})){
+    try{ await navigator.share({files:[P.file],title:"Đơn hàng "+o.ma}); doneImg(); return; }
+    catch(e){ if(e&&e.name==="AbortError") return; }
+  }
+  // 2) Tải file trực tiếp (máy tính, Android Chrome)
+  try{ const u=URL.createObjectURL(P.blob), a=document.createElement("a"); a.href=u; a.download=P.name; a.rel="noopener"; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),60000); }catch(e){}
+  doneImg(IS_MOBILE?"✓ Nếu chưa thấy ảnh, nhấn giữ ảnh bên dưới":"✓ Đã tải ảnh đơn hàng");
+  if(IS_MOBILE) $("ok-prev").scrollIntoView({behavior:"smooth",block:"center"});
 }
 $("ok-img").addEventListener("click",()=>{ if(LAST_OK) saveOrderImg(LAST_OK); });
 $("ok-new").addEventListener("click",()=>{ $("okbox").hidden=true; $("ord-in").hidden=false; drawLast(); document.getElementById("menu").scrollIntoView({behavior:"smooth"}); });
