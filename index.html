@@ -369,6 +369,14 @@ body.dw-on{overflow:hidden}
 .paybox ul{margin:10px 0 0;padding-left:18px}
 .paybox li{margin:4px 0}
 .okpay{background:light-dark(#eef4ff,#14233f);border:1px solid #1d4ed8;border-radius:10px;padding:10px 12px;font-size:14px;text-align:left;margin:12px 0 0}
+
+.paybox h4{margin:14px 0 0;font-size:15px;color:#1d4ed8}
+.paybox li.must{background:light-dark(#fff1f1,#3a1616);border-radius:8px;padding:6px 8px;margin-left:-8px;list-style-position:inside}
+.paybox a{color:#1d4ed8}
+.hotline{display:flex;align-items:center;gap:10px;margin-top:12px;background:#1d4ed8;color:#fff!important;text-decoration:none;border-radius:12px;padding:10px 14px;min-height:52px}
+.hotline>span:first-child{font-size:24px}
+.hotline small{display:block;font-size:12px;opacity:.9}
+.hotline b{font-size:20px;letter-spacing:.5px}
 </style>
 </head>
 <body>
@@ -429,7 +437,7 @@ body.dw-on{overflow:hidden}
           <p class="okty" id="ok-t"></p>
           <div class="okcall"><span aria-hidden="true">📞</span><div>Anh/chị <b>để ý điện thoại</b> giúp shop nhé. Nhân viên Thế Giới Bò Sạch sẽ gọi số <b id="ok-sdt"></b> trong ít phút để xác nhận đơn và báo phí giao.</div></div>
           <div class="okord"><div class="okma">Mã đơn: <b id="ok-ma"></b></div><ul id="ok-l"></ul><div class="oktt">Tạm tính: <b id="ok-tt"></b></div></div>
-          <p class="okpay">💳 Chỉ chuyển khoản vào tài khoản công ty <b>CÔNG TY TNHH HOT FOOD – STK 1689889999</b>, đúng số tiền nhân viên báo. Không nhận cọc.</p>
+          <p class="okpay">💳 Chỉ chuyển khoản vào tài khoản công ty <b>CÔNG TY TNHH HOT FOOD – STK 1689889999</b>, đúng số tiền nhân viên báo. Không nhận cọc. Cần kiểm tra, gọi hotline <a href="tel:0934073886"><b>093 407 3886</b></a>.</p>
           <p class="hint">Thông tin của anh/chị đã được lưu để lần sau đặt nhanh hơn.</p>
           <div class="okacts"><button type="button" class="btn go" id="ok-new">🛒 Đặt thêm món</button></div>
           <div class="huy" id="huy-box"></div>
@@ -486,7 +494,7 @@ body.dw-on{overflow:hidden}
       <div class="sched" id="sched"></div>
     </details>
     <details class="fold pay">
-      <summary><span>💳</span><b>Chính sách thanh toán</b><small>Chỉ chuyển khoản vào tài khoản công ty · bấm xem</small></summary>
+      <summary><span>💳</span><b>Thanh toán & đổi trả</b><small>Chỉ chuyển khoản vào tài khoản công ty · bấm xem</small></summary>
       <div class="paybox">
         <div class="warn"><b>⚠️ Lưu ý quan trọng:</b> Thế Giới Bò Sạch chỉ nhận chuyển khoản vào <b>DUY NHẤT 1 tài khoản công ty</b> dưới đây, <b>không dùng tài khoản cá nhân</b>.</div>
         <div class="acct">
@@ -495,12 +503,19 @@ body.dw-on{overflow:hidden}
         </div>
         <ul>
           <li>Quý khách chuyển <b>đúng số tiền</b> trên đơn mà nhân viên báo. Nội dung chuyển khoản ghi <b>mã đơn + số điện thoại đặt hàng</b>.</li>
-          <li>Chuyển sai tên tài khoản hoặc sai số tài khoản trên, công ty <b>không xử lý</b> được. Ai nhắn số tài khoản khác, quý khách đừng chuyển, hãy báo fanpage ngay.</li>
+          <li>Chuyển sai tên tài khoản hoặc sai số tài khoản trên, công ty <b>không xử lý</b> được. Ai nhắn số tài khoản khác, quý khách đừng chuyển, hãy gọi hotline <a href="tel:0934073886"><b>093 407 3886</b></a> để kiểm tra.</li>
           <li><b>Tiền mặt:</b> trả khi nhận hàng, do đội giao hàng là nhân viên chính thức của công ty giao tận tay.</li>
           <li><b>Không nhận cọc.</b> Đơn giao thường trả khi nhận (tiền mặt hoặc chuyển khoản).</li>
           <li><b>Gửi chành / đi tỉnh xa:</b> chuyển khoản trước 100%. Shop hỗ trợ phí tới chành, phí từ chành về nhà quý khách tự trả.</li>
-          <li><b>Khi nhận hàng:</b> kiểm hàng cùng người giao hoặc quay video mở hàng. Thiếu, sai, lỗi: báo fanpage sớm kèm SĐT đặt hàng, giờ nhận, hình ảnh, video.</li>
         </ul>
+        <h4>Chính sách đổi trả</h4>
+        <ul>
+          <li><b>Nội thành TP.HCM cũ:</b> đổi trả trong <b>24 giờ</b> kể từ khi nhận hàng.</li>
+          <li><b>Ngoại thành, các tỉnh:</b> đổi trả trong <b>48 giờ</b> (thỏa thuận với nhân viên).</li>
+          <li class="must"><b>Bắt buộc quay video, chụp ảnh khi mở hàng</b> trước lúc nhận. Không có video, hình ảnh thì shop không giải quyết đổi trả được.</li>
+          <li>Thiếu, sai, lỗi: báo sớm kèm SĐT đặt hàng, giờ nhận, hình ảnh, video.</li>
+        </ul>
+        <a class="hotline" href="tel:0934073886"><span aria-hidden="true">📞</span><span><small>Hotline công ty (kiểm tra đơn, tài khoản, đổi trả)</small><b>093 407 3886</b></span></a>
       </div>
     </details>
   </div>
@@ -525,7 +540,7 @@ body.dw-on{overflow:hidden}
 </div>
 
 <footer>
-  <div class="wrap">Công ty TNHH HOT FOOD · Thế Giới Bò Sạch · Thịt bò nhập khẩu Úc, Mỹ</div>
+  <div class="wrap">Công ty TNHH HOT FOOD · Thế Giới Bò Sạch · Thịt bò nhập khẩu Úc, Mỹ<br>Hotline: <a href="tel:0934073886" style="color:inherit;font-weight:700">093 407 3886</a></div>
 </footer>
 
 <script>
