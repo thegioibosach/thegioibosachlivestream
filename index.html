@@ -392,6 +392,8 @@ body.dw-on{overflow:hidden}
 .huy .lydo .chip.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff;font-weight:600}
 .huy .lykhac{width:100%;box-sizing:border-box;margin:2px 0 8px;padding:9px 10px;border:1px solid #c9d8ea;border-radius:10px;font-size:15px}
 .huy button.cf:disabled{opacity:.45;cursor:not-allowed}
+
+.sum .vat{font-size:13px;color:#166534;margin:2px 0 4px;line-height:1.4}
 </style>
 </head>
 <body>
@@ -425,6 +427,7 @@ body.dw-on{overflow:hidden}
       <ul class="lines" id="lines"></ul>
       <div class="sum">
         <div>Tạm tính: <span class="tt" id="total">0đ</span></div>
+        <div class="vat">✔ Giá đã bao gồm VAT. Nếu đơn có phí giao, tổng này chưa gồm phí giao (đơn không có phí thì anh/chị bỏ qua dòng này).</div>
         <div>Số kg tính quà: <b id="kg">0 kg</b></div>
         <div class="gift" id="gift">Chọn món ở bảng giá bên dưới (bấm +) để xem quà.</div>
         <div class="ship" id="ship">🚚 Chọn Tỉnh/Thành và Phường/Xã bên dưới để xem phí giao ước tính.</div>
@@ -453,7 +456,7 @@ body.dw-on{overflow:hidden}
           <h3>Đặt hàng thành công!</h3>
           <p class="okty" id="ok-t"></p>
           <div class="okcall"><span aria-hidden="true">📞</span><div><span class="oknote">Đơn có phí giao: nhân viên sẽ báo phí chính xác và gửi đơn hoàn tất cho anh/chị qua Fanpage hoặc Zalo theo số điện thoại đặt hàng.</span> Anh/chị <b>để ý điện thoại</b> giúp shop nhé. Nhân viên Thế Giới Bò Sạch sẽ gọi số <b id="ok-sdt"></b> trong ít phút để xác nhận đơn và báo phí giao.</div></div>
-          <div class="okord"><div class="okma">Mã đơn: <b id="ok-ma"></b></div><ul id="ok-l"></ul><div class="oktt">Tạm tính: <b id="ok-tt"></b></div></div>
+          <div class="okord"><div class="okma">Mã đơn: <b id="ok-ma"></b></div><ul id="ok-l"></ul><div class="oktt">Tạm tính: <b id="ok-tt"></b></div><div class="vat" style="font-size:13px;color:#166534">Giá đã bao gồm VAT. Đơn có phí giao thì tổng này chưa gồm phí giao.</div></div>
           <p class="okpay">💳 Chỉ chuyển khoản vào tài khoản công ty <b>CÔNG TY TNHH HOT FOOD – MB Bank – STK 1689889999</b>, đúng số tiền nhân viên báo. Không nhận cọc. Cần kiểm tra hoặc khiếu nại, gọi/Zalo hotline <a href="tel:0934073886"><b>093 407 3886</b></a>.</p>
           <p class="hint">Thông tin của anh/chị đã được lưu để lần sau đặt nhanh hơn.</p>
           <div class="okacts"><button type="button" class="btn go" id="ok-new">🛒 Đặt thêm món</button></div>
