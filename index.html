@@ -303,6 +303,8 @@ body.dw-on{overflow:hidden}
 
 .tic{width:34px;height:34px;object-fit:contain;display:block;border-radius:6px;background:#fff}
 .drawer .tic{width:28px;height:28px}
+
+.sold{display:block;font-size:11.5px;color:#5b6b7a;margin-top:2px}
 </style>
 </head>
 <body>
@@ -579,6 +581,12 @@ function paintOld(it){
 const paintAll = () => { document.querySelectorAll(".ph[data-k]").forEach(paint); document.querySelectorAll(".item[data-k]").forEach(it=>{paintOld(it);paintTags(it);paintNote(it);}); };
 
 let tab="all";
+
+// Lượt mua thật do anh Khánh cung cấp (tab "Lượt mua" Sheet đơn hàng, 23/12/2026)
+const SOLD = {"BO002": 8638, "BO003": 12365, "BO004": 9566, "BO005": 9882, "BO006": 6550, "BO008": 23654, "BO010": 3202, "BO014": 1231, "BO016": 560, "BO021": 1002, "BO017": 8923, "BO011": 5678, "BO013": 4821, "BO009": 9615, "BO012": 7892, "BO007": 9127, "BO026": 366, "KH008": 865, "KH001": 658, "HE001": 865, "HS003": 321, "HS001": 231, "HS002": 432, "HS004": 531, "HS005": 612, "KH002": 654, "BO024": 236, "BO019": 612, "BO015": 1354, "BO023": 90, "BO025": 218, "HE003": 432, "HE002": 321, "HS006": 50, "KH004": 321, "KH007": 116, "KH005": 641, "KH006": 97, "TR001": 3211, "TR002": 6559};
+function soldTxt(n){ const c=(typeof SKU!=="undefined")&&SKU[n], v=c&&SOLD[c]; if(!v) return "";
+  const t = v>=1000 ? (Math.floor(v/100)/10).toLocaleString("vi-VN")+"k+" : (Math.floor(v/10)*10)+"+";
+  return `<span class="sold">Đã bán ${t}</span>`; }
 const TI={all:"🛒",bokobe:'<img class="tic" src="img/ic/bokobe.jpg" alt="">',my:"🥩",bo:"🐄",khac:"🐑",hs:"🦪",kem:"🧂",trau:'<img class="tic" src="img/ic/trau.jpg" alt="">'};
 $("tabs").innerHTML = [{id:"all",name:"Tất cả"},...G].map(g=>`<button type="button" data-t="${g.id}"><i aria-hidden="true">${TI[g.id]||"🥩"}</i><span>${g.id==="bokobe"?"Best sale BOKOBE":g.name}</span></button>`).join("");
 const nq = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
@@ -588,7 +596,7 @@ function draw(){
   const hit = m => !q || nq(m.n).includes(q) || MT.some(([id,l])=>nq(l).includes(q) && (TG[m.f]||STATIC_TG[m.f]||[]).includes(id));
   $("list").innerHTML = G.filter(g=>q||tab==="all"||tab===g.id).filter(g=>M.some(m=>m.g===g.id&&hit(m))).map(g=>
     `<h3 class="grp${g.id==="bokobe"?" hot":""}">${g.name}${g.sub?`<small>${g.sub}</small>`:""}</h3><div class="cards">`+
-    M.filter(m=>m.g===g.id&&hit(m)).map(m=>`<div class="item" data-k="${m.f}"><div class="ph" data-k="${m.f}">${m.g==="bokobe"?'<span class="best">BEST SALE</span>':""}<span class="e">Ảnh sản phẩm</span><label class="up">Thêm ảnh<input type="file" accept="image/*"></label><button class="rm" type="button">Xóa ảnh</button></div><div class="tx"><span class="n">${m.n}</span><span class="p"><s class="old"></s>${vnd(m.p)} <span>/ ${m.u}</span></span><div class="mt">${MT.map(([id,l,ic])=>`<button type="button" data-m="${id}" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg>${l}</button>`).join("")}</div><p class="nt"></p><textarea class="ni" rows="3" maxlength="140" placeholder="Ghi chú chế biến" aria-label="Ghi chú chế biến ${m.n}"></textarea><input class="oi" type="text" inputmode="numeric" placeholder="Giá gạch" aria-label="Giá gạch ${m.n}"><div class="qty" data-k="${m.f}"><button type="button" class="mi" aria-label="Bớt ${m.n}">−</button><output>0 ${m.u}</output><button type="button" class="pl" aria-label="Thêm ${m.n}">+</button></div></div></div>`).join("")+`</div>`
+    M.filter(m=>m.g===g.id&&hit(m)).map(m=>`<div class="item" data-k="${m.f}"><div class="ph" data-k="${m.f}">${m.g==="bokobe"?'<span class="best">BEST SALE</span>':""}<span class="e">Ảnh sản phẩm</span><label class="up">Thêm ảnh<input type="file" accept="image/*"></label><button class="rm" type="button">Xóa ảnh</button></div><div class="tx"><span class="n">${m.n}</span><span class="p"><s class="old"></s>${vnd(m.p)} <span>/ ${m.u}</span></span>${soldTxt(m.n)}<div class="mt">${MT.map(([id,l,ic])=>`<button type="button" data-m="${id}" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg>${l}</button>`).join("")}</div><p class="nt"></p><textarea class="ni" rows="3" maxlength="140" placeholder="Ghi chú chế biến" aria-label="Ghi chú chế biến ${m.n}"></textarea><input class="oi" type="text" inputmode="numeric" placeholder="Giá gạch" aria-label="Giá gạch ${m.n}"><div class="qty" data-k="${m.f}"><button type="button" class="mi" aria-label="Bớt ${m.n}">−</button><output>0 ${m.u}</output><button type="button" class="pl" aria-label="Thêm ${m.n}">+</button></div></div></div>`).join("")+`</div>`
   ).join("") || '<p class="note">Không tìm thấy món phù hợp. Anh chị thử gõ tên khác nhé.</p>';
   if(typeof paintQty==="function") try{ paintQty(); }catch{}
   paintAll();
