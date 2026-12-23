@@ -444,6 +444,8 @@ body.dw-on{overflow:hidden}
 #cbar-s{background:#fff;color:var(--live);font-weight:800;font-size:15px;opacity:1;padding:8px 14px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.15)}
 
 #fm{scroll-margin-top:80px}
+
+.addc.off{background:#cbd5e1;color:#475569;box-shadow:none;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -1059,8 +1061,10 @@ function giftText(kg){
   return s;
 }
 function paintQty(){
-  document.querySelectorAll(".qty[data-k]").forEach(q=>{ const m=byKey(q.dataset.k), v=CART[q.dataset.k]||0; q.querySelector("output").textContent=fmtQ(v,m.u); q.closest(".item").classList.toggle("sel",v>0); });
-  document.querySelectorAll(".addc[data-k]").forEach(b=>{ const on=(CART[b.dataset.k]||0)>0; b.classList.toggle("in",on); b.querySelector(".ai").textContent=on?"✓":"🛒"; b.querySelector(".at").textContent=on?"Xem giỏ hàng":"Thêm vào giỏ"; });
+  document.querySelectorAll(".qty[data-k]").forEach(q=>{ const k=q.dataset.k, m=byKey(k), inC=(CART[k]||0)>0, v=inC?CART[k]:(PICK[k]||0); q.querySelector("output").textContent=fmtQ(v,m.u); q.closest(".item").classList.toggle("sel",inC); });
+  document.querySelectorAll(".addc[data-k]").forEach(b=>{ const k=b.dataset.k, on=(CART[k]||0)>0, can=on||(PICK[k]||0)>0;
+    b.classList.toggle("in",on); b.classList.toggle("off",!can); b.disabled=!can;
+    b.querySelector(".ai").textContent=on?"✓":"🛒"; b.querySelector(".at").textContent=on?"Đã thêm · Bỏ":(can?"Thêm vào giỏ":"Chọn số kg trước"); });
 }
 function drawCart(){
   const {total,kg,L}=calc();
@@ -1072,15 +1076,19 @@ function drawCart(){
   paintQty(); updSend();
 }
 // Giữ nguyên vị trí món khách đang bấm (phần đặt hàng phía trên mở ra/thu lại không làm trang nhảy)
+const PICK={}; // số kg khách đang chọn, chưa bấm Thêm vào giỏ
 function keepPos(el,fn){ const t0=el.getBoundingClientRect().top; fn(); const d=el.getBoundingClientRect().top-t0; if(Math.abs(d)>1) window.scrollBy(0,d); }
 $("list").addEventListener("click",e=>{
   const ad=e.target.closest(".addc");
-  if(ad){ const k=ad.dataset.k; if((CART[k]||0)>0){ document.getElementById("dat-hang").scrollIntoView({behavior:"smooth"}); return; }
-    keepPos(ad,()=>{ CART[k]=1; store.set("tgbs_cart",CART); drawCart(); }); ad.classList.add("pop"); setTimeout(()=>ad.classList.remove("pop"),400); return; }
+  if(ad){ const k=ad.dataset.k;
+    if((CART[k]||0)>0){ keepPos(ad,()=>{ delete CART[k]; PICK[k]=0; store.set("tgbs_cart",CART); drawCart(); }); return; }
+    if(!(PICK[k]>0)) return;
+    keepPos(ad,()=>{ CART[k]=PICK[k]; store.set("tgbs_cart",CART); drawCart(); }); ad.classList.add("pop"); setTimeout(()=>ad.classList.remove("pop"),400); return; }
   const b=e.target.closest(".qty button"); if(!b) return;
   const k=b.closest(".qty").dataset.k, m=byKey(k), step=m.u==="kg"?0.5:1;
-  const v=Math.max(0,(CART[k]||0)+(b.classList.contains("pl")?step:-step));
-  keepPos(b,()=>{ if(v) CART[k]=v; else delete CART[k]; store.set("tgbs_cart",CART); drawCart(); });
+  const inC=(CART[k]||0)>0, v=Math.max(0,(inC?CART[k]:(PICK[k]||0))+(b.classList.contains("pl")?step:-step));
+  if(!inC){ PICK[k]=v; paintQty(); return; }
+  keepPos(b,()=>{ if(v) CART[k]=v; else { delete CART[k]; PICK[k]=0; } store.set("tgbs_cart",CART); drawCart(); });
 });
 const val = id => $(id).value.trim();
 function info(){ return {ten:hoaTen(val("o-ten")),sdt:val("o-sdt"),sdt2:val("o-sdt2"),duong:val("o-duong"),phuong:val("o-phuong"),tinh:val("o-tinh"),note:val("o-note"),fb:val("o-fb")}; }
