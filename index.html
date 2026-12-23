@@ -300,6 +300,9 @@ body.dw-on{overflow:hidden}
 .drawer:focus{outline:none}
 
 #o-send.off{opacity:.55}
+
+.tic{width:34px;height:34px;object-fit:contain;display:block;border-radius:6px;background:#fff}
+.drawer .tic{width:28px;height:28px}
 </style>
 </head>
 <body>
@@ -576,7 +579,7 @@ function paintOld(it){
 const paintAll = () => { document.querySelectorAll(".ph[data-k]").forEach(paint); document.querySelectorAll(".item[data-k]").forEach(it=>{paintOld(it);paintTags(it);paintNote(it);}); };
 
 let tab="all";
-const TI={all:"🛒",bokobe:"🔥",my:"🥩",bo:"🐄",khac:"🐑",hs:"🦪",kem:"🧂",trau:"🐃"};
+const TI={all:"🛒",bokobe:'<img class="tic" src="img/ic/bokobe.jpg" alt="">',my:"🥩",bo:"🐄",khac:"🐑",hs:"🦪",kem:"🧂",trau:'<img class="tic" src="img/ic/trau.jpg" alt="">'};
 $("tabs").innerHTML = [{id:"all",name:"Tất cả"},...G].map(g=>`<button type="button" data-t="${g.id}"><i aria-hidden="true">${TI[g.id]||"🥩"}</i><span>${g.id==="bokobe"?"Best sale BOKOBE":g.name}</span></button>`).join("");
 const nq = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
 function draw(){
