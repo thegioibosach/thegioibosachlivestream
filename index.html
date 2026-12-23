@@ -706,6 +706,18 @@ let tab="all";
 
 // Lượt mua thật do anh Khánh cung cấp (tab "Lượt mua" Sheet đơn hàng, 23/12/2026)
 const SOLD = {"BO002": 8638, "BO003": 12365, "BO004": 9566, "BO005": 9882, "BO006": 6550, "BO008": 23654, "BO010": 3202, "BO014": 1231, "BO016": 560, "BO021": 1002, "BO017": 8923, "BO011": 5678, "BO013": 4821, "BO009": 9615, "BO012": 7892, "BO007": 9127, "BO026": 366, "KH008": 865, "KH001": 658, "HE001": 865, "HS003": 321, "HS001": 231, "HS002": 432, "HS004": 531, "HS005": 612, "KH002": 654, "BO024": 236, "BO019": 612, "BO015": 1354, "BO023": 90, "BO025": 218, "HE003": 432, "HE002": 321, "HS006": 50, "KH004": 321, "KH007": 116, "KH005": 641, "KH006": 97, "TR001": 3211, "TR002": 6559};
+// Lượt mua cập nhật theo đơn thật: số gốc + đơn đặt trên trang − đơn hủy (cột H tab "Lượt mua", script ?luotmua=1)
+try{ Object.assign(SOLD, JSON.parse(localStorage.getItem("tgbs_sold")||"{}")); }catch(e){}
+function loadSold(){
+  if(typeof ORDER_URL==="undefined"||!ORDER_URL) return;
+  fetch(ORDER_URL+"?luotmua=1").then(r=>r.json()).then(d=>{
+    if(!d||typeof d!=="object") return; let ch=false;
+    for(const k in d){ const v=Number(d[k]); if(v>0&&SOLD[k]!==v){ SOLD[k]=v; ch=true; } }
+    try{ localStorage.setItem("tgbs_sold", JSON.stringify(d)); }catch(e){}
+    if(ch) document.querySelectorAll(".item[data-k]").forEach(it=>{ const s=it.querySelector(".sold"), n=(M.find(m=>m.f===it.dataset.k)||{}).n; if(s&&n){ const t=soldTxt(n); if(t) s.outerHTML=t; } });
+  }).catch(()=>{});
+}
+setTimeout(loadSold, 800);
 function soldTxt(n){ const c=(typeof SKU!=="undefined")&&SKU[n], v=c&&SOLD[c]; if(!v) return "";
   return `<span class="sold">Lượt mua: ${v.toLocaleString("vi-VN")}</span>`; }
 const TI={all:"🛒",bokobe:'<img class="tic" src="img/ic/bokobe.jpg" alt="">',my:"🥩",bo:"🐄",khac:"🐑",hs:"🦪",kem:"🧂",trau:'<img class="tic" src="img/ic/trau.jpg" alt="">'};
