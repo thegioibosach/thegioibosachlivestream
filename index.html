@@ -1048,7 +1048,8 @@ function check(){
   return !m.length;
 }
 function msg(t,c){ const o=$("omsg"); o.textContent=t; o.className=c||""; }
-const newMa = () => "TG" + Date.now().toString(36).toUpperCase().slice(-5) + Math.random().toString(36).slice(2,4).toUpperCase();
+// Mã đơn dễ đọc: TG + ngày tháng + "-" + giờ phút + 2 số ngẫu nhiên. Vd TG2312-175438 = đặt 23/12 lúc 17:54.
+const newMa = () => { const d=new Date(), z=n=>String(n).padStart(2,"0"); return "TG"+z(d.getDate())+z(d.getMonth()+1)+"-"+z(d.getHours())+z(d.getMinutes())+z(Math.floor(Math.random()*100)); };
 let MA_DON = newMa();
 function huyUrl(o,lydo){ return ORDER_URL+(ORDER_URL.includes("?")?"&":"?")+new URLSearchParams({huy:"1",ma:o.ma,sdt:o.sdt,lydo:lydo||""}).toString(); }
 const LY_DO=["Giá cao","Không muốn đặt nữa","Bận công việc","Không đúng ngày nhận","Cần gấp","Phí giao hàng cao","Khác"];
@@ -1115,6 +1116,7 @@ $("o-send").addEventListener("click",async e=>{
   if(!ORDER_URL){ e.preventDefault(); const ok=await copyOrder(); msg(ok?"Đã chép đơn. Anh/chị mở Messenger, dán vào tin nhắn gửi fanpage là xong.":"Máy chưa cho chép tự động. Anh/chị chụp màn hình phần đơn này gửi fanpage nhé.", ok?"ok":"err"); return; }
   e.preventDefault();
   const a=$("o-send"); if(a.dataset.busy) return;
+  MA_DON=newMa(); updSend();
   const i=info(), {total,L}=calc(), url=a.href;
   a.dataset.busy="1"; a.classList.add("off"); a.textContent="Đang gửi đơn…"; msg("");
   try{ await fetch(url,{mode:"no-cors",cache:"no-store"}); }
