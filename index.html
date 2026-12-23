@@ -433,6 +433,13 @@ body.dw-on{overflow:hidden}
 .soc i{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:22px;color:#fff}
 .soc.fb i{background:#1877f2;font-family:Arial,sans-serif;font-size:26px}.soc.tt i{background:#111}.soc.yt i{background:#ff0000;font-size:18px}.soc.gm i{background:#e8f5e9;font-size:22px}
 .soc span{display:flex;flex-direction:column;min-width:0}.soc b{font-size:15px}.soc small{font-size:12.5px;color:#557286}
+
+.addc{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:40px;margin-top:8px;border-radius:999px;border:0;background:var(--live);color:#fff;font:inherit;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 2px 8px rgba(225,29,42,.25)}
+.addc .ai{font-size:16px}.addc .at{white-space:nowrap}
+.addc.in{background:#16a34a;box-shadow:none}
+.addc.pop{animation:addpop .4s ease}
+@keyframes addpop{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+@media(max-width:400px){.addc{font-size:12.5px;gap:4px}}
 </style>
 </head>
 <body>
@@ -786,7 +793,7 @@ function draw(){
   const hit = m => !q || nq(m.n).includes(q) || MT.some(([id,l])=>nq(l).includes(q) && (TG[m.f]||STATIC_TG[m.f]||[]).includes(id));
   $("list").innerHTML = G.filter(g=>q||tab==="all"||tab===g.id).filter(g=>M.some(m=>m.g===g.id&&hit(m))).map(g=>
     `<h3 class="grp${g.id==="bokobe"?" hot":""}">${g.name}${g.sub?`<small>${g.sub}</small>`:""}</h3><div class="cards">`+
-    M.filter(m=>m.g===g.id&&hit(m)).map(m=>`<div class="item" data-k="${m.f}"><div class="ph" data-k="${m.f}">${m.g==="bokobe"?'<span class="best">BEST SALE</span>':""}<span class="e">Ảnh sản phẩm</span><label class="up">Thêm ảnh<input type="file" accept="image/*"></label><button class="rm" type="button">Xóa ảnh</button></div><div class="tx"><span class="n">${m.n}</span><span class="p"><s class="old"></s>${vnd(m.p)} <span>/ ${m.u}</span></span>${soldTxt(m.n)}<div class="mt">${MT.map(([id,l,ic])=>`<button type="button" data-m="${id}" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg>${l}</button>`).join("")}</div><p class="nt"></p><textarea class="ni" rows="3" maxlength="140" placeholder="Ghi chú chế biến" aria-label="Ghi chú chế biến ${m.n}"></textarea><input class="oi" type="text" inputmode="numeric" placeholder="Giá gạch" aria-label="Giá gạch ${m.n}"><div class="qty" data-k="${m.f}"><button type="button" class="mi" aria-label="Bớt ${m.n}">−</button><output>0 ${m.u}</output><button type="button" class="pl" aria-label="Thêm ${m.n}">+</button></div></div></div>`).join("")+`</div>`
+    M.filter(m=>m.g===g.id&&hit(m)).map(m=>`<div class="item" data-k="${m.f}"><div class="ph" data-k="${m.f}">${m.g==="bokobe"?'<span class="best">BEST SALE</span>':""}<span class="e">Ảnh sản phẩm</span><label class="up">Thêm ảnh<input type="file" accept="image/*"></label><button class="rm" type="button">Xóa ảnh</button></div><div class="tx"><span class="n">${m.n}</span><span class="p"><s class="old"></s>${vnd(m.p)} <span>/ ${m.u}</span></span>${soldTxt(m.n)}<div class="mt">${MT.map(([id,l,ic])=>`<button type="button" data-m="${id}" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg>${l}</button>`).join("")}</div><p class="nt"></p><textarea class="ni" rows="3" maxlength="140" placeholder="Ghi chú chế biến" aria-label="Ghi chú chế biến ${m.n}"></textarea><input class="oi" type="text" inputmode="numeric" placeholder="Giá gạch" aria-label="Giá gạch ${m.n}"><div class="qty" data-k="${m.f}"><button type="button" class="mi" aria-label="Bớt ${m.n}">−</button><output>0 ${m.u}</output><button type="button" class="pl" aria-label="Thêm ${m.n}">+</button></div><button type="button" class="addc" data-k="${m.f}"><span class="ai">🛒</span><span class="at">Thêm vào giỏ</span></button></div></div>`).join("")+`</div>`
   ).join("") || '<p class="note">Không tìm thấy món phù hợp. Anh chị thử gõ tên khác nhé.</p>';
   if(typeof paintQty==="function") try{ paintQty(); }catch{}
   paintAll();
@@ -1049,6 +1056,7 @@ function giftText(kg){
 }
 function paintQty(){
   document.querySelectorAll(".qty[data-k]").forEach(q=>{ const m=byKey(q.dataset.k), v=CART[q.dataset.k]||0; q.querySelector("output").textContent=fmtQ(v,m.u); q.closest(".item").classList.toggle("sel",v>0); });
+  document.querySelectorAll(".addc[data-k]").forEach(b=>{ const on=(CART[b.dataset.k]||0)>0; b.classList.toggle("in",on); b.querySelector(".ai").textContent=on?"✓":"🛒"; b.querySelector(".at").textContent=on?"Xem giỏ hàng":"Thêm vào giỏ"; });
 }
 function drawCart(){
   const {total,kg,L}=calc();
@@ -1060,6 +1068,9 @@ function drawCart(){
   paintQty(); updSend();
 }
 $("list").addEventListener("click",e=>{
+  const ad=e.target.closest(".addc");
+  if(ad){ const k=ad.dataset.k; if((CART[k]||0)>0){ document.getElementById("dat-hang").scrollIntoView({behavior:"smooth"}); return; }
+    CART[k]=1; store.set("tgbs_cart",CART); drawCart(); ad.classList.add("pop"); setTimeout(()=>ad.classList.remove("pop"),400); return; }
   const b=e.target.closest(".qty button"); if(!b) return;
   const k=b.closest(".qty").dataset.k, m=byKey(k), step=m.u==="kg"?0.5:1;
   const v=Math.max(0,(CART[k]||0)+(b.classList.contains("pl")?step:-step));
