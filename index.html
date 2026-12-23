@@ -353,6 +353,22 @@ body.dw-on{overflow:hidden}
 .last ul{margin:8px 0 4px;padding-left:18px;font-size:14px}
 .last .hint{margin:4px 0 0}
 .last .huy{margin-top:4px}
+
+/* Chính sách thanh toán */
+.fold.pay{border:2px solid #1d4ed8}
+.fold.pay summary b{color:#1d4ed8}
+.paybox{font-size:14.5px;line-height:1.5}
+.paybox .warn{background:light-dark(#fff1f1,#3a1616);border-left:4px solid var(--live);border-radius:8px;padding:10px 12px;margin-bottom:10px}
+.paybox .acct{background:light-dark(#eef4ff,#14233f);border:1px dashed #1d4ed8;border-radius:10px;padding:10px 12px;display:grid;gap:8px}
+.paybox .acct small{display:block;color:var(--mute);font-size:12px}
+.paybox .acct b{font-size:16px;letter-spacing:.3px}
+.paybox .acct .no{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.paybox .acct .no b{font-size:22px;color:#1d4ed8;letter-spacing:1px}
+.paybox .acct .no>small{width:100%}
+.paybox .cpy{min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid #1d4ed8;background:var(--card);color:#1d4ed8;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.paybox ul{margin:10px 0 0;padding-left:18px}
+.paybox li{margin:4px 0}
+.okpay{background:light-dark(#eef4ff,#14233f);border:1px solid #1d4ed8;border-radius:10px;padding:10px 12px;font-size:14px;text-align:left;margin:12px 0 0}
 </style>
 </head>
 <body>
@@ -413,6 +429,7 @@ body.dw-on{overflow:hidden}
           <p class="okty" id="ok-t"></p>
           <div class="okcall"><span aria-hidden="true">📞</span><div>Anh/chị <b>để ý điện thoại</b> giúp shop nhé. Nhân viên Thế Giới Bò Sạch sẽ gọi số <b id="ok-sdt"></b> trong ít phút để xác nhận đơn và báo phí giao.</div></div>
           <div class="okord"><div class="okma">Mã đơn: <b id="ok-ma"></b></div><ul id="ok-l"></ul><div class="oktt">Tạm tính: <b id="ok-tt"></b></div></div>
+          <p class="okpay">💳 Chỉ chuyển khoản vào tài khoản công ty <b>CÔNG TY TNHH HOT FOOD – STK 1689889999</b>, đúng số tiền nhân viên báo. Không nhận cọc.</p>
           <p class="hint">Thông tin của anh/chị đã được lưu để lần sau đặt nhanh hơn.</p>
           <div class="okacts"><button type="button" class="btn go" id="ok-new">🛒 Đặt thêm món</button></div>
           <div class="huy" id="huy-box"></div>
@@ -467,6 +484,24 @@ body.dw-on{overflow:hidden}
     <details class="fold">
       <summary><span>📅</span><b>Lịch live tháng 12</b><small>Thứ 3, 5, 7 · 11:30–13:30 · bấm xem</small></summary>
       <div class="sched" id="sched"></div>
+    </details>
+    <details class="fold pay">
+      <summary><span>💳</span><b>Chính sách thanh toán</b><small>Chỉ chuyển khoản vào tài khoản công ty · bấm xem</small></summary>
+      <div class="paybox">
+        <div class="warn"><b>⚠️ Lưu ý quan trọng:</b> Thế Giới Bò Sạch chỉ nhận chuyển khoản vào <b>DUY NHẤT 1 tài khoản công ty</b> dưới đây, <b>không dùng tài khoản cá nhân</b>.</div>
+        <div class="acct">
+          <div><small>Tên tài khoản</small><b>CÔNG TY TNHH HOT FOOD</b></div>
+          <div class="no"><small>Số tài khoản</small><b id="stk">1689889999</b><button type="button" class="cpy" id="cpy-stk">Chép số</button></div>
+        </div>
+        <ul>
+          <li>Quý khách chuyển <b>đúng số tiền</b> trên đơn mà nhân viên báo. Nội dung chuyển khoản ghi <b>mã đơn + số điện thoại đặt hàng</b>.</li>
+          <li>Chuyển sai tên tài khoản hoặc sai số tài khoản trên, công ty <b>không xử lý</b> được. Ai nhắn số tài khoản khác, quý khách đừng chuyển, hãy báo fanpage ngay.</li>
+          <li><b>Tiền mặt:</b> trả khi nhận hàng, do đội giao hàng là nhân viên chính thức của công ty giao tận tay.</li>
+          <li><b>Không nhận cọc.</b> Đơn giao thường trả khi nhận (tiền mặt hoặc chuyển khoản).</li>
+          <li><b>Gửi chành / đi tỉnh xa:</b> chuyển khoản trước 100%. Shop hỗ trợ phí tới chành, phí từ chành về nhà quý khách tự trả.</li>
+          <li><b>Khi nhận hàng:</b> kiểm hàng cùng người giao hoặc quay video mở hàng. Thiếu, sai, lỗi: báo fanpage sớm kèm SĐT đặt hàng, giờ nhận, hình ảnh, video.</li>
+        </ul>
+      </div>
     </details>
   </div>
 </section>
@@ -1013,6 +1048,8 @@ $("o-copy").addEventListener("click",async()=>{
   const ok=await copyOrder(); msg(ok?"Đã chép đơn. Mở Messenger và dán vào tin nhắn gửi fanpage.":"Máy chưa cho chép tự động. Anh/chị chụp màn hình phần đơn này nhé.", ok?"ok":"err");
 });
 drawCart(); drawLast();
+
+$("cpy-stk").addEventListener("click",async e=>{ const b=e.currentTarget; try{ await navigator.clipboard.writeText("1689889999"); b.textContent="Đã chép ✓"; }catch{ b.textContent="Giữ để chép"; } setTimeout(()=>b.textContent="Chép số",2000); });
 
 addEventListener("claude:export",e=>e.detail.setRows("#list",M.map(m=>({"Nhóm":G.find(g=>g.id===m.g).name,"Món":m.n,"Giá":vnd(m.p)+"/"+m.u}))));
 draw();
