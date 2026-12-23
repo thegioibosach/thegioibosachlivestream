@@ -516,8 +516,8 @@ body.dw-on{overflow:hidden}
   <div class="wrap">
     <div>
       <div class="top"><span class="badge"><i></i>LIVE</span><span class="brand">THẾ GIỚI BÒ SẠCH · HOT FOOD</span></div>
-      <h1>Giá live tháng 12<br>mua càng nhiều, quà càng to</h1>
-      <p>Bò BOKOBE, bò Mỹ, trâu KING BBQ, cừu Úc và hải sản đông mát. Live <b>Thứ 3, 5, 7 · 11:30–13:30</b> trên Fanpage Thế Giới Bò Sạch Livestream.</p>
+      <h1 id="hero-h1">Giá live tháng 12<br>mua càng nhiều, quà càng to</h1>
+      <p id="hero-p">Bò BOKOBE, bò Mỹ, trâu KING BBQ, cừu Úc và hải sản đông mát. Live <b>Thứ 3, 5, 7 · 11:30–13:30</b> trên Fanpage Thế Giới Bò Sạch Livestream.</p>
       <div class="chips"><span>Thịt nhập khẩu Úc, Mỹ</span><span>Từ 5 kg tặng thùng xốp + đá khô</span><span>Giao miền Nam, miền Tây, miền Trung</span></div>
       <div class="next" id="next"><span>Phiên live tiếp theo</span><b>Thứ 3, 5, 7 · 11:30–13:30</b></div>
     </div>
@@ -693,12 +693,29 @@ const vnd = n => n.toLocaleString("vi-VN")+"đ";
 
 const today = new Date(); today.setHours(0,0,0,0);
 const pd = s => { const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d); };
-const nx = LIVE.find(([d])=>pd(d)>=today);
-$("sched").innerHTML = LIVE.map(([d,t])=>{
-  const dt=pd(d), c = dt<today?"past":(nx&&nx[0]===d?"on":"");
-  return `<div class="day ${c}"><span class="note">${WD[dt.getDay()]} · 11:30</span><b>${dt.getDate()}/${dt.getMonth()+1}</b>${t}</div>`;
-}).join("");
-if(nx){ const dt=pd(nx[0]); $("next").innerHTML=`<span>${+dt===+today?"Live hôm nay":"Phiên live tiếp theo"}</span><b>${WD[dt.getDay()]}, ${dt.getDate()}/${dt.getMonth()+1} · 11:30–13:30</b><span class="t">${nx[1]}</span>`; }
+let GIO_LIVE="11:30–13:30";
+function drawLive(L){
+  const nx = L.find(([d])=>pd(d)>=today), g1=GIO_LIVE.split(/[–-]/)[0].trim();
+  $("sched").innerHTML = L.map(([d,t])=>{
+    const dt=pd(d), c = dt<today?"past":(nx&&nx[0]===d?"on":"");
+    return `<div class="day ${c}"><span class="note">${WD[dt.getDay()]} · ${esc(g1)}</span><b>${dt.getDate()}/${dt.getMonth()+1}</b>${esc(t)}</div>`;
+  }).join("");
+  if(nx){ const dt=pd(nx[0]); $("next").innerHTML=`<span>${+dt===+today?"Live hôm nay":"Phiên live tiếp theo"}</span><b>${WD[dt.getDay()]}, ${dt.getDate()}/${dt.getMonth()+1} · ${esc(GIO_LIVE)}</b><span class="t">${esc(nx[1])}</span>`; }
+}
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+drawLive(LIVE);
+// Chương trình live sửa ở tab "Chương trình live" Sheet đơn hàng → script ?live=1
+function applyLive(d){
+  if(!d||typeof d!=="object") return;
+  if(d.gio) GIO_LIVE=d.gio;
+  if(d.h1) $("hero-h1").innerHTML=esc(d.h1)+(d.h2?"<br>"+esc(d.h2):"");
+  if(d.mota||d.thu) $("hero-p").innerHTML=esc(d.mota||"")+(d.thu?` Live <b>${esc(d.thu)} · ${esc(GIO_LIVE)}</b> trên Fanpage Thế Giới Bò Sạch Livestream.`:"");
+  if(Array.isArray(d.lich)&&d.lich.length) drawLive(d.lich.filter(r=>Array.isArray(r)&&/^\d{4}-\d{2}-\d{2}$/.test(r[0])));
+  else drawLive(LIVE);
+}
+try{ applyLive(JSON.parse(localStorage.getItem("tgbs_live")||"null")); }catch(e){}
+setTimeout(()=>{ if(typeof ORDER_URL==="undefined"||!ORDER_URL) return;
+  fetch(ORDER_URL+"?live=1").then(r=>r.json()).then(d=>{ applyLive(d); try{ localStorage.setItem("tgbs_live",JSON.stringify(d)); }catch(e){} }).catch(()=>{}); }, 600);
 
 $("tiers").innerHTML = TIERS.map(([k,t,top])=>`<div class="tier ${top?"top":""}"><span class="k">${k}</span><span>${t}</span></div>`).join("");
 
