@@ -4,15 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Thế Giới Bò Sạch – Siêu thị thịt bò online | Bò gì cũng có</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/logo-180.png">
 <meta name="description" content="Bò Úc, Mỹ, BOKOBE, Wagyu, trâu, hải sản. Đặt hàng nhanh, giao tận nhà TP.HCM. Giá đã gồm VAT.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Thế Giới Bò Sạch">
 <meta property="og:title" content="Thế Giới Bò Sạch – Siêu thị thịt bò online | Bò gì cũng có">
 <meta property="og:description" content="Bò Úc, Mỹ, BOKOBE, Wagyu, trâu, hải sản. Đặt hàng nhanh, giao tận nhà TP.HCM. Giá đã gồm VAT.">
 <meta property="og:url" content="https://thegioibosach.github.io/thegioibosachlivestream/">
-<meta property="og:image" content="https://thegioibosach.github.io/thegioibosachlivestream/img/sp/loi-vai-bokobe.jpg">
-<meta property="og:image:width" content="600">
-<meta property="og:image:height" content="600">
+<meta property="og:image" content="https://thegioibosach.github.io/thegioibosachlivestream/img/logo.jpg">
+<meta property="og:image:width" content="440">
+<meta property="og:image:height" content="440">
 <meta property="og:locale" content="vi_VN">
 <meta name="claude:search" content="Trang giá livestream của Thế Giới Bò Sạch: bảng giá thịt bò nhập khẩu, trâu, cừu, hải sản đông mát theo kg kèm ảnh sản phẩm, quà tặng theo số kg và lịch live tháng 12. Khách xem giá và chương trình rồi chốt đơn trên Fanpage. Tone xanh băng lạnh với điểm nhấn đỏ LIVE, ưu tiên điện thoại, giống một menu giá online.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -222,7 +224,7 @@ footer{background:#063a5c;color:#dff1fb;padding:22px 0;font-size:14px}
 :root{--bg:light-dark(#e9f4fc,#07131c);--top:#0a5c8f;--top2:#0d7bbd}
 .topbar{position:sticky;top:0;z-index:9;background:linear-gradient(90deg,var(--top),var(--top2));color:#fff;box-shadow:0 2px 8px rgba(6,58,92,.25)}
 .topbar .wrap{display:flex;align-items:center;gap:12px;padding-top:8px;padding-bottom:8px}
-.logo{display:flex;flex-direction:column;color:#fff;text-decoration:none;line-height:1.1;flex:none}
+.logo{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;line-height:1.1;flex:none}
 .logo b{font-size:15px;font-weight:800;letter-spacing:.2px}
 .logo small{font-size:11px;opacity:.85}
 .tsrch{flex:1;position:relative;display:block}
@@ -418,12 +420,17 @@ body.dw-on{overflow:hidden}
 @keyframes svpulse{0%,100%{box-shadow:0 0 0 0 rgba(225,29,42,.45)}50%{box-shadow:0 0 0 8px rgba(225,29,42,0)}}
 @keyframes svhand{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
 @media (prefers-reduced-motion:reduce){.savebox,.savebox .hand{animation:none}}
+
+.logo .lt{display:flex;flex-direction:column}
+.logo .lg{width:40px;height:40px;border-radius:9px;background:#fff;object-fit:cover;box-shadow:0 1px 4px rgba(0,0,0,.25);flex:none}
+@media(max-width:640px){.logo .lg{width:34px;height:34px}}
+.footlogo{display:block;width:96px;height:96px;margin:0 auto 8px;border-radius:16px;background:#fff;object-fit:cover}
 </style>
 </head>
 <body>
 <div class="topbar"><div class="wrap">
   <button type="button" class="hb" id="hb" aria-label="Mở danh mục" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Danh mục</span></button>
-  <a class="logo" href="#menu"><b>THẾ GIỚI BÒ SẠCH</b><small>Thịt nhập khẩu đông mát</small></a>
+  <a class="logo" href="#menu"><img class="lg" src="img/logo-180.png" alt="Logo Thế Giới Bò Sạch HOT FOOD" width="40" height="40"><span class="lt"><b>THẾ GIỚI BÒ SẠCH</b><small>Siêu thị thịt bò online</small></span></a>
   <label class="tsrch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q2" type="search" enterkeyhint="search" placeholder="Bạn tìm món gì? ba chỉ, sườn, hàu…" aria-label="Tìm món"></label>
 </div></div>
 <div class="dw-bg" id="dwbg" hidden></div>
@@ -587,7 +594,7 @@ body.dw-on{overflow:hidden}
 </div>
 
 <footer>
-  <div class="wrap">Công ty TNHH HOT FOOD · Thế Giới Bò Sạch · Thịt bò nhập khẩu Úc, Mỹ<br>Hotline / Zalo khiếu nại: <a href="tel:0934073886" style="color:inherit;font-weight:700">093 407 3886</a> (không nhận đặt hàng)</div>
+  <div class="wrap"><img class="footlogo" src="img/logo-180.png" alt="Logo Thế Giới Bò Sạch HOT FOOD" loading="lazy">Công ty TNHH HOT FOOD · Thế Giới Bò Sạch · Thịt bò nhập khẩu Úc, Mỹ<br>Hotline / Zalo khiếu nại: <a href="tel:0934073886" style="color:inherit;font-weight:700">093 407 3886</a> (không nhận đặt hàng)</div>
 </footer>
 
 <script>
@@ -1147,8 +1154,8 @@ function showOk(o){
   $("last").hidden=true; $("ord-in").hidden=true; $("okbox").hidden=false; $("okbox").scrollIntoView({behavior:"smooth",block:"center"});
 }
 // Ảnh đơn hàng (khách lưu lại): vẽ bằng canvas, không cần thư viện ngoài
-let LAST_OK=null;
-function orderImg(o){
+let LAST_OK=null; const LOGO_IMG=new Image(); LOGO_IMG.src="img/logo.jpg";
+function orderImg(o,noLogo){
   const W=1080, P=60, c=document.createElement("canvas"), x=c.getContext("2d"), FF='"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
   const ops=[]; let y=0;
   const font=(s,w)=>`${w||400} ${s}px ${FF}`;
@@ -1182,13 +1189,14 @@ function orderImg(o){
   c.width=W; c.height=Math.ceil(y);
   x.fillStyle="#ffffff"; x.fillRect(0,0,W,c.height);
   const g=x.createLinearGradient(0,0,W,0); g.addColorStop(0,"#0b5ea8"); g.addColorStop(1,"#1d8fd8"); x.fillStyle=g; x.fillRect(0,0,W,170);
-  x.fillStyle="#fff"; x.textAlign="center"; x.font=font(52,800); x.fillText("THẾ GIỚI BÒ SẠCH",W/2,92); x.font=font(26,500); x.fillText("Thịt bò nhập khẩu Úc, Mỹ · Công ty TNHH HOT FOOD",W/2,136);
+  if(!noLogo&&LOGO_IMG.complete&&LOGO_IMG.naturalWidth){ x.save(); x.beginPath(); x.roundRect(P,20,130,130,20); x.fillStyle="#fff"; x.fill(); x.clip(); x.drawImage(LOGO_IMG,P,20,130,130); x.restore(); }
+  x.fillStyle="#fff"; x.textAlign="center"; x.font=font(52,800); x.fillText("THẾ GIỚI BÒ SẠCH",W/2+60,92); x.font=font(26,500); x.fillText("Siêu thị thịt bò online · Công ty TNHH HOT FOOD",W/2+60,136);
   ops.forEach(f=>f());
   return c;
 }
 async function saveOrderImg(o){
-  const b=$("ok-img"); const c=orderImg(o);
-  const blob=await new Promise(r=>c.toBlob(r,"image/png")); const name="don-hang-"+o.ma+".png";
+  const b=$("ok-img"); let c=orderImg(o), blob;
+  try{ blob=await new Promise(r=>c.toBlob(r,"image/png")); c.toDataURL(); }catch(e){ c=orderImg(o,true); blob=await new Promise(r=>c.toBlob(r,"image/png")); } const name="don-hang-"+o.ma+".png";
   const u=URL.createObjectURL(blob), a=document.createElement("a"); a.href=u; a.download=name; document.body.append(a); a.click(); a.remove();
   $("ok-prev-img").src=c.toDataURL("image/png"); $("ok-prev").hidden=false;
   b.textContent="✓ Đã tải ảnh đơn hàng"; b.classList.add("done"); setTimeout(()=>URL.revokeObjectURL(u),60000);
