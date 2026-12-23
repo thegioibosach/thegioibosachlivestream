@@ -523,7 +523,8 @@ const MT = [
   ["chien","Chiên",'<path d="M12 4c2 3 4 5 4 8a4 4 0 0 1-8 0c0-3 2-5 4-8Z"/><path d="M5 19c2-1 4 1 7 0s5-1 7 0"/>'],
   ["hap","Hấp",'<path d="M4 12h16v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z"/><path d="M3 12h18M8 9c0-2 1-2 1-4M12 9c0-2 1-2 1-4M16 9c0-2 1-2 1-4"/>'],
   ["xao","Xào",'<path d="M3 11h14a7 7 0 0 1-14 0Z"/><path d="M17 11l4-3M8 7l1-3M12 7l2-3"/>'],
-  ["luclac","Lúc lắc",'<rect x="4" y="10" width="6" height="6" rx="1"/><rect x="13" y="12" width="6" height="6" rx="1"/><rect x="9" y="3" width="6" height="6" rx="1"/><path d="M2 8l2-1M20 8l2 1"/>']
+  ["luclac","Lúc lắc",'<rect x="4" y="10" width="6" height="6" rx="1"/><rect x="13" y="12" width="6" height="6" rx="1"/><rect x="9" y="3" width="6" height="6" rx="1"/><path d="M2 8l2-1M20 8l2 1"/>'],
+  ["anlien","Ăn liền",'<path d="M3 11h18a9 9 0 0 1-18 0Z"/><path d="M14 3l-4 7M19 4l-6 6"/>'],
 ];
 const WD = ["Chủ nhật","Thứ 2","Thứ 3","Thứ 4","Thứ 5","Thứ 6","Thứ 7"];
 const $ = id => document.getElementById(id);
@@ -556,9 +557,9 @@ function paint(box){
     box.classList.toggle("ai", !PH[k] && !!STATIC[k] && k!=="banner" && k!=="bia-attp");
   } else { im?.remove(); box.classList.remove("has","ai"); }
 }
-const STATIC_TG = {"dau-than-trau-bong-tuyet-king-bbq": ["apchao", "nuong", "lau"], "gan-ngong-phap": ["apchao", "nuong"], "gu-bo-hoa-tuyet-bokobe": ["apchao", "nuong", "lau"], "hau-nhat-hyogo": ["nuong"], "loi-vai-bokobe": ["apchao", "nuong", "lau"], "nac-dam-heo": ["nuong", "chien"], "suon-cuu-uc-cat-kieu-phap": ["apchao", "nuong"], "suon-hoa-tuyet-bokobe": ["apchao", "nuong", "lau"], "than-ngoai-bokobe": ["apchao", "nuong", "lau"], "than-ngoai-trau-bong-tuyet-king-bbq": ["apchao", "nuong", "lau"], "than-noi-mong-hoa-tuyet-bokobe": ["apchao", "nuong", "lau"]}; // cách chế biến gắn cứng: {"loi-vai-bokobe":["apchao","lau"]}
+const STATIC_TG = {"loi-vai-bokobe": ["nuong", "apchao", "lau"], "than-ngoai-bokobe": ["nuong", "apchao", "lau"], "gu-bo-hoa-tuyet-bokobe": ["nuong", "apchao", "lau"], "suon-hoa-tuyet-bokobe": ["nuong", "apchao", "lau"], "than-noi-mong-hoa-tuyet-bokobe": ["nuong", "apchao", "lau"], "ba-chi-bo-my-trai-cuon": ["nuong", "lau", "xao"], "suon-bo-my-3-xuong": ["nuong", "apchao"], "loi-vai-bo-my": ["nuong", "apchao", "lau"], "thit-xay-bo-my": ["xao", "chien"], "bap-hoa-loi-rua-bo-my-thai-mong": ["lau", "xao"], "than-ngoai-wagyu-a5": ["nuong", "apchao"], "suon-bo-khong-xuong": ["nuong", "apchao"], "de-suon-acc-chilled": ["nuong"], "gu-bo-tey-a": ["nuong", "apchao", "lau"], "bap-bo-thai-mong-cat-luc-lac": ["lau", "xao", "luclac"], "bo-vien-gan-hot-food": ["lau", "chien"], "ngoc-duong-bo": ["lau", "hap"], "suon-cuu-uc-cat-kieu-phap": ["nuong", "apchao"], "gan-ngong-phap": ["nuong", "apchao"], "nac-dam-heo": ["nuong", "chien"], "hau-nhat-hyogo": ["nuong"], "vem-nua-manh-new-zealand": ["nuong", "hap"], "vem-nguyen-manh-chile": ["hap", "lau"], "bao-ngu": ["hap", "lau", "nuong"], "oc-bu-lot": ["hap", "nuong"], "rong-bien-tam-me": ["anlien"], "gau-bo": ["lau"], "thit-xay-bo-trau": ["xao", "chien"], "xuong-ong-tuy-bo": ["lau"], "gan-y-bo": ["lau"], "long-bo-sua-han-quoc": ["lau", "nuong"], "ba-chi-heo-nga": ["nuong", "chien"], "nac-nong-heo": ["nuong"], "xuong-ca-hoi": ["lau"], "khoai-tay": ["chien"], "pho-mai-bao-mozzarella": ["chien"], "sot-uop-han-quoc": ["nuong", "apchao"], "sot-bo-kho-barora": ["luclac"], "dau-than-trau-bong-tuyet-king-bbq": ["nuong", "apchao", "lau"], "than-ngoai-trau-bong-tuyet-king-bbq": ["nuong", "apchao", "lau"]}; // cách chế biến gắn cứng: {"loi-vai-bokobe":["apchao","lau"]}
 let TG = {};
-const STATIC_NT = {}; // ghi chú gắn cứng: {"loi-vai-bokobe":"..."}
+const STATIC_NT = {"rong-bien-tam-me":"Ăn liền sau khi rã đông."}; // ghi chú gắn cứng: {"loi-vai-bokobe":"..."}
 let NT = {};
 function paintNote(it){
   const k=it.dataset.k, v=NT[k] ?? STATIC_NT[k] ?? "", ni=it.querySelector(".ni");
