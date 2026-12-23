@@ -449,6 +449,9 @@ body.dw-on{overflow:hidden}
 
 .huyc{display:block;width:100%;margin-top:6px;min-height:34px;border-radius:999px;border:1.5px solid #e11d2a;background:#fff;color:#e11d2a;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
 .huyc[hidden]{display:none}
+
+.addc.in{font-size:13px;gap:4px;padding:0 6px}.addc.in .ai{font-size:13px}
+@media(max-width:400px){.addc.in{font-size:11.5px;letter-spacing:-.1px}}
 </style>
 </head>
 <body>
@@ -1067,7 +1070,7 @@ function paintQty(){
   document.querySelectorAll(".qty[data-k]").forEach(q=>{ const k=q.dataset.k, m=byKey(k), inC=(CART[k]||0)>0, v=inC?CART[k]:(PICK[k]||0); q.querySelector("output").textContent=fmtQ(v,m.u); q.closest(".item").classList.toggle("sel",inC); });
   document.querySelectorAll(".addc[data-k]").forEach(b=>{ const k=b.dataset.k, on=(CART[k]||0)>0, can=on||(PICK[k]||0)>0;
     b.classList.toggle("in",on); b.classList.toggle("off",!can); b.disabled=!can;
-    b.querySelector(".ai").textContent=on?"✓":"🛒"; b.querySelector(".at").textContent=on?"Xem giỏ hàng":(can?"Thêm vào giỏ":"Chọn số kg trước"); });
+    b.querySelector(".ai").textContent=on?"✓":"🛒"; b.querySelector(".at").textContent=on?"Đã thêm vào giỏ hàng":(can?"Thêm vào giỏ":"Chọn số kg trước"); });
   document.querySelectorAll(".huyc[data-k]").forEach(b=>{ const k=b.dataset.k; b.hidden=!((CART[k]||0)>0||(PICK[k]||0)>0); });
 }
 function drawCart(){
